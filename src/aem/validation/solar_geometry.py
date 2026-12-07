@@ -11,7 +11,7 @@ import pandas as pd
 
 
 def _fractional_year(ts_utc: pd.DatetimeIndex) -> np.ndarray:
-    doy = ts_utc.dayofyear.to_numpy()
+    doy = ts_utc.day_of_year.to_numpy()
     hour = ts_utc.hour.to_numpy() + ts_utc.minute.to_numpy() / 60 + ts_utc.second.to_numpy() / 3600
     days_in_year = np.where(ts_utc.is_leap_year, 366, 365)
     return 2 * np.pi / days_in_year * (doy - 1 + (hour - 12) / 24)

@@ -139,8 +139,8 @@ class EnergySystemSimulator:
         prev = t - 1
         obs: dict[str, Any] = {
             "t": self._t, "horizon": self._horizon, "timestamp_utc": ts, "timestamp_local": loc,
-            "hour_of_day": loc.hour, "day_of_week": loc.dayofweek, "month": loc.month,
-            "day_of_year": loc.dayofyear, "is_weekend": loc.dayofweek >= 5,
+            "hour_of_day": loc.hour, "day_of_week": loc.day_of_week, "month": loc.month,
+            "day_of_year": loc.day_of_year, "is_weekend": loc.day_of_week >= 5,
             # battery
             "soc": self.battery.soc, "battery_energy_kwh": self.battery.state.energy_kwh,
             "battery_capacity_kwh": self.battery.state.capacity_kwh,

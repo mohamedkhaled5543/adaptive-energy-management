@@ -1,0 +1,35 @@
+{
+  "study_period_local": [
+    "2016-01-01",
+    "2018-01-01"
+  ],
+  "household": "DE_KN_residential4 (OPSD household_data 2020-04-15)",
+  "rows": 17544,
+  "days_total": 731,
+  "days_valid": 504,
+  "split_counts": {
+    "train": 305,
+    "excluded": 227,
+    "validation": 100,
+    "test": 99
+  },
+  "split_chronological_counts": {
+    "test": 247,
+    "excluded": 227,
+    "train": 182,
+    "validation": 75
+  },
+  "max_interpolated_run_h": 3,
+  "load_rounding_tolerance_kwh": 0.003,
+  "emission_factors_g_per_kwh": {
+    "lignite": 1142,
+    "hard_coal": 815,
+    "fossil_gas": 374
+  },
+  "other_conventional_method": "proportional",
+  "inputs_sha256": {
+    "data/raw/opsd_household_data/household_data_60min_singleindex.csv": "1f2396a1783d283c863e835595b3e9112f550a6ba8c003ba593e27882ae77875",
+    "data/raw/ember_wholesale_prices/Germany.csv": "4e4b64b1048a2f5a44ed240ab7f9b06e634bba3dba0efa299dec5a5d075fd906",
+    "data/raw/smard_generation/smard_actual_generation_DE_15min_2015-12_to_2018-02.csv": "fd6d61f60600e45cfcf09314836726f94ddc4631f0e7384d6b98569f9e220737"
+  }
+}

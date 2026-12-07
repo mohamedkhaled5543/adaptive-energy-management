@@ -1,0 +1,167 @@
+{
+  "data": {
+    "spot_mean_2016": 28.98,
+    "spot_negative_hours_2016": 97,
+    "spot_hours_2016": 8784,
+    "spot_mean_2017": 34.19,
+    "spot_negative_hours_2017": 147,
+    "spot_hours_2017": 8760,
+    "smard_annual_twh": {
+      "2016": {
+        "biomass": 39.75,
+        "hydro": 18.08,
+        "wind_offshore": 12.09,
+        "wind_onshore": 65.28,
+        "solar": 34.54,
+        "other_renewable": 1.4,
+        "nuclear": 80.24,
+        "lignite": 130.37,
+        "hard_coal": 80.89,
+        "fossil_gas": 22.89,
+        "pumped_storage": 8.59,
+        "other_conventional": 47.24
+      },
+      "2017": {
+        "biomass": 40.33,
+        "hydro": 15.59,
+        "wind_offshore": 17.41,
+        "wind_onshore": 85.21,
+        "solar": 35.88,
+        "other_renewable": 1.75,
+        "nuclear": 72.21,
+        "lignite": 129.28,
+        "hard_coal": 66.0,
+        "fossil_gas": 25.58,
+        "pumped_storage": 9.29,
+        "other_conventional": 12.01
+      }
+    },
+    "ci_generation_weighted_g_per_kwh": {
+      "proportional": {
+        "2016": 453.2,
+        "2017": 423.5
+      },
+      "as_gas_374": {
+        "2016": 445.3,
+        "2017": 422.1
+      },
+      "as_hard_coal_815": {
+        "2016": 483.7,
+        "2017": 432.4
+      }
+    },
+    "smard_filled_hours_study": 2,
+    "household_2016": {
+      "pv_kwh": 11073.5,
+      "load_kwh_valid_hours": 6298.5,
+      "import_measured_kwh": 3919.6,
+      "export_measured_kwh": 8698.4,
+      "peak_pv_kwh_per_h": 8.495,
+      "peak_load_kwh_per_h": 8.836
+    },
+    "household_2017": {
+      "pv_kwh": 11710.0,
+      "load_kwh_valid_hours": 6779.3,
+      "import_measured_kwh": 4396.4,
+      "export_measured_kwh": 9363.4,
+      "peak_pv_kwh_per_h": 8.785,
+      "peak_load_kwh_per_h": 6.116
+    },
+    "hours_with_import_and_export": 4164,
+    "intra_hour_netting_share_of_import_valid_days": 0.0661,
+    "days": {
+      "total": 731,
+      "valid": 504,
+      "split": {
+        "train": 305,
+        "excluded": 227,
+        "validation": 100,
+        "test": 99
+      },
+      "split_chronological": {
+        "test": 247,
+        "excluded": 227,
+        "train": 182,
+        "validation": 75
+      },
+      "exclusion_reasons": {
+        "interpolated_gap": 186,
+        "copied_from_prior_day": 43,
+        "missing_or_negative_load": 17
+      }
+    },
+    "hours_flag_pv_interpolated": 100,
+    "hours_flag_meter_interpolated": 2715,
+    "hours_load_negative_raw": 35,
+    "hours_load_rounded_to_zero": 1,
+    "pv_energy_in_dark_hours_kwh": 0.505,
+    "pv_energy_total_kwh": 22783.5,
+    "pv_energy_in_dark_hours_alt_labelling_kwh": 38.848,
+    "pv_centre_minus_solar_noon_min": 21.1,
+    "corr_daily_household_pv_vs_national_pv": 0.847,
+    "corr_hourly_household_pv_vs_national_pv": 0.873,
+    "published_reference": {
+      "spot_mean_2016_eur_per_mwh": 28.98,
+      "spot_mean_2017_eur_per_mwh": 34.2,
+      "negative_hours_2017": 146,
+      "uba_co2_strommix_2016_g_per_kwh": 523,
+      "uba_co2_strommix_2017_g_per_kwh": 486,
+      "lignite_net_public_2017_twh": 134.0,
+      "home_storage_mean_autarky": 0.57
+    }
+  },
+  "physics": {
+    "idle_max_abs_net_exchange_error_kwh": 0.0,
+    "idle_gross_import_sim_over_measured": 0.9339,
+    "self_consumption_max_balance_residual_kwh": 8.881784197001252e-16,
+    "self_consumption_soc_range": [
+      0.0,
+      1.0
+    ],
+    "self_consumption_simultaneous_charge_discharge_hours": 0,
+    "kpi_all_valid_days": {
+      "days": 504,
+      "pv_kwh": 15769.9,
+      "load_kwh": 8666.8,
+      "idle": {
+        "import_kwh": 5308.4,
+        "export_kwh": 12411.5,
+        "net_cost_eur": 73.08,
+        "emissions_kg": 2511.0,
+        "self_consumption_ratio": 0.213,
+        "autarky": 0.3875
+      },
+      "self_consumption_rule": {
+        "import_kwh": 3202.1,
+        "export_kwh": 9575.2,
+        "net_cost_eur": -198.86,
+        "emissions_kg": 1546.2,
+        "self_consumption_ratio": 0.3928,
+        "autarky": 0.6305,
+        "battery_discharge_kwh": 2106.3,
+        "equivalent_full_cycles_per_day": 0.31,
+        "conversion_losses_kwh": 259.5,
+        "monetised_degradation_eur": 977.93,
+        "capacity_after_all_valid_days_kwh": 13.3495
+      },
+      "note": "valid days simulated in date order; SOC and capacity carried over between consecutive days, SOC reset to 0 after every gap of excluded days; KPIs over valid days only",
+      "segments_restarting_at_soc0": 52,
+      "self_consumption_rule_independent_days_soc0": {
+        "net_cost_eur": 355.65,
+        "mean_energy_left_in_battery_at_midnight_kwh": 7.4,
+        "note": "energy stored at the end of each daily episode is never used -> cost artefact"
+      }
+    },
+    "simulated_round_trip_efficiency": 0.9,
+    "full_charge_hours_at_rated_power": 2.846,
+    "random_actions_steps": 3360,
+    "random_actions_max_balance_residual_kwh": 8.881784197001252e-16,
+    "outage_stress_self_consumption": {
+      "days": 99,
+      "unmet_kwh": 65.36,
+      "load_during_outage_kwh": 266.03,
+      "served_fraction_during_outage": 0.7543,
+      "days_with_unmet_load": 14
+    }
+  }
+}

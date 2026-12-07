@@ -1,0 +1,72 @@
+# Physical, economic and emission parameters of the simulated prosumer system.
+# Every value is labelled: [MEASURED] comes from data, [SPEC] from a manufacturer
+# datasheet / warranty, [REG] from law or regulator publication, [DERIVED] computed
+# from sourced values, [ASSUMPTION] an explicit engineering assumption.
+# Full justification: reports/person1/technical_assumptions.md
+
+site:
+  name: "CoSSMic residential4, Konstanz (DE)"
+  latitude_deg: 47.66          # [ASSUMPTION] Konstanz city centre; OPSD gives only "Konstanz, urban"
+  longitude_deg: 9.18
+  timezone: "Europe/Berlin"
+
+time:
+  step_hours: 1.0              # hourly resolution of all processed series
+
+pv:
+  # Generation is the household's own measured AC PV output [MEASURED], optionally scaled.
+  scale: 1.0                   # 1.0 = the real installed system
+
+demand:
+  scale: 1.0                   # 1.0 = the real household (derived load = PV + import - export)
+
+battery:
+  product: "Tesla Powerwall 2 AC"
+  usable_capacity_kwh: 13.5    # [SPEC] datasheet, usable energy (100 % depth of discharge)
+  max_charge_kw: 5.0           # [SPEC] max continuous real power (charge)
+  max_discharge_kw: 5.0        # [SPEC] max continuous real power (discharge)
+  round_trip_efficiency: 0.90  # [SPEC] AC-to-battery-to-AC at 25 degC, 3.3 kW, beginning of life
+  soc_min: 0.0                 # [SPEC] 100 % DoD on usable capacity; raise to model a backup reserve
+  soc_max: 1.0
+  self_discharge_per_hour: 0.0 # [ASSUMPTION] not specified in datasheet; set > 0 for sensitivity
+  # Degradation (throughput model calibrated to the warranty, i.e. a conservative bound):
+  # EMEA warranty Rev. 1.16: Germany 80 % retention at 10 years; "any other application"
+  # limited to 37.8 MWh aggregate throughput measured at battery AC output.
+  eol_capacity_fraction: 0.80  # [SPEC]
+  warranty_throughput_kwh: 37800.0  # [SPEC]
+  # Monetisation of fade (reported separately; reward weighting is a Person 2 choice):
+  replacement_cost_eur_per_kwh: 1300.0  # [REG/STUDY] RWTH ISEA Speichermonitoring 2018: avg end-2017 system price incl. VAT
+  allow_grid_charging: true    # [ASSUMPTION] permitted for dynamic-tariff arbitrage (no EEG restriction modelled)
+  allow_battery_export: false  # [ASSUMPTION] battery energy is not fed into the grid (EEG FiT applies to PV only)
+
+grid:
+  import_limit_kw: 43.5        # [ASSUMPTION] 3 x 63 A x 230 V house connection; never binding with this data
+  export_limit_kw: 43.5        # [ASSUMPTION] same physical connection limit
+  outage_auto_backup: true     # [ASSUMPTION] during an outage the inverter serves load from PV/battery automatically
+
+tariff:
+  mode: "dynamic_spot"         # "dynamic_spot" | "flat"
+  vat: 0.19                    # [REG] German VAT
+  # Net (pre-VAT) non-energy components added to the hourly day-ahead price, EUR/kWh, 2017:
+  components_eur_per_kwh:
+    network_and_metering: 0.0730   # [REG] BNetzA/BKartA Monitoringbericht 2017, household avg network charge incl. metering, 1 Apr 2017
+    concession_fee: 0.0159          # [REG] KAV par.2(2)1b, municipality 25k-100k inhabitants (Konstanz)
+    eeg_surcharge: 0.06880          # [REG] EEG-Umlage 2017
+    chp_surcharge: 0.00438          # [REG] KWKG-Umlage 2017
+    par19_surcharge: 0.00388        # [REG] par.19 StromNEV-Umlage 2017
+    offshore_surcharge: -0.00028    # [REG] Offshore-Haftungsumlage 2017
+    interruptible_loads_surcharge: 0.00006  # [REG] AbLaV-Umlage 2017
+    electricity_tax: 0.0205         # [REG] Stromsteuer
+    supplier_margin: 0.03049        # [DERIVED] residual of the 29.86 ct/kWh 2017 average price minus all of the above minus mean 2017 spot (see technical_assumptions.md)
+  flat_price_eur_per_kwh: 0.2986    # [REG] BNetzA average household price 1 Apr 2017 (incl. VAT), used when mode == "flat"
+  export_mode: "eeg_fit"       # "eeg_fit" | "spot"
+  feed_in_tariff_eur_per_kwh: 0.1230  # [REG] EEG 2017 fixed FiT, rooftop <= 10 kWp, commissioning Jan-Apr 2017
+
+emissions:
+  # Hourly direct-CO2 intensity of German net public generation, from SMARD generation mix.
+  # Fuel factors (g CO2 per kWh electricity): UBA Climate Change 10/2019, Table 2 (2017).
+  emission_factors_g_per_kwh:
+    lignite: 1142
+    hard_coal: 815
+    fossil_gas: 374
+  other_conventional_method: "proportional"  # "proportional" | numeric g/kWh (see validation report sensitivity)

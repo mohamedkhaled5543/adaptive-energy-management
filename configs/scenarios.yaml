@@ -1,0 +1,78 @@
+# Named simulation scenarios. Each scenario = which days + system overrides + optional
+# stress modifications. Everything marked "synthetic" is a stress test, NOT observed data.
+#
+# Fields:
+#   description     free text
+#   split           train | validation | test | all
+#   split_column    split (seasonal weekly blocks, default) | split_chronological (2016 -> 2017)
+#   days_per_episode  episodes are whole local days (23-25 h); consecutive valid days only
+#   initial_soc     SOC at the start of every episode
+#   overrides       deep-merged into configs/system.yaml
+#   outage          optional synthetic grid outage window per day {start_hour_local, duration_h, every_n_days}
+#   transform       optional synthetic transformation of exogenous series
+
+defaults:
+  split_column: split
+  days_per_episode: 1
+  initial_soc: 0.5
+  overrides: {}
+
+scenarios:
+  base_train:
+    description: "Real data, training days (seasonal weekly blocks, 2016-2017)."
+    split: train
+  base_validation:
+    description: "Real data, validation days."
+    split: validation
+  base_test:
+    description: "Real data, held-out test days."
+    split: test
+  chrono_train:
+    description: "Year-ahead protocol: train on all valid 2016 days."
+    split: train
+    split_column: split_chronological
+  chrono_test:
+    description: "Year-ahead protocol: test on 2017 days (excluding days 1-7 of each month)."
+    split: test
+    split_column: split_chronological
+  weekly_train:
+    description: "7-day episodes from consecutive valid training days (longer-horizon SOC management)."
+    split: train
+    days_per_episode: 7
+  flat_tariff_test:
+    description: "Test days with a flat retail tariff (BNetzA 2017 average) instead of the dynamic tariff."
+    split: test
+    overrides: {tariff: {mode: flat}}
+  spot_export_test:
+    description: "Test days; export remunerated at the day-ahead spot price (can be negative) instead of the EEG FiT."
+    split: test
+    overrides: {tariff: {export_mode: spot}}
+  pv_low_test:
+    description: "Sizing sensitivity: PV output scaled to 50 %."
+    split: test
+    overrides: {pv: {scale: 0.5}}
+  pv_high_test:
+    description: "Sizing sensitivity: PV output scaled to 150 %."
+    split: test
+    overrides: {pv: {scale: 1.5}}
+  battery_aged_test:
+    description: "Battery at end-of-warranty capacity (80 % of 13.5 kWh)."
+    split: test
+    initial_capacity_fraction: 0.80
+  battery_reserve_test:
+    description: "20 % backup reserve kept in the battery (soc_min = 0.2)."
+    split: test
+    initial_soc: 0.6
+    overrides: {battery: {soc_min: 0.2}}
+  outage_stress_test:
+    description: "SYNTHETIC stress test: 4-hour grid outage 17:00-21:00 local time every test day (not observed data)."
+    split: test
+    outage: {start_hour_local: 17, duration_h: 4, every_n_days: 1}
+  price_volatility_test:
+    description: "SYNTHETIC stress test: day-ahead price deviations from the daily mean doubled."
+    split: test
+    transform: {spot_deviation_factor: 2.0}
+  load_high_test:
+    description: "Demand sensitivity: household load scaled to 130 %."
+    split: test
+    overrides: {demand: {scale: 1.3}}

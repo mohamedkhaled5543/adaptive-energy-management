@@ -7,7 +7,7 @@ This contract is the only thing Person 2 needs to build the RL environment. Pers
 ```bash
 pip install -r requirements.txt          # numpy, pandas, pyyaml, matplotlib, pytest
 python scripts/build_dataset.py          # only if data/processed/ is missing (it is shipped)
-python -m pytest -q                      # 50 tests must pass before integration
+python -m pytest -q                      # 51 tests must pass before integration
 ```
 ```python
 import sys; sys.path.insert(0, "src")            # or: pip install -e .
@@ -130,7 +130,7 @@ Never train on `validation`/`test` days. New scenarios = new YAML entries (syste
 * All flows non-negative; flow attributions sum to their totals.
 
 ## 10. Integration tests Person 2 should keep green
-* `python -m pytest -q` (Person 1 suite, 50 tests).
+* `python -m pytest -q` (Person 1 suite, 51 tests).
 * Add in Person 2's suite: (a) env `reset`/`step` over one `base_train` episode with random actions, asserting every `flows["balance_residual_kwh"]` ≤ 1e-9; (b) the env's state vector is built only from `OBSERVATION_KEYS` (plus `known_prices_ahead`) unless a perfect-forecast flag is set — assert `not set(ORACLE_KEYS) & set(used_keys)`; (c) no validation/test day appears in the training sampler.
 
 ## 11. Performance

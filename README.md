@@ -21,7 +21,7 @@ See `data/raw/SOURCES.md` and `reports/person1/dataset_selection_report.md`.
 ```bash
 python -m pip install -r requirements.txt
 python scripts/build_dataset.py      # rebuild data/processed from data/raw (shipped prebuilt)
-python -m pytest -q                  # 50 tests
+python -m pytest -q                  # 51 tests
 python scripts/run_validation.py     # validation metrics + figures in reports/person1/
 python scripts/audit_checks.py       # evidence for reports/person1/final_independent_audit.md
 ```

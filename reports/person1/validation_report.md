@@ -18,7 +18,7 @@ Machine-readable results: `reports/person1/validation_metrics.json`, per-day res
 | Household PV vs national PV (independent source) | positive, strong | r = 0.873 hourly, 0.847 daily | PASS |
 | Price data vs published statistics | ±1 % mean | 28.98 vs 28.98 (2016), 34.19 vs 34.2 (2017); negative hours 147 vs 146 | PASS |
 | Carbon intensity vs UBA national factor | same order, explained gap | 453 / 424 g/kWh vs UBA 523 / 486 (−13 %) | PASS (explained) |
-| Automated test suite | all pass | 50 passed | PASS |
+| Automated test suite | all pass | 51 passed | PASS |
 
 ## 2. Data validation
 

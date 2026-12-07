@@ -15,6 +15,9 @@ def idle_policy(sim, obs) -> ControlAction:
 
 
 def self_consumption_policy(sim, obs) -> ControlAction:
-    """Uses the current-hour (oracle) PV and load, as a local inverter measuring the bus would."""
-    net = obs["oracle_pv_kwh"] - obs["oracle_load_kwh"]
+    """Follows the current-hour net load, as a local inverter measuring the house bus in real
+    time does. It therefore reads ground truth via ``sim.ground_truth()``; this is physically
+    realisable for a local controller but is NOT an information set for an hourly RL agent."""
+    gt = sim.ground_truth()
+    net = gt["oracle_pv_kwh"] - gt["oracle_load_kwh"]
     return ControlAction(battery_power_kw=net / sim.dt, allow_grid_charging=False)

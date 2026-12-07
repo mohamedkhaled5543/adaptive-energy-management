@@ -200,15 +200,18 @@ def build(system_config_path: Path | None = None) -> BuildResult:
         "load_rounding_tolerance_kwh": LOAD_ROUNDING_TOL_KWH,
         "emission_factors_g_per_kwh": cfg.emissions.emission_factors_g_per_kwh,
         "other_conventional_method": cfg.emissions.other_conventional_method,
-        "inputs_sha256": {str(p.relative_to(PROJECT_ROOT)): _sha256(p) for p in (OPSD_FILE, EMBER_FILE, SMARD_FILE)},
+        # POSIX-style relative paths so the metadata is identical on Windows and Linux (audit fix)
+        "inputs_sha256": {p.relative_to(PROJECT_ROOT).as_posix(): _sha256(p) for p in (OPSD_FILE, EMBER_FILE, SMARD_FILE)},
     }
     return BuildResult(df, days, metadata)
 
 
 def write(result: BuildResult, out_dir: Path = PROCESSED) -> None:
+    """Write outputs with LF line endings on every OS (pandas/pathlib default to os.linesep,
+    i.e. CRLF on Windows, which would change the files' bytes and their Git blobs)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     hourly = result.hourly.copy()
     hourly.index = hourly.index.strftime("%Y-%m-%dT%H:%M:%SZ")
-    hourly.to_csv(out_dir / "aem_hourly_dataset.csv", float_format="%.6f")
-    result.days.to_csv(out_dir / "day_index.csv", index=False, float_format="%.4f")
-    (out_dir / "build_metadata.json").write_text(json.dumps(result.metadata, indent=2))
+    hourly.to_csv(out_dir / "aem_hourly_dataset.csv", float_format="%.6f", lineterminator="\n")
+    result.days.to_csv(out_dir / "day_index.csv", index=False, float_format="%.4f", lineterminator="\n")
+    (out_dir / "build_metadata.json").write_text(json.dumps(result.metadata, indent=2), newline="\n")

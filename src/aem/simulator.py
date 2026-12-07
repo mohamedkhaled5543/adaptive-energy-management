@@ -35,6 +35,20 @@ from aem.models.pv import PVModel
 
 BALANCE_TOL_KWH = 1e-9
 
+# Observation boundary (audit fix, Issue B). Keys an agent may use: information that a real
+# controller has *before* the hour starts.
+OBSERVATION_KEYS = (
+    "t", "horizon", "timestamp_utc", "timestamp_local", "hour_of_day", "day_of_week", "month",
+    "day_of_year", "is_weekend",
+    "soc", "battery_energy_kwh", "battery_capacity_kwh", "max_charge_kw", "max_discharge_kw",
+    "spot_price_eur_per_mwh", "import_price_eur_per_kwh", "export_price_eur_per_kwh", "grid_available",
+    "pv_prev_kwh", "load_prev_kwh", "carbon_intensity_prev_kg_per_kwh",
+)
+# Current-hour actuals = perfect forecast. Only added to observations when the simulator is
+# created with expose_oracle=True (an explicitly declared experiment); always available to
+# evaluation code through EnergySystemSimulator.ground_truth().
+ORACLE_KEYS = ("oracle_pv_kwh", "oracle_load_kwh", "oracle_carbon_intensity_kg_per_kwh")
+
 
 @dataclass(frozen=True)
 class ControlAction:
@@ -69,8 +83,9 @@ class EnergySystemSimulator:
     """Hourly simulator over a contiguous window of the processed real-world dataset."""
 
     def __init__(self, config: SystemConfig | None = None, *, outage_mask_fn=None,
-                 exogenous_transform=None, require_valid_days: bool = True):
+                 exogenous_transform=None, require_valid_days: bool = True, expose_oracle: bool = False):
         self.cfg = config or load_system_config()
+        self.expose_oracle = bool(expose_oracle)       # perfect current-hour information in observe()
         self.dt = self.cfg.step_hours
         self._outage_mask_fn = outage_mask_fn          # f(index_utc) -> bool array (True = outage)
         self._transform = exogenous_transform          # f(DataFrame) -> DataFrame
@@ -113,9 +128,27 @@ class EnergySystemSimulator:
         self.grid = GridModel(self.cfg.grid, self.cfg.tariff, data["spot_price_eur_per_mwh"].to_numpy(),
                               data["carbon_intensity_kg_per_kwh"].to_numpy(), availability=~outage)
         self.battery = Battery(self.cfg.battery, initial_soc=initial_soc, capacity_kwh=initial_capacity_kwh)
+        self._prev_realised = self._realised_hour_before(start_utc)
         self._t, self._horizon = 0, horizon
         self.history = []
         return self.observe()
+
+    def _realised_hour_before(self, start_utc: pd.Timestamp) -> tuple[float, float, float]:
+        """Realised PV, load and CI of the hour before the episode (known at t=0 in reality).
+
+        Taken from the processed dataset if that hour exists and belongs to a valid day;
+        otherwise NaN (no unreliable value is ever exposed).
+        """
+        nan = (float("nan"),) * 3
+        try:
+            row = window(pd.Timestamp(start_utc) - pd.Timedelta(hours=1), 1).iloc[0]
+        except ValueError:
+            return nan
+        vals = (row["pv_kwh"] * self.cfg.pv_scale, row["load_kwh"] * self.cfg.demand_scale,
+                row["carbon_intensity_kg_per_kwh"])
+        if not bool(row["day_valid"]) or not np.all(np.isfinite(vals)):
+            return nan
+        return tuple(float(v) for v in vals)
 
     @property
     def t(self) -> int:
@@ -150,16 +183,25 @@ class EnergySystemSimulator:
             "import_price_eur_per_kwh": sig.import_price_eur_per_kwh,
             "export_price_eur_per_kwh": sig.export_price_eur_per_kwh,
             "grid_available": sig.available,
-            # realised in the previous hour (always observable)
-            "pv_prev_kwh": self.pv.generation_kwh(prev) if prev >= 0 else float("nan"),
-            "load_prev_kwh": self.demand.demand_kwh(prev) if prev >= 0 else float("nan"),
-            "carbon_intensity_prev_kg_per_kwh": float(self.grid.ci[prev]) if prev >= 0 else float("nan"),
-            # ORACLE values of the current hour (perfect-forecast assumption; use deliberately)
-            "oracle_pv_kwh": self.pv.generation_kwh(t),
-            "oracle_load_kwh": self.demand.demand_kwh(t),
-            "oracle_carbon_intensity_kg_per_kwh": float(self.grid.ci[t]),
+            # realised in the previous hour (observable); at t=0 taken from the hour before the
+            # episode when that hour is valid data, else NaN
+            "pv_prev_kwh": self.pv.generation_kwh(prev) if prev >= 0 else self._prev_realised[0],
+            "load_prev_kwh": self.demand.demand_kwh(prev) if prev >= 0 else self._prev_realised[1],
+            "carbon_intensity_prev_kg_per_kwh": float(self.grid.ci[prev]) if prev >= 0 else self._prev_realised[2],
         }
+        if self.expose_oracle:
+            obs.update(self.ground_truth())
         return obs
+
+    def ground_truth(self) -> dict[str, float]:
+        """Actual PV, load and CI of the current hour t (ORACLE / evaluation-only information).
+
+        Not part of the default observation. Use for diagnostics, evaluation, physically local
+        real-time control emulation (reference_dispatch), or a declared perfect-forecast experiment.
+        """
+        t = min(self._t, self._horizon - 1)
+        return {"oracle_pv_kwh": self.pv.generation_kwh(t), "oracle_load_kwh": self.demand.demand_kwh(t),
+                "oracle_carbon_intensity_kg_per_kwh": float(self.grid.ci[t])}
 
     def known_prices_ahead(self, n_hours: int) -> np.ndarray:
         """Import prices for hours t..t+n-1 that are already published (NaN otherwise).

@@ -85,9 +85,25 @@ class Scenario:
             return out
         return tf
 
-    def make_simulator(self) -> EnergySystemSimulator:
+    def make_simulator(self, expose_oracle: bool = False) -> EnergySystemSimulator:
         return EnergySystemSimulator(self.system_config(), outage_mask_fn=self._outage_fn(),
-                                     exogenous_transform=self._transform_fn())
+                                     exogenous_transform=self._transform_fn(), expose_oracle=expose_oracle)
+
+    def contiguous_blocks(self) -> list[list[str]]:
+        """This split's days grouped into runs of consecutive calendar days.
+
+        Use for evaluation with SOC carried across midnight inside a block; a new block means
+        excluded (unobserved) days lie in between, so the battery state must be re-initialised.
+        """
+        blocks: list[list[str]] = []
+        prev = None
+        for d in self.days():
+            if prev is not None and (pd.Timestamp(d) - pd.Timestamp(prev)).days == 1:
+                blocks[-1].append(d)
+            else:
+                blocks.append([d])
+            prev = d
+        return blocks
 
     def reset(self, sim: EnergySystemSimulator, start_date: str, initial_soc: float | None = None) -> dict:
         cap = self.initial_capacity_fraction * sim.cfg.battery.usable_capacity_kwh

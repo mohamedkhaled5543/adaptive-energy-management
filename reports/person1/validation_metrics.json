@@ -129,7 +129,8 @@
         "net_cost_eur": 73.08,
         "emissions_kg": 2511.0,
         "self_consumption_ratio": 0.213,
-        "autarky": 0.3875
+        "autarky": 0.3875,
+        "pv_curtailed_kwh": 0.0
       },
       "self_consumption_rule": {
         "import_kwh": 3202.1,
@@ -138,11 +139,17 @@
         "emissions_kg": 1546.2,
         "self_consumption_ratio": 0.3928,
         "autarky": 0.6305,
+        "pv_curtailed_kwh": 0.0,
         "battery_discharge_kwh": 2106.3,
         "equivalent_full_cycles_per_day": 0.31,
         "conversion_losses_kwh": 259.5,
         "monetised_degradation_eur": 977.93,
         "capacity_after_all_valid_days_kwh": 13.3495
+      },
+      "kpi_definitions": {
+        "self_consumption_ratio": "(pv_to_load + pv_to_battery) / pv_generation",
+        "autarky": "1 - grid_to_load / load",
+        "net_cost": "import_cost - export_revenue (excludes degradation)"
       },
       "note": "valid days simulated in date order; SOC and capacity carried over between consecutive days, SOC reset to 0 after every gap of excluded days; KPIs over valid days only",
       "segments_restarting_at_soc0": 52,

@@ -19,6 +19,9 @@ PROCESSED_DATASET = PROJECT_ROOT / "data" / "processed" / "aem_hourly_dataset.cs
 DAY_INDEX = PROJECT_ROOT / "data" / "processed" / "day_index.csv"
 
 
+DEGRADATION_COST_METHODS = ("replacement_over_lifetime_throughput", "capacity_loss_value")
+
+
 @dataclass(frozen=True)
 class BatteryParams:
     usable_capacity_kwh: float = 13.5
@@ -34,6 +37,7 @@ class BatteryParams:
     allow_grid_charging: bool = True
     allow_battery_export: bool = False
     product: str = "Tesla Powerwall 2 AC"
+    degradation_cost_method: str = "replacement_over_lifetime_throughput"
 
     def __post_init__(self) -> None:
         if not 0.0 < self.round_trip_efficiency <= 1.0:
@@ -46,6 +50,8 @@ class BatteryParams:
             raise ValueError("self_discharge_per_hour must be in [0, 1)")
         if not 0.0 < self.eol_capacity_fraction < 1.0 or self.warranty_throughput_kwh <= 0:
             raise ValueError("invalid degradation parameters")
+        if self.degradation_cost_method not in DEGRADATION_COST_METHODS:
+            raise ValueError(f"degradation_cost_method must be one of {DEGRADATION_COST_METHODS}")
 
     @property
     def charge_efficiency(self) -> float:
@@ -63,7 +69,19 @@ class BatteryParams:
 
     @property
     def degradation_cost_eur_per_kwh_throughput(self) -> float:
-        """Replacement value consumed per kWh discharged (battery reaches EOL at warranty throughput)."""
+        """Monetised wear per kWh of AC discharge, according to ``degradation_cost_method``.
+
+        replacement_over_lifetime_throughput (default):
+            C_rep * E_nom / L  — the battery is retired at the end-of-life capacity (80 %) after
+            lifetime throughput L, so the whole replacement cost is spread over L
+            (cycle-ageing cost convention). = 0.464 EUR/kWh with the default parameters.
+        capacity_loss_value:
+            C_rep * k_fade      — only the lost usable capacity is valued, at the new-battery
+            price per kWh (value proportional to remaining capacity, no retirement threshold).
+            = 0.093 EUR/kWh with the default parameters (= default x (1 - EOL fraction)).
+        """
+        if self.degradation_cost_method == "capacity_loss_value":
+            return self.replacement_cost_eur_per_kwh * self.fade_kwh_per_kwh_throughput
         return self.replacement_cost_eur_per_kwh * self.usable_capacity_kwh / self.warranty_throughput_kwh
 
 

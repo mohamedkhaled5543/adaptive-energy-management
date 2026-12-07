@@ -18,7 +18,7 @@ Machine-readable results: `reports/person1/validation_metrics.json`, per-day res
 | Household PV vs national PV (independent source) | positive, strong | r = 0.873 hourly, 0.847 daily | PASS |
 | Price data vs published statistics | ±1 % mean | 28.98 vs 28.98 (2016), 34.19 vs 34.2 (2017); negative hours 147 vs 146 | PASS |
 | Carbon intensity vs UBA national factor | same order, explained gap | 453 / 424 g/kWh vs UBA 523 / 486 (−13 %) | PASS (explained) |
-| Automated test suite | all pass | 41 passed | PASS |
+| Automated test suite | all pass | 50 passed | PASS |
 
 ## 2. Data validation
 
@@ -31,7 +31,7 @@ Solar position for Konstanz was computed with the NOAA algorithm (`aem/validatio
 Ember/ENTSO-E hourly prices: no missing hours 2015-01 … 2026-02; means 28.98 €/MWh (2016) and 34.19 €/MWh (2017) match the BNetzA (28.98) and Agora (34.2) figures; 97 and 147 negative-price hours (Agora: 146 for 2017 — Ember's gap interpolation can differ by one hour).
 
 ### 2.3 Generation mix and carbon intensity
-SMARD 2017 lignite 129.3 TWh vs Fraunhofer ISE ≈ 134 TWh net public (−3.5 %). Generation-weighted direct CI: 453 g/kWh (2016), 424 g/kWh (2017). UBA's CO2 Strommix factor is 523 / 486 g/kWh. The 13 % gap is expected: UBA divides *all* power-sector CO2 (including industrial own generation, which is fossil-heavy) by net generation, whereas SMARD covers only public-grid feed-in, and our UBA fuel factors are per-fuel averages. Both series fall from 2016 to 2017 (UBA −7.1 %, ours −6.6 %). Sensitivity to the unspecified "other conventional" category: −1.7 … +6.7 % (2016), −0.3 … +2.1 % (2017).
+SMARD 2017 lignite 129.3 TWh vs Fraunhofer ISE ≈ 134 TWh net public (−3.5 %). Generation-weighted direct CI: 453 g/kWh (2016), 424 g/kWh (2017). UBA's CO2 Strommix factor is 523 / 486 g/kWh. The 13 % gap is expected: UBA divides the CO2 of *all* German power generation (including industrial own generation, which is fossil-heavy) by the net electricity available for final consumption, whereas SMARD covers only public-grid feed-in, and our UBA fuel factors are per-fuel averages. Both series fall from 2016 to 2017 (UBA −7.1 %, ours −6.6 %). Sensitivity to the unspecified "other conventional" category: −1.7 … +6.7 % (2016), −0.3 … +2.1 % (2017).
 
 The diurnal structure (Figure 5) shows why control matters: median price is lowest at night and at midday and peaks at 08:00 and 19:00; carbon intensity drops by ~110 g/kWh around midday as national PV displaces fossil generation.
 
@@ -62,7 +62,7 @@ With the battery disabled, the simulator must reproduce what the real house did.
 Charging the empty battery at its feasible limit and discharging it fully returns exactly 90.0000 % of the AC input energy (datasheet RTE). Full charge at 5 kW takes 2.85 h. Unit tests cover efficiency, SOC limits under 500 random steps, rejection of infeasible or simultaneous charge/discharge, the battery's internal energy balance with self-discharge, and the warranty calibration of capacity fade (80 % after 37.8 MWh).
 
 ### 3.3 Plausibility with a simple self-consumption rule
-A transparent rule (charge from PV surplus, discharge into deficit, no grid charging) was run over all 504 valid days in date order with SOC and capacity carried between consecutive days (52 restarts at SOC 0 after excluded gaps).
+A transparent rule (charge from PV surplus, discharge into deficit, no grid charging) was run over all 504 valid days in date order with SOC and capacity carried between consecutive days (52 restarts at SOC 0 after excluded gaps). Sensitivity to the restart SOC (audit_evidence.json): restarting at 0.5 or carrying SOC across the gap lowers the 504-day net cost by a further 69 € and 78 € respectively; the ranking of 'no battery' vs 'rule' is unchanged.
 
 | KPI (504 valid days) | No battery | Self-consumption rule |
 |---|---|---|
@@ -70,14 +70,15 @@ A transparent rule (charge from PV surplus, discharge into deficit, no grid char
 | Grid export | 12,412 kWh | 9,575 kWh |
 | Net energy cost (import − export revenue) | 73.08 € | −198.86 € |
 | Import emissions | 2,511 kg CO2 | 1,546 kg CO2 |
-| Self-consumption ratio | 21.3 % | 39.3 % |
-| Autarky (self-sufficiency) | 38.8 % | 63.1 % |
+| Self-consumption ratio = (PV→load + PV→battery) / PV | 21.3 % | 39.3 % |
+| Autarky = 1 − grid→load / load | 38.8 % | 63.1 % |
 | Battery cycles | – | 0.31 equivalent full cycles/day |
 | Conversion losses | – | 260 kWh |
-| Monetised degradation (warranty-bound) | – | 977.93 € |
+| Monetised degradation, default convention (0.464 €/kWh) | – | 977.93 € |
+| Monetised degradation, capacity-value convention (0.093 €/kWh) | – | 195.58 € |
 | Usable capacity at end | 13.5 kWh | 13.35 kWh |
 
-The autarky gain (39 % → 63 %) is consistent with field data: the RWTH ISEA storage-monitoring programme reports a mean autarky of about 57 % for monitored German PV-battery homes. The energy-cost saving (272 € over 504 days) is smaller than the monetised degradation (978 €) at 2017 battery prices and warranty-bound ageing — a realistic finding (home storage was not yet economic in 2017) that Person 2 must account for when weighting degradation in the reward.
+The autarky gain (39 % → 63 %) is consistent with field data: the RWTH ISEA storage-monitoring programme reports a mean autarky of about 57 % for monitored German PV-battery homes. The energy-cost saving (272 € over 504 days) is smaller than the monetised degradation under the default convention (978 €) but larger than under the capacity-value convention (196 €). Which convention applies is an economic modelling choice, not a physics result (final audit, Issue A); Person 2 must state the one used and report sensitivity.
 
 **Episode design finding.** If the same rule is run on *independent daily episodes that start empty*, the battery ends each day holding on average 7.4 kWh that is never used, and the net cost becomes +355.65 € — worse than having no battery. Daily RL episodes therefore need either SOC carried over, random initial SOC with a terminal value for stored energy, or multi-day episodes (`weekly_train` scenario). This is written into the interface contract.
 

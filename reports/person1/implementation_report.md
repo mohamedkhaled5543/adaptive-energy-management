@@ -18,7 +18,7 @@ src/aem/simulator.py  EnergySystemSimulator.reset()/step()/observe()  ──► 
 src/aem/reference_dispatch.py  (idle + self-consumption rules, validation only)
 src/aem/validation/solar_geometry.py
 scripts/  acquire_data.sh · extract_smard_subset.py · build_dataset.py · run_validation.py
-tests/    test_battery.py · test_simulator.py · test_data.py   (41 tests)
+tests/    test_battery.py · test_simulator.py · test_data.py   (50 tests)
 ```
 
 Dependencies: Python ≥ 3.10, numpy, pandas, pyyaml (simulator); matplotlib (figures); pytest. No RL library is imported by Person 1 code.
@@ -44,9 +44,9 @@ Dependencies: Python ≥ 3.10, numpy, pandas, pyyaml (simulator); matplotlib (fi
 ## 5. Simulator
 `EnergySystemSimulator` (`simulator.py`) holds one episode window. `step(ControlAction)` performs the deterministic dispatch documented in the interface contract (clip → balance → limits → battery update → accounting), asserts the energy balance, appends a full flow record to `history`, and returns the next observation. Observations separate information that is known in advance (calendar, SOC, day-ahead prices), realised in the past (previous-hour PV/load/CI) and *oracle* current-hour values. `known_prices_ahead()` respects the day-ahead publication time. `Scenario` objects (`scenarios.py`) bind day lists, system overrides, aged-battery initial capacity, synthetic outage masks and price transformations to a simulator.
 
-## 6. Testing (41 tests, `python -m pytest -q`, ≈ 2 s)
-* **Battery units (14):** efficiencies, charge/discharge arithmetic, round-trip = 90 %, rejection of simultaneous/infeasible operation, SOC bounds under random operation, internal energy balance with self-discharge, warranty calibration, parameter validation.
-* **Simulator integration (18):** random actions on real days satisfy every invariant (balance, non-negativity, power and SOC limits, no simultaneous charge/discharge or import/export, attribution sums, SOC continuity, cost/emission consistency); multi-day storage conservation; idle reproduces measured net exchange; self-consumption never increases import; grid-charging, battery-export, export and curtailment switches; outage behaviour; import-limit load shedding order; refusal of invalid days; DST day lengths; terminal behaviour; action validation; day-ahead publication rule; determinism.
+## 6. Testing (50 tests after the final audit, `python -m pytest -q`, ≈ 2–3 s)
+* **Battery units (16):** efficiencies, charge/discharge arithmetic, round-trip = 90 %, rejection of simultaneous/infeasible operation, SOC bounds under random operation, internal energy balance with self-discharge, warranty calibration, parameter validation; audit additions: the two degradation-cost conventions, fade only from discharge throughput.
+* **Simulator integration (25):** random actions on real days satisfy every invariant (balance, non-negativity, power and SOC limits, no simultaneous charge/discharge or import/export, attribution sums, SOC continuity, cost/emission consistency); multi-day storage conservation; idle reproduces measured net exchange; self-consumption never increases import; grid-charging, battery-export, export and curtailment switches; outage behaviour; import-limit load shedding order; refusal of invalid days; DST day lengths; terminal behaviour; action validation; day-ahead publication rule; determinism; audit additions: default observation contains no oracle keys, oracle only when declared, previous-hour values strictly past and from valid data only, no scenario yields an excluded day, contiguous-block helper.
 * **Data (9):** raw checksums; processed coverage and monotonic UTC index; valid hours complete and physical; PV aligned with the sun; disjoint, seasonal splits; no copied days in the valid set; CI formula; tariff reproduces the regulator's 2017 average; build metadata hashes match.
 
 ## 7. Results

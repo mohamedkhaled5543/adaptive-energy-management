@@ -1,0 +1,15 @@
+# Line-ending policy (see reports/person1/final_independent_audit.md, Issue D4).
+#
+# 1) Raw downloads are stored byte-for-byte: no end-of-line conversion, so the
+#    SHA-256 values in data/raw/SHA256SUMS verify on every OS.
+data/raw/** -text
+#
+# 2) Generated text artefacts are always LF, in the repository AND in every working
+#    tree (overrides core.autocrlf on Windows). Writers also emit LF explicitly.
+data/processed/** text eol=lf
+reports/**/*.csv text eol=lf
+reports/**/*.json text eol=lf
+#
+# 3) Binary files: no conversion, no textual diff.
+*.zst binary
+*.png binary

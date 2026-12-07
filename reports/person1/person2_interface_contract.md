@@ -7,7 +7,7 @@ This contract is the only thing Person 2 needs to build the RL environment. Pers
 ```bash
 pip install -r requirements.txt          # numpy, pandas, pyyaml, matplotlib, pytest
 python scripts/build_dataset.py          # only if data/processed/ is missing (it is shipped)
-python -m pytest -q                      # 41 tests must pass before integration
+python -m pytest -q                      # 50 tests must pass before integration
 ```
 ```python
 import sys; sys.path.insert(0, "src")            # or: pip install -e .
@@ -28,7 +28,7 @@ res.observation, res.flows, res.done, res.info
 
 ## 3. Observations (`sim.observe()` / `StepResult.observation`, a `dict`)
 
-Available **before** choosing the action for hour *t*:
+**Approved observation set** — exactly the keys in `aem.simulator.OBSERVATION_KEYS`, all available to a real controller *before* the hour starts (enforced by tests):
 
 | Key | Type / unit | Information status |
 |---|---|---|
@@ -40,8 +40,20 @@ Available **before** choosing the action for hour *t*:
 | `max_charge_kw`, `max_discharge_kw` | kW | feasible limits this hour given SOC (known) |
 | `spot_price_eur_per_mwh`, `import_price_eur_per_kwh`, `export_price_eur_per_kwh` | €/MWh, €/kWh | **known in advance** (day-ahead auction) |
 | `grid_available` | bool | known (outage scenarios) |
-| `pv_prev_kwh`, `load_prev_kwh`, `carbon_intensity_prev_kg_per_kwh` | kWh, kg/kWh | realised previous hour (known; NaN at t=0) |
-| `oracle_pv_kwh`, `oracle_load_kwh`, `oracle_carbon_intensity_kg_per_kwh` | kWh, kg/kWh | **current hour actuals = perfect forecast.** Use only as a declared modelling assumption. |
+| `pv_prev_kwh`, `load_prev_kwh`, `carbon_intensity_prev_kg_per_kwh` | kWh, kg/kWh | realised previous hour. At t = 0 taken from the hour before the episode if it belongs to a valid day, otherwise **NaN** (Person 2 must handle NaN, e.g. impute 0 plus an indicator). |
+
+**Not in the default observation (ground truth / oracle).** `oracle_pv_kwh`, `oracle_load_kwh`, `oracle_carbon_intensity_kg_per_kwh` (`aem.simulator.ORACLE_KEYS`) are the *current* hour's actuals, i.e. a perfect forecast. They are returned by `sim.ground_truth()` for evaluation and diagnostics, and appear in `observe()` **only** if the simulator is created with `expose_oracle=True` (`sc.make_simulator(expose_oracle=True)`), which must be declared as a perfect-information experiment in every result that uses it.
+
+Other ground truth that agents must not read: `sim.data` (the whole episode window, including future hours), `sim.pv`, `sim.demand`, `sim.grid` arrays, `sim.history`, the processed CSV. They exist for evaluation code only.
+
+Information-status summary:
+| Category | Examples | Agent may use? |
+|---|---|---|
+| Current, known before acting | SOC, limits, calendar, current-hour day-ahead price | yes |
+| Published future | `sim.known_prices_ahead(n)` (day-ahead auction schedule) | yes |
+| Past realised | `*_prev_*` keys, `StepResult.flows` of earlier steps | yes |
+| Current-hour actuals (perfect nowcast) | `ground_truth()`, `oracle_*` | only as a declared perfect-forecast experiment |
+| Future actuals | `sim.data` rows > t | never (evaluation only) |
 
 Helper: `sim.known_prices_ahead(n)` → `np.ndarray` of import prices for hours t…t+n−1; entries not yet published by the 12:45 CET day-ahead auction (or beyond the episode) are `NaN`. At local hour < 13 prices are known until the end of today, otherwise until the end of tomorrow.
 
@@ -77,6 +89,9 @@ sc.reset(sim, start_date)          # applies the scenario's initial SOC / aged c
 * Deterministic: same arguments → identical trajectory.
 * After the last step `res.done` is True; the returned observation repeats the last hour's time features with the final SOC (terminal state). Calling `step` again raises `RuntimeError`.
 * **Required design decision for Person 2 (validation report §3.3):** daily episodes that start at a fixed SOC and ignore energy left at midnight make storage look harmful (7.4 kWh left unused per day on average). Use one of: random `initial_soc` + a terminal value for stored energy, SOC carried to the next consecutive day, or multi-day episodes (`weekly_train`). Consecutive valid days are available via `Scenario.episode_starts()` with `days_per_episode > 1`.
+* **Evaluation protocol (recommended, final audit):** evaluate on `Scenario.contiguous_blocks()` — runs of consecutive valid days; carry SOC (and capacity) across midnight inside a block; at the start of each block (i.e. after unobserved, excluded days) re-initialise SOC to one declared value for *all* controllers. Restart value matters at the level of tens of euros over 504 days (audit_evidence.json `gap_reset_sensitivity`), never the ranking of controllers, but it must be identical for every controller compared.
+* **Seeding:** the simulator contains no randomness. All stochastic choices (day sampling, random initial SOC, exploration) belong to Person 2's code; use `np.random.default_rng(seed)` and record the seed. Same inputs → identical trajectories (tested).
+* **Missing data:** only valid days can be simulated (`ValueError` otherwise); within valid days every exogenous value is finite. The only NaN an agent can see is `*_prev_*` at t = 0 after an excluded day.
 
 ## 7. Outputs and reward-related quantities (`StepResult.flows`, per step)
 Full list in `data_dictionary.md` §5. Most relevant for rewards:
@@ -92,7 +107,7 @@ Full list in `data_dictionary.md` §5. Most relevant for rewards:
 | Battery losses | `battery_conversion_loss_kwh` | kWh |
 | Feasibility | `battery_power_requested_kw − battery_power_applied_kw` | kW |
 
-Notes: `degradation_cost_eur` = 0.464 € per kWh discharged (warranty-bound, 2017 prices) is **not** included in `net_energy_cost_eur`; at this value it exceeds the typical self-consumption spread (~0.17 €/kWh), so including it at full weight drives a cost-optimal agent to barely use the battery. Weighting is Person 2's documented choice. Episode summaries: `sim.history_frame()` (pandas DataFrame, one row per step).
+Notes: `degradation_cost_eur` is **not** included in `net_energy_cost_eur`. Its value depends on `battery.degradation_cost_method`: default `replacement_over_lifetime_throughput` = 0.464 €/kWh discharged (above the 2017 mean self-consumption spread of 0.176 €/kWh, so full weight makes a cost-optimal agent barely cycle); `capacity_loss_value` = 0.093 €/kWh (below the spread). Both are defensible conventions (final audit, Issue A). Person 2 must state which convention and weight the reward uses and should report results under both. `battery_fade_kwh` is the physical, convention-free quantity. Episode summaries: `sim.history_frame()` (pandas DataFrame, one row per step).
 
 ## 8. Scenarios (`configs/scenarios.yaml`)
 | Name | Use |
@@ -115,8 +130,8 @@ Never train on `validation`/`test` days. New scenarios = new YAML entries (syste
 * All flows non-negative; flow attributions sum to their totals.
 
 ## 10. Integration tests Person 2 should keep green
-* `python -m pytest -q` (Person 1 suite, 41 tests).
-* Add in Person 2's suite: (a) env `reset`/`step` over one `base_train` episode with random actions, asserting every `flows["balance_residual_kwh"]` ≤ 1e-9; (b) the env never reads `oracle_*` keys unless a perfect-forecast flag is set; (c) no validation/test day appears in the training sampler.
+* `python -m pytest -q` (Person 1 suite, 50 tests).
+* Add in Person 2's suite: (a) env `reset`/`step` over one `base_train` episode with random actions, asserting every `flows["balance_residual_kwh"]` ≤ 1e-9; (b) the env's state vector is built only from `OBSERVATION_KEYS` (plus `known_prices_ahead`) unless a perfect-forecast flag is set — assert `not set(ORACLE_KEYS) & set(used_keys)`; (c) no validation/test day appears in the training sampler.
 
 ## 11. Performance
 Pure numpy/pandas; ≈ 7,700 steps/s on one CPU core including resets (all 305 training days, 7,321 steps, in under 1 s). No GPU or RL library is required by the simulator; check that `gymnasium` / `torch` are installable in your environment before choosing algorithms.

@@ -46,8 +46,8 @@ Result: 504 of 731 days valid.
 | B6 | Self-discharge | 0 %/h (configurable) | A | Not given in datasheet; standby consumption ignored. If enabled, it never takes energy below soc_min (BMS reserve). |
 | B7 | No simultaneous charge/discharge | enforced | A | Single AC inverter; one signed set-point. |
 | B8 | Power independent of SOC | constant 5 kW limit until SOC bound | A | No CC/CV taper modelled; acceptable at hourly resolution. |
-| B9 | Degradation | linear in AC discharge throughput: C ← C − 7.14·10⁻⁵ kWh per kWh discharged | S → A | EMEA warranty Rev. 1.16 (Germany): ≥ 80 % capacity at 10 years; 37.8 MWh throughput limit for "other applications". Linear fade to 80 % at 37.8 MWh is therefore a **warranty-bound (conservative)** cycle-ageing model. Calendar ageing and temperature are not modelled (episodes are days to weeks). |
-| B10 | Monetised degradation | 1,300 €/kWh × 13.5 kWh / 37,800 kWh = **0.464 € per kWh discharged** | R/A | RWTH ISEA Speichermonitoring 2018: mean end-2017 home-storage price ≈ 1,300 €/kWh incl. power electronics and VAT. Reported separately (`degradation_cost_eur`); **not** included in `net_energy_cost_eur`. |
+| B9 | Degradation | linear in AC discharge throughput: C ← C − 7.14·10⁻⁵ kWh per kWh discharged (= 80 % after 37.8 MWh ≈ 2,800 equivalent full cycles) | S → A | Tesla Powerwall warranty, EMEA Rev. 1.16 (effective 3 Dec 2025 — **not** the 2017 warranty text): Germany ≥ 80 % at 10 years; *unlimited cycles* for self-consumption / time-based control / backup; a 37.8 MWh limit, measured at the battery AC output, applies only to other applications. Using 37.8 MWh as the throughput at which the battery reaches 80 % is therefore an **assumption** (a warranty bound, not a measured cycle life). Only discharge (AC output) throughput causes fade, consistent with the warranty metric. Calendar ageing (time-driven, independent of control) and temperature are not modelled: they shift total ageing but not the marginal effect of a dispatch decision; over 10 years the rule-based case would cycle only ≈ 15 MWh, so calendar ageing would dominate real ageing. |
+| B10 | Monetised degradation | default `replacement_over_lifetime_throughput`: 1,300 €/kWh × 13.5 kWh / 37,800 kWh = **0.464 €/kWh discharged**; alternative `capacity_loss_value`: 1,300 €/kWh × 7.14·10⁻⁵ = **0.093 €/kWh** | A (price: secondary source) | Two legitimate conventions (final audit, Issue A): the default assumes the battery is retired at 80 % and spreads the full replacement cost over the throughput to that point (cycle-ageing-cost convention, upper bound); the alternative values only the capacity actually lost at the new-battery price (lower bound). They differ by exactly the factor (1 − 0.8). Price: RWTH ISEA Speichermonitoring 2018 (end-2017 mean ≈ 1,300 €/kWh incl. power electronics and VAT), cited via pv-magazine and solarserver reports, not from the primary PDF. Reported separately (`degradation_cost_eur`), **never** included in `net_energy_cost_eur`, so no double counting. |
 | B11 | Grid charging | allowed (switchable per step) | A | Lets the controller exploit dynamic prices; EEG/self-consumption rules on mixed storage are not modelled. |
 | B12 | Battery export | not allowed | A | EEG feed-in tariff remunerates PV energy only; battery energy serves local load. |
 
@@ -55,7 +55,7 @@ Result: 504 of 731 days valid.
 | # | Item | Value | Type | Justification |
 |---|---|---|---|---|
 | G1 | Import/export limit | 43.5 kW | A | 3 × 63 A × 230 V house connection; never binding (peak load 8.8 kWh/h). Tests force a small limit to verify behaviour. |
-| G2 | Hourly netting | import and export cannot both be non-zero in one step | A | Inherent to an hourly energy model. The real meters show both in 4,164 hours; netting reduces gross import by **6.6 %** relative to the meters (validation report). Net exchange is reproduced exactly. |
+| G2 | Hourly netting | import and export cannot both be non-zero in one step | A | Inherent to an hourly energy model. On valid days the real meters show both in 2,788 hours (4,164 over all days); netting hides 375.6 kWh = **6.6 %** of metered import. Billing that hidden energy at import price minus FiT would add 65.87 € (504 days) to the idle-case bill; hidden import emissions 162 kg. Net exchange is reproduced exactly. |
 | G3 | Outages | none in real data; synthetic 17:00–21:00 daily outage only in `outage_stress_test` | A | Germany's SAIDI is ~12 min/yr; reliability is therefore studied as a labelled stress test. During outages the inverter serves load from PV/battery automatically (`outage_auto_backup`). |
 | G4 | Reliability metric | `unmet_load_kwh` | C | Only non-zero during outages or if a limit binds. |
 
@@ -65,7 +65,7 @@ Import price: `p_import(t) = (spot(t)/1000 + Σ components) × (1 + VAT)` [€/k
 | Component (net, ct/kWh) | Value | Type | Source |
 |---|---|---|---|
 | Network charge incl. metering | 7.30 | R | BNetzA/BKartA Monitoringbericht 2017, household average at 1 Apr 2017 |
-| Concession fee | 1.59 | R | KAV §2(2)1b, municipalities 25,001–100,000 inhabitants (Konstanz ≈ 84,000) |
+| Concession fee | 1.59 | R | KAV §2(2)1b, municipalities up to 100,000 inhabitants (Konstanz: 77,796 at the 2011 census, 86,437 at the 2022 census) |
 | EEG surcharge | 6.880 | R | Federal Government / TSOs, 2017 |
 | KWKG surcharge | 0.438 | R | netztransparenz.de / KWKG annual statement 2017 |
 | §19 StromNEV surcharge | 0.388 | R | 2017 value |
@@ -76,7 +76,7 @@ Import price: `p_import(t) = (spot(t)/1000 + Σ components) × (1 + VAT)` [€/k
 | VAT | 19 % | R | UStG |
 
 Resulting import price on valid hours: 15.9 – 45.3 ct/kWh, mean 29.6 ct/kWh.
-* **T-1** 2017 components are applied to 2016 as well, so that only the wholesale price varies across the study period (isolates the control signal).
+* **T-1** 2017 components are applied to 2016 as well, so that only the wholesale price varies across the study period (isolates the control signal). Quantified (audit): 2016 levies and taxes were 0.467 ct/kWh (net) lower, so 2016 import prices are overstated by 0.556 ct/kWh gross ≈ 1.9 % of the mean 2016 import price — a level shift that does not change the hourly price shape. 2016 network charges were not re-sourced.
 * **T-2** Dynamic (spot-indexed) household tariffs existed but were rare in 2016–17; the flat-tariff scenario (`flat_tariff_test`, 29.86 ct/kWh) represents the typical contract.
 * **Export**: EEG 2017 fixed feed-in tariff for rooftop PV ≤ 10 kWp commissioned January–April 2017: **12.30 ct/kWh** [R]. The real system may exceed 10 kWp (blended rate would be marginally lower); `spot_export_test` remunerates export at the spot price instead.
 
@@ -93,4 +93,4 @@ Resulting import price on valid hours: 15.9 – 45.3 ct/kWh, mean 29.6 ct/kWh.
 
 ## 9. Scope guards
 * Solar PV is the only local generation. National wind output enters only the CI denominator.
-* No forecasting model is built. The simulator exposes (a) day-ahead prices as published by the auction schedule and (b) clearly labelled `oracle_*` current-hour values that Person 2 may use only as an explicit perfect-forecast assumption.
+* No forecasting model is built. Agents observe (a) day-ahead prices as published by the auction schedule and (b) past realised values. Current-hour actuals are ground truth, available through `sim.ground_truth()` and placed in observations only when a simulator is created with `expose_oracle=True` (a declared perfect-forecast experiment).

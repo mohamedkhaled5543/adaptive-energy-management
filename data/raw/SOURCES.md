@@ -9,6 +9,6 @@ Files in this folder are exactly as acquired (or, for `*.csv` next to a `*.zst`,
 | `smard_generation/smard_actual_generation_DE_15min.csv.zst` | Bundesnetzagentur, SMARD.de | https://www.smard.de/en/downloadcenter/download-market-data | same commit (`data_raw/smard_actual_generation_DE_15min.csv.zst`) | CC-BY-4.0 (SMARD terms) |
 | `smard_generation/smard_actual_generation_DE_15min_2015-12_to_2018-02.csv` | derived: verbatim row subset of the file above | `scripts/extract_smard_subset.py` | – | as above |
 
-Acquisition date: 2026-12-07. Verification against the original publishers: `reports/person1/dataset_selection_report.md`, Section 5.
+Acquisition date: 2026-12-07. Verification against the original publishers: `reports/person1/dataset_selection_report.md`, Section 5. Level reached: full-file checksum against the pinned mirror; against the publishers only sample-row (OPSD) and aggregate-statistic (all three) matching — no publisher checksum was available.
 
 Attribution: "Open Power System Data. 2020. Data Package Household Data. Version 2020-04-15. https://data.open-power-system-data.org/household_data/2020-04-15/ (Primary data from various sources, for a complete list see URL)."; "Ember – European Wholesale Electricity Price Data"; "Bundesnetzagentur | SMARD.de".

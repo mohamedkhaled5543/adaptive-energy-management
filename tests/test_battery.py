@@ -108,3 +108,22 @@ def test_invalid_parameters_rejected():
         BatteryParams(soc_min=0.8, soc_max=0.2)
     with pytest.raises(ValueError):
         Battery(BatteryParams(soc_min=0.2), initial_soc=0.1)
+
+
+def test_degradation_cost_methods_are_consistent():
+    """Issue A: the two monetisation conventions differ exactly by the end-of-life fraction."""
+    a = BatteryParams()
+    b = BatteryParams(degradation_cost_method="capacity_loss_value")
+    assert math.isclose(a.degradation_cost_eur_per_kwh_throughput, 1300 * 13.5 / 37800)
+    assert math.isclose(b.degradation_cost_eur_per_kwh_throughput, 1300 * (1 - 0.8) * 13.5 / 37800)
+    assert math.isclose(b.degradation_cost_eur_per_kwh_throughput,
+                        a.degradation_cost_eur_per_kwh_throughput * (1 - a.eol_capacity_fraction))
+    with pytest.raises(ValueError):
+        BatteryParams(degradation_cost_method="free")
+
+
+def test_fade_only_from_discharge_throughput():
+    """Warranty throughput is measured at the AC output: charging alone must not fade capacity."""
+    b = Battery(BatteryParams(), initial_soc=0.0)
+    b.step(5.0, 0.0)
+    assert b.state.capacity_kwh == 13.5 and b.state.cumulative_fade_kwh == 0.0

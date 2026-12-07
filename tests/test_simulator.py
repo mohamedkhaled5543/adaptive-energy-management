@@ -214,3 +214,91 @@ def test_reset_is_deterministic(processed_ready):
     a = sim.run(self_consumption_policy, local_date=d)
     b = sim.run(self_consumption_policy, local_date=d)
     pd.testing.assert_frame_equal(a, b)
+
+
+# ---------------------------------------------------------------- audit regression tests
+def test_default_observation_has_no_oracle_keys(processed_ready):
+    """Issue B: the approved observation contains only information available before the hour."""
+    from aem.simulator import OBSERVATION_KEYS, ORACLE_KEYS
+    sc = load_scenario("base_train")
+    sim = sc.make_simulator()
+    obs = sc.reset(sim, sc.days()[3])
+    assert set(obs) == set(OBSERVATION_KEYS)
+    while not sim.done:
+        res = sim.step(ControlAction(battery_power_kw=1.0))
+        assert set(res.observation) == set(OBSERVATION_KEYS)
+        assert not set(ORACLE_KEYS) & set(res.observation)
+    assert not any(k.startswith("oracle") for k in obs)
+
+
+def test_oracle_only_when_declared_and_matches_realised_flows(processed_ready):
+    from aem.simulator import OBSERVATION_KEYS, ORACLE_KEYS
+    sc = load_scenario("base_train")
+    sim = sc.make_simulator(expose_oracle=True)
+    obs = sc.reset(sim, sc.days()[3])
+    assert set(obs) == set(OBSERVATION_KEYS) | set(ORACLE_KEYS)
+    while not sim.done:
+        gt = sim.ground_truth()
+        f = sim.step(ControlAction()).flows
+        assert gt["oracle_pv_kwh"] == f["pv_generation_kwh"] and gt["oracle_load_kwh"] == f["load_kwh"]
+        assert gt["oracle_carbon_intensity_kg_per_kwh"] == f["carbon_intensity_kg_per_kwh"]
+
+
+def test_observation_prev_values_are_strictly_past(processed_ready):
+    """pv_prev/load_prev at step t equal the realised flows of step t-1 (never the current hour)."""
+    sc = load_scenario("base_validation")
+    sim = sc.make_simulator()
+    sc.reset(sim, sc.days()[5])
+    last = None
+    while not sim.done:
+        obs = sim.observe()
+        if last is not None:
+            assert obs["pv_prev_kwh"] == last["pv_generation_kwh"] and obs["load_prev_kwh"] == last["load_kwh"]
+        last = sim.step(ControlAction()).flows
+
+
+def test_prev_values_at_reset_use_valid_previous_hour_only(processed_ready):
+    from aem.dataset import load_day_index, load_hourly
+    di = load_day_index().set_index("local_date")
+    h = load_hourly()
+    dates = list(di.index)
+    sim = EnergySystemSimulator()
+    after_valid = next(d for i, d in enumerate(dates[1:], 1) if di.loc[d, "valid"] and di.loc[dates[i - 1], "valid"])
+    after_invalid = next(d for i, d in enumerate(dates[1:], 1) if di.loc[d, "valid"] and not di.loc[dates[i - 1], "valid"])
+    obs = sim.reset(local_date=after_valid)
+    prev_row = h.loc[sim.index[0] - pd.Timedelta(hours=1)]
+    assert obs["pv_prev_kwh"] == prev_row["pv_kwh"] and obs["load_prev_kwh"] == prev_row["load_kwh"]
+    obs = sim.reset(local_date=after_invalid)
+    assert math.isnan(obs["pv_prev_kwh"]) and math.isnan(obs["load_prev_kwh"])
+
+
+def test_reference_policy_needs_no_oracle_observation(processed_ready):
+    sim = load_scenario("base_test").make_simulator()
+    h = sim.run(self_consumption_policy, local_date=load_scenario("base_test").days()[0], initial_soc=0.0)
+    assert h["battery_discharge_kwh"].sum() > 0
+
+
+def test_no_scenario_ever_yields_an_excluded_day(processed_ready):
+    """Issue D: excluded days cannot reach training or evaluation through any scenario."""
+    from aem import list_scenarios
+    from aem.dataset import load_day_index
+    di = load_day_index().set_index("local_date")
+    for name in list_scenarios():
+        sc = load_scenario(name)
+        for start in sc.episode_starts():
+            for k in range(sc.days_per_episode):
+                d = (pd.Timestamp(start) + pd.Timedelta(days=k)).strftime("%Y-%m-%d")
+                assert di.loc[d, "valid"], (name, d)
+                assert di.loc[d, sc.split_column] == sc.split, (name, d)
+
+
+def test_contiguous_blocks_partition_the_split(processed_ready):
+    sc = load_scenario("base_test")
+    blocks = sc.contiguous_blocks()
+    flat = [d for b in blocks for d in b]
+    assert flat == sc.days()
+    for b in blocks:
+        gaps = np.diff(pd.to_datetime(b)).astype("timedelta64[D]").astype(int)
+        assert (gaps == 1).all()
+    for a, b in zip(blocks[:-1], blocks[1:]):
+        assert (pd.Timestamp(b[0]) - pd.Timestamp(a[-1])).days > 1

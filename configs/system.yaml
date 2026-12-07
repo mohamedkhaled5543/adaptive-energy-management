@@ -35,7 +35,10 @@ battery:
   eol_capacity_fraction: 0.80  # [SPEC]
   warranty_throughput_kwh: 37800.0  # [SPEC]
   # Monetisation of fade (reported separately; reward weighting is a Person 2 choice):
-  replacement_cost_eur_per_kwh: 1300.0  # [REG/STUDY] RWTH ISEA Speichermonitoring 2018: avg end-2017 system price incl. VAT
+  replacement_cost_eur_per_kwh: 1300.0  # [STUDY, secondary] RWTH ISEA Speichermonitoring 2018 as reported by pv-magazine/solarserver: avg end-2017 system price incl. power electronics + VAT
+  # replacement_over_lifetime_throughput (default, 0.464 EUR/kWh): retire at 80 % after 37.8 MWh, full cost spread over it
+  # capacity_loss_value (sensitivity, 0.093 EUR/kWh): value only the capacity actually lost
+  degradation_cost_method: "replacement_over_lifetime_throughput"
   allow_grid_charging: true    # [ASSUMPTION] permitted for dynamic-tariff arbitrage (no EEG restriction modelled)
   allow_battery_export: false  # [ASSUMPTION] battery energy is not fed into the grid (EEG FiT applies to PV only)
 

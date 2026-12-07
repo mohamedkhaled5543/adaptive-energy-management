@@ -5,7 +5,7 @@
 ## 1. End-of-stage checks (all executed)
 | Check | Result |
 |---|---|
-| Full test suite | `python -m pytest -q` → **41 passed** |
+| Full test suite | `python -m pytest -q` → **50 passed** (41 at handover + 9 regression tests added by the final audit) |
 | Simulator works | all 504 valid days simulated; ≈ 7,700 steps/s |
 | Energy balance & constraints | max residual 8.9e-16 kWh; SOC ∈ [0, 1]; ≤ 5 kW; 0 simultaneous charge/discharge hours |
 | Data present & documented | `data/raw` (5 files, SHA-256 verified, `SOURCES.md`), `data/processed` (3 files) |
@@ -29,7 +29,7 @@
 | 13 | Prices & carbon emissions | Done — dynamic/flat tariff, EEG/spot export, hourly CI | `data/tariff.py`, `data/carbon.py` |
 | 14 | Integrated simulator | Done | `simulator.py`, `scenarios.py` |
 | 15 | Validate energy balance & physics | Done | validation_report |
-| 16 | Automated tests | Done — 41 tests | `tests/` |
+| 16 | Automated tests | Done — 50 tests | `tests/` |
 | 17 | Document assumptions, sources, models, limitations | Done | six reports in `reports/person1/` |
 | 18 | Interface contract for Person 2 | Done | person2_interface_contract.md |
 

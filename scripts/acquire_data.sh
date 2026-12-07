@@ -5,7 +5,8 @@
 # ember-energy.org) were not reachable from the project's build environment, while
 # github.com was. Each mirror is pinned to an exact commit, and each file was checked
 # against its original publisher (see reports/person1/dataset_selection_report.md):
-#   * OPSD household data: rows spot-checked byte-for-byte against the original host;
+#   * OPSD household data: sample-row prefixes matched against the original host (via a
+#     text-extraction tool, so not a byte-level comparison);
 #   * Ember prices: annual means / negative-hour counts match published market figures;
 #   * SMARD generation: annual totals compared with official statistics.
 # If you have direct access to the original hosts, you can download the originals

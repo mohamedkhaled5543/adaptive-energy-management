@@ -160,11 +160,14 @@ def physics_validation() -> dict:
             rows.append({"split": split, "date": d, "consecutive_with_previous": consecutive,
                          "sc_end_energy_kwh": float(hs["battery_energy_after_kwh"].iloc[-1]),
                          "sc_start_energy_kwh": float(hs["battery_energy_before_kwh"].iloc[0]),
-                         **{f"idle_{k}": float(hi[k].sum()) for k in ("grid_import_kwh", "grid_export_kwh", "net_energy_cost_eur", "import_emissions_kg")},
+                         **{f"idle_{k}": float(hi[k].sum()) for k in ("grid_import_kwh", "grid_export_kwh", "net_energy_cost_eur",
+                                                                      "import_emissions_kg", "pv_to_load_kwh", "pv_to_battery_kwh",
+                                                                      "grid_to_load_kwh", "pv_curtailed_kwh")},
                          **{f"sc_{k}": float(hs[k].sum()) for k in ("grid_import_kwh", "grid_export_kwh", "net_energy_cost_eur",
                                                                     "import_emissions_kg", "battery_discharge_kwh", "battery_conversion_loss_kwh",
                                                                     "degradation_cost_eur", "pv_generation_kwh", "load_kwh", "pv_to_load_kwh",
-                                                                    "pv_to_battery_kwh", "battery_to_load_kwh")},
+                                                                    "pv_to_battery_kwh", "battery_to_load_kwh", "grid_to_load_kwh",
+                                                                    "pv_curtailed_kwh")},
                          "sc_max_residual": float(hs["balance_residual_kwh"].abs().max()),
                          "sc_soc_min": float(hs["soc_after"].min()), "sc_soc_max": float(hs["soc_after"].max()),
                          "sc_simultaneous": int(((hs["battery_charge_kwh"] > 1e-12) & (hs["battery_discharge_kwh"] > 1e-12)).sum())})
@@ -181,17 +184,21 @@ def physics_validation() -> dict:
         "pv_kwh": round(pv, 1), "load_kwh": round(load, 1),
         "idle": {"import_kwh": round(s["idle_grid_import_kwh"], 1), "export_kwh": round(s["idle_grid_export_kwh"], 1),
                  "net_cost_eur": round(s["idle_net_energy_cost_eur"], 2), "emissions_kg": round(s["idle_import_emissions_kg"], 1),
-                 "self_consumption_ratio": round(1 - s["idle_grid_export_kwh"] / pv, 4),
-                 "autarky": round(1 - s["idle_grid_import_kwh"] / load, 4)},
+                 "self_consumption_ratio": round((s["idle_pv_to_load_kwh"] + s["idle_pv_to_battery_kwh"]) / pv, 4),
+                 "autarky": round(1 - s["idle_grid_to_load_kwh"] / load, 4),
+                 "pv_curtailed_kwh": round(s["idle_pv_curtailed_kwh"], 3)},
         "self_consumption_rule": {"import_kwh": round(s["sc_grid_import_kwh"], 1), "export_kwh": round(s["sc_grid_export_kwh"], 1),
                                   "net_cost_eur": round(s["sc_net_energy_cost_eur"], 2), "emissions_kg": round(s["sc_import_emissions_kg"], 1),
-                                  "self_consumption_ratio": round(1 - s["sc_grid_export_kwh"] / pv, 4),
-                                  "autarky": round(1 - s["sc_grid_import_kwh"] / load, 4),
+                                  "self_consumption_ratio": round((s["sc_pv_to_load_kwh"] + s["sc_pv_to_battery_kwh"]) / pv, 4),
+                                  "autarky": round(1 - s["sc_grid_to_load_kwh"] / load, 4),
+                                  "pv_curtailed_kwh": round(s["sc_pv_curtailed_kwh"], 3),
                                   "battery_discharge_kwh": round(s["sc_battery_discharge_kwh"], 1),
                                   "equivalent_full_cycles_per_day": round(s["sc_battery_discharge_kwh"] / 13.5 / len(r), 3),
                                   "conversion_losses_kwh": round(s["sc_battery_conversion_loss_kwh"], 1),
                                   "monetised_degradation_eur": round(s["sc_degradation_cost_eur"], 2),
                                   "capacity_after_all_valid_days_kwh": round(cap, 4)},
+        "kpi_definitions": {"self_consumption_ratio": "(pv_to_load + pv_to_battery) / pv_generation",
+                            "autarky": "1 - grid_to_load / load", "net_cost": "import_cost - export_revenue (excludes degradation)"},
         "note": ("valid days simulated in date order; SOC and capacity carried over between consecutive "
                  "days, SOC reset to 0 after every gap of excluded days; KPIs over valid days only"),
         "segments_restarting_at_soc0": int((~r["consecutive_with_previous"]).sum()),
@@ -343,9 +350,9 @@ def main() -> int:
     dm, h, elev, dd = data_validation()
     pm, per_day = physics_validation()
     figures(h, elev, dd)
-    per_day.to_csv(OUT / "validation_per_day.csv", index=False, float_format="%.5f")
+    per_day.to_csv(OUT / "validation_per_day.csv", index=False, float_format="%.5f", lineterminator="\n")
     out = {"data": dm, "physics": pm}
-    (OUT / "validation_metrics.json").write_text(json.dumps(out, indent=2, default=float))
+    (OUT / "validation_metrics.json").write_text(json.dumps(out, indent=2, default=float), newline="\n")
     print(json.dumps(out, indent=2, default=float))
     return 0
 

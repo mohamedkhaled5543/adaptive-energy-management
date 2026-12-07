@@ -55,7 +55,7 @@ def main() -> int:
         start = dt.datetime.strptime(line.split(";", 1)[0], "%b %d, %Y %I:%M %p")
         if START <= start < END:
             kept.append(line)
-    DST.write_text("".join(kept), encoding="utf-8")
+    DST.write_text("".join(kept), encoding="utf-8", newline="")  # verbatim: no newline translation
     print(f"wrote {DST.relative_to(ROOT)}: {len(kept) - 1} data rows (of {len(rows)})")
     return 0
 

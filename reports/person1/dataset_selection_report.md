@@ -50,15 +50,19 @@ Downloaded and inspected (all 21 files). Strengths: one repository, measured loa
 * the price series is a modern utility TOU structure applied retrospectively, again without documented source.
 Provenance of three of the five required signals could not be established, so it fails the "real-world origin" criterion.
 
-## 5. Verification of the acquired files
+## 5. Verification of the acquired files (levels stated precisely — revised by the final audit)
 
-| File | Mirror (pinned commit) | Verification against the original publisher | Result |
-|---|---|---|---|
-| `household_data_60min_singleindex.csv` | `Menuka-Jeewantha/Solar_Forecast@6d42bee` | Rows at two different positions fetched from `data.open-power-system-data.org/household_data/2020-04-15/` and compared character-for-character (timestamps 2015-12-27 13–15 h and 2016-02-25 10–11 h, first ~100 characters each) | identical; column list matches OPSD README; size 15.6 MB matches the published "15 MB" |
-| `Germany.csv.zst` (Ember hourly) | `PythonCharmers/EnergyData@c7bc739` | annual statistics vs independently published figures | 2016 mean 28.98 €/MWh (BNetzA: 28.98); 2017 mean 34.19 (Agora: 34.2); negative hours 2017: 147 (Agora: 146; Ember interpolates gaps); 0 missing hours 2015-01…2026-02 |
-| `smard_actual_generation_DE_15min.csv.zst` | same commit | annual totals and derived CI vs official statistics | 2017 lignite 129.3 TWh (Fraunhofer ISE net public ≈134 TWh); CI 2017 = 423 g/kWh vs UBA 486 g/kWh (difference explained in validation report) |
+Verification levels used below: **(L1)** full-file SHA-256 of the local copy against the pinned mirror commit; **(L2)** sample-row matching against the original publisher; **(L3)** aggregate-statistic matching against independent publications; **(L4)** full-file checksum against the original publisher. **No file reached L4**: the publishers do not publish checksums (OPSD's `datapackage.json` lists none) and their hosts were not reachable from the build environment.
 
-SHA-256 checksums of all raw files are in `data/raw/SHA256SUMS` and are verified by the test suite; `scripts/acquire_data.sh` re-creates the raw folder from the pinned commits.
+| File | Publisher → mirror (pinned) | L1 | L2 | L3 | Licence (checked) |
+|---|---|---|---|---|---|
+| `household_data_60min_singleindex.csv` | OPSD 2020-04-15 → `Menuka-Jeewantha/Solar_Forecast@6d42bee` | yes (`SHA256SUMS`) | 5 rows at two positions (2015-12-27 13–15 h, 2016-02-25 10–11 h), first ~80–100 characters each. The publisher's text was read through a web text-extraction tool (model-mediated), so this is a **sample-prefix match, not a byte-level comparison** | column list identical to OPSD README; size 15.6 MB vs "15 MB" published | CC-BY-4.0 (OPSD datapackage) |
+| `Germany.csv.zst` (Ember hourly) | Ember → `PythonCharmers/EnergyData@c7bc739` | yes | none | 2016 mean 28.98 €/MWh (BNetzA: 28.98); 2017 mean 34.19 (Agora: 34.2); 2017 negative hours 147 (Agora: 146); no missing hours | CC-BY-4.0 (Ember site). Caution: ENTSO-E does not list day-ahead prices among its freely re-usable data; the exchanges own them. Acceptable for academic use with attribution. |
+| `smard_actual_generation_DE_15min.csv.zst` | SMARD → same commit | yes | none | 2017 lignite 129.3 TWh vs ≈ 134 TWh (Fraunhofer ISE, net public); derived CI trend 2016→2017 −6.6 % vs UBA −7.1 % | CC-BY-4.0, attribution "Bundesnetzagentur \| SMARD.de" (SMARD data-use page) |
+
+Mirror repositories are third-party repositories without their own data licence; redistribution rests on the publishers' CC-BY-4.0 licences. `scripts/acquire_data.sh` re-creates the raw folder from the pinned commits; `.gitattributes` keeps the files byte-identical on Windows clones.
+
+What this means: the household data's identity with the publisher's file is supported but not proven; the price and generation files are supported by statistics only. A user with access to the publisher hosts should download the originals and compare SHA-256 with `data/raw/SHA256SUMS` (one command, no code change).
 
 ## 6. What each source contributes and its limitations
 

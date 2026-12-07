@@ -93,4 +93,25 @@ def test_no_copied_days_in_valid_set(processed_ready):
 def test_build_metadata_records_inputs(processed_ready):
     m = json.loads((PROJECT_ROOT / "data/processed/build_metadata.json").read_text())
     for rel, digest in m["inputs_sha256"].items():
+        assert "\\" not in rel, "metadata paths must be POSIX-style (portable across OSes)"
         assert hashlib.sha256((PROJECT_ROOT / rel).read_bytes()).hexdigest() == digest
+
+
+def test_dataset_writer_emits_lf_even_where_os_linesep_is_crlf(tmp_path, monkeypatch):
+    """Regression (Windows): outputs must be byte-identical on every OS.
+
+    pandas.DataFrame.to_csv defaults to os.linesep; on Windows that is CRLF, which made
+    the staged CSV differ from the committed LF file on every line.
+    """
+    import os
+    from aem.data.preprocess import BuildResult, write
+    monkeypatch.setattr(os, "linesep", "\r\n")
+    idx = pd.date_range("2017-01-01", periods=3, freq="1h", tz="UTC", name="timestamp_utc")
+    hourly = pd.DataFrame({"pv_kwh": [0.0, 1.5, 2.25], "split": ["train"] * 3}, index=idx)
+    days = pd.DataFrame({"local_date": ["2017-01-01"], "valid": [True]})
+    write(BuildResult(hourly, days, {"rows": 3}), tmp_path)
+    for name in ("aem_hourly_dataset.csv", "day_index.csv", "build_metadata.json"):
+        data = (tmp_path / name).read_bytes()
+        assert b"\r" not in data, name
+        if name.endswith(".csv"):
+            assert data.endswith(b"\n"), name

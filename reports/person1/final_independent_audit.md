@@ -1,9 +1,9 @@
 # Person 1 — Final Independent Audit and Person 2 Readiness Gate
 
-**Audited:** `github.com/mohamedkhaled5543/adaptive-energy-management` at commit `f6a6f5a` (cloned 2026-12-07).
+**Audited:** `github.com/mohamedkhaled5543/adaptive-energy-management` at commit `e09dd01` (reviewed 2026-12-07).
 **Environment:** Linux, Python 3.13, numpy 2.5.3, pandas 3.0.5, pyyaml 6.0.3, pytest 9.1.1.
 **Evidence:** every number below is produced by `python scripts/audit_checks.py` (→ `reports/person1/audit_evidence.json`) or `python scripts/run_validation.py` (→ `validation_metrics.json`), unless a published source is cited.
-**Status of changes:** made in the working tree only — **not committed or pushed** (as instructed).
+**Status of changes:** the implementation and audit changes described below were committed and pushed in `e09dd01`; this audit report is included in that commit.
 
 ---
 
@@ -110,7 +110,7 @@ Person 2 can access PV, demand, prices, carbon intensity, battery state and limi
 
 ---
 
-## D. Changes made (working tree, uncommitted)
+## D. Changes implemented and committed in `e09dd01`
 | File | Change | Reason |
 |---|---|---|
 | `src/aem/simulator.py` | `OBSERVATION_KEYS`, `ORACLE_KEYS`, `expose_oracle` (default False), `ground_truth()`, valid previous-hour values at t = 0 | Issue B |
@@ -161,7 +161,7 @@ Not run: anything on Windows (no access to the user's machine); the fixes target
 6. **Limitations to disclose in final evaluation:** single household (Konstanz, 2016–17); hourly netting; no December test days; 2017 tariff components for 2016; average direct-CO2 intensity of public generation; warranty-based degradation; synthetic outage/price-volatility scenarios; data obtained from pinned mirrors verified by checksum, sample rows and published statistics.
 
 ## H. Final recommendation
-**Can Person 2 start implementation safely using the current Person 1 deliverables? — YES, once the audit changes in this working tree are applied.**
+**Can Person 2 start implementation safely using the current Person 1 deliverables at `e09dd01`? — YES.**
 
 Evidence: the physical simulator conserves energy to machine precision and enforces every battery and grid constraint under random actions (E1); the data counts are reproducible and explained (D1, D5); the one issue that could silently invalidate RL results (oracle leakage, B1) is fixed and guarded by tests; the reproducibility defect that broke the test suite on non-Windows machines (D3, D4) is fixed; and every remaining limitation is quantified and has a stated experimental mitigation, none of which requires Person 1 rework. Without these changes the answer would be *no*, because of B1 and D3.
 

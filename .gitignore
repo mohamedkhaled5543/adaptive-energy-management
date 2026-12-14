@@ -15,3 +15,11 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Generated improvement-round bulk (regenerable; summaries/checkpoints are kept)
+artifacts/phase3/improvement/**/*.log
+artifacts/phase3/improvement/**/training_logs/*_updates.csv
+artifacts/phase3/improvement/generalization/*/aem_hourly_dataset.csv
+artifacts/phase3/improvement/dashboard_traces.json
+submission_package/
+submission_package.zip

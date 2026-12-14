@@ -23,7 +23,14 @@ The Battery Agent chooses a feasible charge/discharge level, including during ou
 
 The team reward accounts for the operating bill, imported emissions, unmet demand, battery degradation, voluntary curtailment, and the difference between requested and applied battery power outside automatic backup. Terminal inventory is settled on an AC-deliverable basis. The source ledger separates PV, grid and unknown reset energy, allowing the autarky metric to count only realized local PV supply. See the [architecture diagrams](docs/01_engineering_architecture.md) and [technical audit](reports/person2/FINAL_TECHNICAL_AUDIT.md).
 
-## Evaluation and results
+## Evaluation and results (original Phase 2 configuration, historical baseline)
+
+> **Final-model decision:** the improved MAPPO configuration described under
+> "Comprehensive improvement round" below is the project's final MAPPO model
+> and the one used for the final system, demo and headline Phase 3 results.
+> The original MAPPO below is preserved only as a historical baseline so the
+> diagnosis, fix and before/after comparison remain reproducible. It is not
+> the deployed or recommended policy.
 
 Each learner used three seeds and 131,072 steps per seed, with training and model selection confined to the seasonal training and validation splits. Both learned policies and idle were evaluated under the same agent-controlled dispatch rules on all 99 eligible test days across 12 seasonal scenarios. The evaluation reports pooled KPIs, paired results across seeds, a same-protocol replay of the previous policies, and a separate automatic backup reference.
 
@@ -35,19 +42,88 @@ All controllers served all base-test demand. MAPPO lowered the mean base operati
 
 [MAPPO learning curve](artifacts/person2/final_optimization/figures/mappo_learning_curve.png) · [Double DQN learning curve](artifacts/person2/final_optimization/figures/double_dqn_learning_curve.png) · [Validation stability](artifacts/person2/final_optimization/figures/training_stability.png) · [Action distributions](artifacts/person2/final_optimization/figures/action_distributions.png)
 
+## Phase 3 final system
+
+Phase 3 integrates the final system: transparent baselines (causal heuristic and a
+labelled real-time self-consumption reference), paired bootstrap comparison, convergence
+and latency analysis, three XAI methods on actual decisions (feature-group importance,
+counterfactuals, rule-based explanations), and an interactive demonstration dashboard
+(`artifacts/phase3/improvement/Phase3_Demo_Dashboard.html`, self-contained).
+The final MAPPO model is the improved configuration below; the original MAPPO
+configuration is retained only as a historical baseline. Headline held-out
+results for the final system: improved MAPPO serves 99.6% of synthetic-outage
+demand (1.04 kWh unmet, 5-seed mean) versus 90.3% for Double DQN (25.74 kWh,
+5 seeds), 80.2% for the causal heuristic and 32.4% for idle. On connected
+days improved MAPPO has the lowest emissions among causal controllers
+(339.07 kg CO2) with a -69.92 EUR mean bill; the original MAPPO's lower
+connected-day bill (-88.03 EUR) came with only 45.9% outage coverage because
+it did not preserve a useful reserve. The real-time self-consumption
+reference remains an information-advantaged bound, not a fair RL comparator.
+See the
+[final report](reports/phase3/FINAL_REPORT.md),
+[traceability matrix](reports/phase3/TRACEABILITY_MATRIX.md) and
+[audit and fixes](reports/phase3/AUDIT_AND_FIXES.md).
+
+### Comprehensive improvement round
+
+A pre-registered, validation-only improvement round audited why the original
+MAPPO learned weakly and fixed it. Problems found and solved:
+
+1. **Actors barely learned.** Actor entropy stayed near its maximum
+   (battery 1.568/1.609, grid 2.068/2.079) and policy loss was ~0.
+2. **Critic-dominated gradient clipping.** With one shared optimizer, the
+   large critic loss (mean 217.6; returns contain the 20/kWh unmet penalty)
+   and pre-clip gradient norm (mean 28.6 vs a 0.5 clip) starved the actors.
+   Fixed with separate actor/critic optimizers and per-group clipping, plus
+   a Huber critic loss and value weight 0.05.
+3. **Actor updates too weak.** Actor LR 1e-4 with 4 epochs was raised to
+   1e-3 with 8 epochs (critic LR 3e-4, entropy 0.005, rollout 1024), selected
+   on validation only.
+4. **Too little outage experience.** Synthetic-outage training augmentation
+   was raised from 25% to 50% of episodes so reserve-keeping is learned, then
+   verified on fixed and seeded-random outage timing/duration.
+5. **Weak evidence base.** Both algorithms were increased to 5 seeds, with
+   robustness, reward ablations, per-feature XAI and zero-shot generalization
+   to two additional households.
+
+The improved configuration is the final MAPPO model used everywhere in the
+final system. The original configuration and checkpoints are preserved
+unchanged as a historical baseline for the before/after comparison; they are
+not used as the final policy. Improved MAPPO validation score improved
+from -0.818 to -0.074 (5-seed mean); on the held-out synthetic evening outage
+it serves 99.6% of outage demand (1.04 kWh unmet) versus 45.9% (143.81 kWh)
+for the original MAPPO and 90.3% (25.74 kWh, 5 seeds) for Double DQN, and it
+also leads under seeded random outage timing/duration and zero-shot on two
+additional CoSSMic households. Robustness (24 scenarios), reward ablations,
+per-feature XAI and an upgraded interactive dashboard are documented in the
+[improvement report](reports/phase3/improvement/IMPROVEMENT_REPORT.md) and
+[protocol](reports/phase3/improvement/PROTOCOL.md); artifacts are in
+`artifacts/phase3/improvement/`. Test data was never used for selection.
+
 ## Run locally
 
-Use Python 3.13 and the project's virtual environment. From the repository root in PowerShell:
+Use Python 3.12 or 3.13 and the project's virtual environment. Linux/macOS:
 
-```powershell
-$AemPython = ".\.venv\Scripts\python.exe"
-& $AemPython -m pip install -r requirements-rl.txt
-& $AemPython -m pytest -q -ra -W error
-& $AemPython scripts/person2/run_demo.py --checkpoint artifacts/person2/final_optimization/checkpoints/mappo_seed17.pt
-& $AemPython scripts/person2/run_demo.py --checkpoint artifacts/person2/final_optimization/checkpoints/double_dqn_seed17.pt
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-rl.txt
+PYTHONPATH=src .venv/bin/python -m pytest -q -ra -W error
+.venv/bin/python scripts/phase3/run_final.py
+.venv/bin/python scripts/person2/run_demo.py --checkpoint artifacts/person2/gui_handoff/checkpoints/mappo_seed17.pt
+.venv/bin/python scripts/person2/run_demo.py --checkpoint artifacts/person2/gui_handoff/checkpoints/double_dqn_seed17.pt
 ```
 
-The demo loads a saved checkpoint and shows proposed actions, applied battery power, supply by source, reward, emissions and unmet demand during synthetic outages. The [reproducibility guide](reports/person2/PHASE2_REPRODUCIBILITY.md) includes commands for CPU training, checkpoint-only evaluation, charts and report generation.
+Windows PowerShell:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-rl.txt
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m pytest -q -ra -W error
+.\.venv\Scripts\python.exe scripts/phase3/run_final.py
+```
+
+The demo loads a saved checkpoint and shows proposed actions, applied battery power, supply by source, reward, emissions and unmet demand during synthetic outages. The [Phase 3 reproducibility guide](reports/phase3/REPRODUCIBILITY_AND_DEMO.md) includes retraining, evaluation replay and submission packaging commands.
 
 ## Repository layout
 
@@ -58,10 +134,13 @@ The demo loads a saved checkpoint and shows proposed actions, applied battery po
 | `data/` | Raw provenance, frozen processed data and split metadata |
 | `scripts/person2/` | Train, demo, evaluate, compare, audit and report |
 | `tests/` | Physical, causal-observation, reward, algorithm and integration tests |
-| `artifacts/person2/final_optimization/` | Final agent-controlled checkpoints, training diagnostics and benchmarks |
+| `artifacts/person2/final_optimization/` | Final training diagnostics, regenerated evaluation, figures and XAI |
+| `artifacts/person2/gui_handoff/checkpoints/` | Six verified final checkpoints (3 seeds x 2 algorithms) |
+| `src/aem/phase3/`, `scripts/phase3/`, `artifacts/phase3/` | Phase 3 baselines, statistics, explanations, final pipeline, dashboard and results |
+| `reports/phase3/` | Final report, traceability matrix, audit and reproducibility guide |
 | `artifacts/person2/engineering_audit/` | Preserved earlier experiment with automatic outage backup |
 | `reports/person2/` | Technical audit, comparative findings, reproducibility and portfolio summary |
 
 ## Scope and limitations
 
-Results cover one measured household. The outages are synthetic, initial battery energy has unknown origin, and the linear warranty-based fade model extrapolates beyond its documented reference under the default EOL policy. Learned policies can leave demand unmet when storage and PV cannot sustain an outage. Further research could test multiple households, random outage timing, validated aging curves and explicit reliability constraints. The optional perturbation and counterfactual explanations support Phase 3 readiness. Code is MIT-licensed and the underlying data retains the terms listed in the source record.
+Training covers one measured household (zero-shot generalization to two further households is reported in the improvement round). The outages are synthetic, initial battery energy has unknown origin, and the linear warranty-based fade model extrapolates beyond its documented reference under the default EOL policy. Learned policies can leave demand unmet when storage and PV cannot sustain an outage. Further research could test multiple households, random outage timing, validated aging curves and explicit reliability constraints. Phase 3 adds feature-importance, counterfactual and rule-based explanations of actual decisions. Code is MIT-licensed and the underlying data retains the terms listed in the source record.

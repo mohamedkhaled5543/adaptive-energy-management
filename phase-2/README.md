@@ -44,3 +44,15 @@ the original MAPPO is kept here as a historical baseline.
 In the synthetic 17:00-21:00 outage the original MAPPO served only 45.9% of
 outage demand (143.81 kWh unmet), while Double DQN served 93.7%. Diagnosing
 and fixing that weakness is the core of [Phase 3](../phase-3/README.md).
+
+## Contents of this folder
+
+- `source-code/` — `src/`, `configs/`, `scripts/person2/`, `tests/`,
+  requirements and data provenance.
+- `implementation-report/` — the Phase 2 reports (final report, results,
+  XAI, audits, reproducibility, limitations).
+- `experimental-results/` — final optimization evaluation, figures data and
+  XAI outputs.
+- `demonstration/` — demo guide and checkpoint manifest. Checkpoint
+  binaries (`.pt`) and figures (`.png`) are in the submission package;
+  GitHub copies here are the text deliverables.

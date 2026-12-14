@@ -1,0 +1,6 @@
+baseline_protocol: configs/person2/optimization_round2/experiment.yaml
+reserved_protocol: configs/person2/advanced_optimization_search.yaml
+seeds: [197, 211, 223, 227]
+transitions_per_trial: 16384
+total_transition_ceiling: 262144
+challenger_outage_start_hours_local: [16, 17, 18]

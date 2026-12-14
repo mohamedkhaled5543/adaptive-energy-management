@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 from aem.config import DEFAULT_SCENARIO_CONFIG, DEFAULT_SYSTEM_CONFIG, deep_update, load_system_config, load_yaml
-from aem.dataset import TZ, load_day_index
+from aem.dataset import TZ, load_day_index, load_hourly
 from aem.simulator import EnergySystemSimulator
 
 
@@ -33,10 +33,17 @@ class Scenario:
     outage: dict[str, Any] | None = None
     transform: dict[str, Any] | None = None
     system_config_path: Path = DEFAULT_SYSTEM_CONFIG
+    dataset_path: Path | None = None
+    day_index_path: Path | None = None
+    outage_mask_fn: Any = field(default=None, repr=False, compare=False)
+
+    def __post_init__(self):
+        if self.days_per_episode < 1:
+            raise ValueError("Scenario episode length must be positive")
 
     # ---- days -------------------------------------------------------------------------
     def days(self) -> list[str]:
-        di = load_day_index()
+        di = load_day_index(self.day_index_path) if self.day_index_path else load_day_index()
         if self.split == "all":
             sel = di[di["valid"]]
         else:
@@ -85,9 +92,14 @@ class Scenario:
             return out
         return tf
 
-    def make_simulator(self, expose_oracle: bool = False) -> EnergySystemSimulator:
-        return EnergySystemSimulator(self.system_config(), outage_mask_fn=self._outage_fn(),
-                                     exogenous_transform=self._transform_fn(), expose_oracle=expose_oracle)
+    def make_simulator(self, expose_oracle: bool = False, *,
+                       outage_control: str | None = None) -> EnergySystemSimulator:
+        return EnergySystemSimulator(
+            self.system_config(),
+            outage_mask_fn=self.outage_mask_fn if self.outage_mask_fn is not None else self._outage_fn(),
+            exogenous_transform=self._transform_fn(), expose_oracle=expose_oracle,
+            outage_control=outage_control,
+            dataset=load_hourly(self.dataset_path) if self.dataset_path else None)
 
     def contiguous_blocks(self) -> list[list[str]]:
         """This split's days grouped into runs of consecutive calendar days.

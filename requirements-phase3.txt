@@ -1,0 +1,2 @@
+# Optional: final report PDF generation
+reportlab>=4.0

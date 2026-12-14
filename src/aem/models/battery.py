@@ -13,6 +13,7 @@ reaches eol_capacity_fraction * C0 after the warranty throughput (conservative b
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import isfinite
 
 from aem.config import BatteryParams
 
@@ -47,16 +48,25 @@ class Battery:
     def __init__(self, params: BatteryParams, initial_soc: float = 0.5, capacity_kwh: float | None = None):
         self.p = params
         cap = params.usable_capacity_kwh if capacity_kwh is None else float(capacity_kwh)
-        if cap <= 0:
+        if not isfinite(cap) or cap <= 0:
             raise ValueError("capacity must be positive")
         if not params.soc_min - EPS <= initial_soc <= params.soc_max + EPS:
             raise ValueError(f"initial_soc {initial_soc} outside [{params.soc_min}, {params.soc_max}]")
+        initial_soc = min(max(initial_soc, params.soc_min), params.soc_max)
         self.state = BatteryState(energy_kwh=initial_soc * cap, capacity_kwh=cap)
 
     # ---- derived quantities ---------------------------------------------------------
     @property
     def soc(self) -> float:
         return self.state.energy_kwh / self.state.capacity_kwh
+
+    @property
+    def retired(self) -> bool:
+        return self.state.capacity_kwh <= self.p.retirement_capacity_kwh
+
+    @property
+    def usable_ac_energy_kwh(self) -> float:
+        return 0.0 if self.retired else max(self.state.energy_kwh - self.e_min, 0.0) * self.p.discharge_efficiency
 
     @property
     def e_min(self) -> float:
@@ -73,24 +83,36 @@ class Battery:
 
     def max_charge_kw(self, dt: float = 1.0) -> float:
         """Largest feasible AC charging power for a step of length dt [h]."""
+        if not isfinite(dt) or dt <= 0:
+            raise ValueError("Step duration must be finite and positive")
+        if self.retired:
+            return 0.0
         headroom = max(self.e_max - self._energy_after_self_discharge(dt), 0.0)
         return min(self.p.max_charge_kw, headroom / (self.p.charge_efficiency * dt))
 
     def max_discharge_kw(self, dt: float = 1.0) -> float:
         """Largest feasible AC discharging power for a step of length dt [h]."""
+        if not isfinite(dt) or dt <= 0:
+            raise ValueError("Step duration must be finite and positive")
         available = max(self._energy_after_self_discharge(dt) - self.e_min, 0.0)
-        return min(self.p.max_discharge_kw, available * self.p.discharge_efficiency / dt)
+        fade_room = max(self.state.capacity_kwh - self.p.retirement_capacity_kwh, 0.0)
+        return min(self.p.max_discharge_kw, available * self.p.discharge_efficiency / dt,
+                   fade_room / self.p.fade_kwh_per_kwh_throughput / dt)
 
     # ---- dynamics ---------------------------------------------------------------------
     def step(self, charge_kw: float, discharge_kw: float, dt: float = 1.0) -> BatteryStepResult:
         """Apply an already-feasible (charge, discharge) pair. Raises if infeasible."""
-        if charge_kw < -EPS or discharge_kw < -EPS:
+        if not isfinite(charge_kw) or not isfinite(discharge_kw) or charge_kw < -EPS or discharge_kw < -EPS:
             raise ValueError("powers must be non-negative")
         if charge_kw > EPS and discharge_kw > EPS:
             raise ValueError("simultaneous charging and discharging is not allowed")
-        if charge_kw > self.max_charge_kw(dt) + 1e-7 or discharge_kw > self.max_discharge_kw(dt) + 1e-7:
+        max_charge, max_discharge = self.max_charge_kw(dt), self.max_discharge_kw(dt)
+        if charge_kw > max_charge + EPS or discharge_kw > max_discharge + EPS:
             raise ValueError("requested power exceeds feasible limit; clip before calling step()")
-        charge_kw, discharge_kw = max(charge_kw, 0.0), max(discharge_kw, 0.0)
+        charge_kw = min(max(charge_kw, 0.0), max_charge)
+        discharge_kw = min(max(discharge_kw, 0.0), max_discharge)
+        if charge_kw > 0 and discharge_kw > 0:
+            raise ValueError("simultaneous charging and discharging is not allowed")
         s = self.state
         e0, c0, soc0 = s.energy_kwh, s.capacity_kwh, self.soc
         e_sd = self._energy_after_self_discharge(dt)
@@ -99,8 +121,13 @@ class Battery:
         e1 = e_sd + self.p.charge_efficiency * e_ch - e_dis / self.p.discharge_efficiency
         # numerical guard only (feasibility was checked above to 1e-7 kWh)
         e1 = min(max(e1, self.e_min), self.e_max)
-        fade = e_dis * self.p.fade_kwh_per_kwh_throughput
-        s.capacity_kwh = c0 - fade
+        retirement = self.p.retirement_capacity_kwh
+        if e_dis and e_dis >= (c0 - retirement) / self.p.fade_kwh_per_kwh_throughput:
+            s.capacity_kwh = retirement
+            fade = c0 - retirement
+        else:
+            fade = e_dis * self.p.fade_kwh_per_kwh_throughput
+            s.capacity_kwh = c0 - fade
         s.energy_kwh = min(e1, self.p.soc_max * s.capacity_kwh)  # stored energy cannot exceed faded max
         # conversion loss defined so that the battery's own energy balance closes exactly:
         # E_after = E_before - self_discharge + charge - discharge - loss

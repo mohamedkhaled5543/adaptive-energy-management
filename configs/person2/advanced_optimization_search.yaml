@@ -1,0 +1,54 @@
+# Preregistered search before expensive training or reserved-condition evaluation.
+base_config: configs/person2/final_optimization.yaml
+input_date_filters:
+  train:
+    seasonal_split: train
+    before: '2017-01-01'
+  validation:
+    seasonal_split: validation
+    from: '2017-01-01'
+    before: '2017-07-01'
+  reserved:
+    seasonal_split: test
+    from: '2017-07-01'
+stages:
+  screening: {seeds: [17, 29], steps: 8192, validation_interval: 4096}
+  promotion: {seeds: [17, 29, 43], steps: 32768, validation_interval: 8192, earliest_stop: 16384}
+  confirmation: {seeds: [101, 113, 127, 139, 151, 163, 179, 191], steps: 65536, validation_interval: 8192, earliest_stop: 32768}
+  early_stopping: {patience_checks: 3, minimum_reward_improvement_per_hour: 0.005}
+max_transitions: 2949120
+mappo:
+  control: {}
+  entropy: {mappo: {entropy: 0.01}}
+  learning_rate: {mappo: {lr: 0.0003}}
+  ppo_clip: {mappo: {clip: 0.10}}
+  gae_lambda: {mappo: {gae_lambda: 0.90}}
+  update_cadence: {mappo: {rollout_size: 1024, batch_size: 64, epochs: 2}}
+  network_width: {hidden_width: 96}
+  gradient_cap: {gradient_clip: 0.25}
+double_dqn:
+  control: {}
+  learning_rate: {double_dqn: {lr: 0.00015}}
+  replay_capacity: {double_dqn: {replay_size: 4096}}
+  warmup: {double_dqn: {warmup: 2048}}
+  target_sync: {double_dqn: {target_interval: 1024}}
+  exploration: {double_dqn: {epsilon_decay_fraction: 0.50, epsilon_end: 0.10}}
+  batch_size: {double_dqn: {batch_size: 256}}
+  network_width: {hidden_width: 96}
+training_augmentation:
+  soc: [0.25, 0.80]
+  capacity_fraction: [0.80, 1.00]
+  pv_scale: [0.80, 1.20]
+  demand_scale: [0.90, 1.20]
+  outage_duration_hours: [1, 5]
+reserved_synthetic_profile:
+  schedule_seed: 20261214
+  low_soc: [0.12, 0.20]
+  high_soc: [0.85, 0.93]
+  aged_capacity_fraction: [0.72, 0.79]
+  low_pv_scale: [0.55, 0.70]
+  high_demand_scale: [1.25, 1.40]
+  outage_duration_hours: [6, 8]
+confirmation_gate:
+  one_sided_p_threshold_per_algorithm: 0.025
+  max_outage_served_fraction_drop_per_seed: 0.01

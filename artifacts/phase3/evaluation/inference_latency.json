@@ -1,0 +1,12 @@
+{
+  "mappo": {
+    "repetitions": 2000,
+    "milliseconds_per_joint_decision": 0.08445053100012956,
+    "decisions_per_second": 11841.251773756945
+  },
+  "double_dqn": {
+    "repetitions": 2000,
+    "milliseconds_per_joint_decision": 0.08157504999985576,
+    "decisions_per_second": 12258.650163276248
+  }
+}

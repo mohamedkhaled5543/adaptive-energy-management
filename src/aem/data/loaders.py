@@ -30,8 +30,12 @@ SMARD_RENAME = {
 }
 
 
-def load_household(path: Path = OPSD_FILE) -> pd.DataFrame:
-    """OPSD/CoSSMic residential4: hourly PV, grid import and grid export energy (kWh).
+def load_household(path: Path = OPSD_FILE, household: str = HOUSEHOLD) -> pd.DataFrame:
+    """OPSD/CoSSMic household: hourly PV, grid import and grid export energy (kWh).
+
+    ``household`` selects any CoSSMic residence with pv/grid_import/grid_export
+    cumulative meters (residential3, residential4, residential6); the default
+    preserves the original Phase 1 dataset exactly.
 
     The source columns are cumulative meter readings (kWh). In the 60-min file the value
     at ``utc_timestamp`` t is the last reading inside [t, t+1h) (OPSD processing notebook:
@@ -41,7 +45,9 @@ def load_household(path: Path = OPSD_FILE) -> pd.DataFrame:
     Returns columns: pv_kwh, grid_import_kwh, grid_export_kwh, and boolean
     ``<name>_interpolated`` flags taken from OPSD's ``interpolated`` marker column.
     """
-    cols = ["utc_timestamp", "interpolated", *METER_COLS.values()]
+    meter_cols = {"pv": f"{household}_pv", "grid_import": f"{household}_grid_import",
+                  "grid_export": f"{household}_grid_export"}
+    cols = ["utc_timestamp", "interpolated", *meter_cols.values()]
     df = pd.read_csv(path, usecols=cols, low_memory=False)
     df.index = pd.to_datetime(df.pop("utc_timestamp"), utc=True)
     if not df.index.is_monotonic_increasing or df.index.has_duplicates:
@@ -49,7 +55,7 @@ def load_household(path: Path = OPSD_FILE) -> pd.DataFrame:
     # OPSD lists the names of interpolated columns, separated by " | ".
     flag_sets = df.pop("interpolated").fillna("").map(lambda s: {x.strip() for x in s.split("|") if x.strip()})
     out = pd.DataFrame(index=df.index)
-    for name, col in METER_COLS.items():
+    for name, col in meter_cols.items():
         cumulative = df[col]
         energy = cumulative.diff()
         if (energy < -1e-9).any():
@@ -57,7 +63,7 @@ def load_household(path: Path = OPSD_FILE) -> pd.DataFrame:
         out[f"{name}_kwh"] = energy
         out[f"{name}_interpolated"] = flag_sets.map(lambda xs, c=col: c in xs).astype(bool)
     # an interval's energy is interpolated if either bounding reading was interpolated
-    for name in METER_COLS:
+    for name in meter_cols:
         f = out[f"{name}_interpolated"]
         out[f"{name}_interpolated"] = f | f.shift(1, fill_value=False)
     out.index.name = "timestamp_utc"

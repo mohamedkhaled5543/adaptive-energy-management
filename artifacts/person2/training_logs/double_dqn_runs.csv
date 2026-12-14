@@ -1,0 +1,4 @@
+algorithm,seed,steps,device,smoke,runtime_seconds,validation_seconds,selected_step,validation_score,checkpoint,mean_cumulative_reward,mean_episode_hours
+double_dqn,17,32768,cpu,False,71.60437739999907,13.229725900004269,24576,-0.2123580881106103,D:\Energy_RL\adaptive-energy-management\artifacts\person2\checkpoints\double_dqn_seed17.pt,-17.85177576318902,106.72312703583061
+double_dqn,29,32768,cpu,False,69.01862109999638,12.415536200001952,24576,-0.15019933430188565,D:\Energy_RL\adaptive-energy-management\artifacts\person2\checkpoints\double_dqn_seed29.pt,-31.345856482422523,108.37209302325581
+double_dqn,43,32768,cpu,False,70.0354190999933,12.379160299999057,32768,-0.09184736485014477,D:\Energy_RL\adaptive-energy-management\artifacts\person2\checkpoints\double_dqn_seed43.pt,-22.88611338824635,116.10992907801419

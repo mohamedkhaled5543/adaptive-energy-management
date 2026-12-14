@@ -33,6 +33,8 @@ battery:
   # EMEA warranty Rev. 1.16: Germany 80 % retention at 10 years; "any other application"
   # limited to 37.8 MWh aggregate throughput measured at battery AC output.
   eol_capacity_fraction: 0.80  # [SPEC]
+  eol_policy: linear_extrapolation  # [ASSUMPTION] or retire_at_eol
+  minimum_operating_capacity_fraction: 0.01  # [ASSUMPTION] retire at positive capacity under extrapolation
   warranty_throughput_kwh: 37800.0  # [SPEC]
   # Monetisation of fade (reported separately; reward weighting is a Person 2 choice):
   replacement_cost_eur_per_kwh: 1300.0  # [STUDY, secondary] RWTH ISEA Speichermonitoring 2018 as reported by pv-magazine/solarserver: avg end-2017 system price incl. power electronics + VAT

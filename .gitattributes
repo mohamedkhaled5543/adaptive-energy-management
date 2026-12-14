@@ -13,3 +13,6 @@ reports/**/*.json text eol=lf
 # 3) Binary files: no conversion, no textual diff.
 *.zst binary
 *.png binary
+
+# 4) Configuration text is LF everywhere so input fingerprints are OS-independent.
+configs/**/*.yaml text eol=lf

@@ -1,0 +1,257 @@
+seed,step,grid_status,channel,action,label,steps,fraction
+17,16384,connected,battery,0,max_discharge,3178,0.20073269327943405
+17,16384,connected,battery,1,medium_discharge,3322,0.20982819605861547
+17,16384,connected,battery,2,idle,3248,0.20515411824153612
+17,16384,connected,battery,3,medium_charge,2990,0.18885800909550277
+17,16384,connected,battery,4,max_charge,3094,0.19542698332491157
+17,16384,connected,grid,0,"curtail=0, grid_charge=False, export=True",2166,0.13681152097018695
+17,16384,connected,grid,1,"curtail=0, grid_charge=False, export=False",2034,0.12847397675593733
+17,16384,connected,grid,2,"curtail=0, grid_charge=True, export=True",1909,0.12057857503789793
+17,16384,connected,grid,3,"curtail=0, grid_charge=True, export=False",2048,0.12935826174835777
+17,16384,connected,grid,4,"curtail=0.25, grid_charge=False, export=True",1994,0.12594744820616474
+17,16384,connected,grid,5,"curtail=0.25, grid_charge=False, export=False",1872,0.11824153612935827
+17,16384,connected,grid,6,"curtail=0.25, grid_charge=True, export=True",2012,0.1270843860535624
+17,16384,connected,grid,7,"curtail=0.25, grid_charge=True, export=False",1797,0.11350429509853462
+17,16384,connected,battery_applied,0,discharge,4274,0.26995957554320366
+17,16384,connected,battery_applied,1,idle,8988,0.5677109651339061
+17,16384,connected,battery_applied,2,charge,2570,0.16232945932289033
+17,16384,outage,battery,0,max_discharge,116,0.21014492753623187
+17,16384,outage,battery,1,medium_discharge,120,0.21739130434782608
+17,16384,outage,battery,2,idle,104,0.18840579710144928
+17,16384,outage,battery,3,medium_charge,106,0.19202898550724637
+17,16384,outage,battery,4,max_charge,106,0.19202898550724637
+17,16384,outage,grid,0,"curtail=0, grid_charge=False, export=True",71,0.1286231884057971
+17,16384,outage,grid,1,"curtail=0, grid_charge=False, export=False",67,0.1213768115942029
+17,16384,outage,grid,2,"curtail=0, grid_charge=True, export=True",79,0.1431159420289855
+17,16384,outage,grid,3,"curtail=0, grid_charge=True, export=False",54,0.09782608695652174
+17,16384,outage,grid,4,"curtail=0.25, grid_charge=False, export=True",75,0.1358695652173913
+17,16384,outage,grid,5,"curtail=0.25, grid_charge=False, export=False",60,0.10869565217391304
+17,16384,outage,grid,6,"curtail=0.25, grid_charge=True, export=True",84,0.15217391304347827
+17,16384,outage,grid,7,"curtail=0.25, grid_charge=True, export=False",62,0.11231884057971014
+17,16384,outage,battery_applied,0,discharge,164,0.2971014492753623
+17,16384,outage,battery_applied,1,idle,381,0.6902173913043478
+17,16384,outage,battery_applied,2,charge,7,0.012681159420289856
+17,32768,connected,battery,0,max_discharge,3790,0.24294871794871795
+17,32768,connected,battery,1,medium_discharge,3272,0.20974358974358975
+17,32768,connected,battery,2,idle,3120,0.2
+17,32768,connected,battery,3,medium_charge,2708,0.17358974358974358
+17,32768,connected,battery,4,max_charge,2710,0.1737179487179487
+17,32768,connected,grid,0,"curtail=0, grid_charge=False, export=True",2047,0.13121794871794873
+17,32768,connected,grid,1,"curtail=0, grid_charge=False, export=False",1876,0.12025641025641026
+17,32768,connected,grid,2,"curtail=0, grid_charge=True, export=True",1979,0.12685897435897436
+17,32768,connected,grid,3,"curtail=0, grid_charge=True, export=False",1927,0.12352564102564102
+17,32768,connected,grid,4,"curtail=0.25, grid_charge=False, export=True",2066,0.13243589743589743
+17,32768,connected,grid,5,"curtail=0.25, grid_charge=False, export=False",2048,0.13128205128205128
+17,32768,connected,grid,6,"curtail=0.25, grid_charge=True, export=True",1913,0.12262820512820513
+17,32768,connected,grid,7,"curtail=0.25, grid_charge=True, export=False",1744,0.1117948717948718
+17,32768,connected,battery_applied,0,discharge,4630,0.2967948717948718
+17,32768,connected,battery_applied,1,idle,8435,0.5407051282051282
+17,32768,connected,battery_applied,2,charge,2535,0.1625
+17,32768,outage,battery,0,max_discharge,170,0.21683673469387754
+17,32768,outage,battery,1,medium_discharge,184,0.23469387755102042
+17,32768,outage,battery,2,idle,139,0.17729591836734693
+17,32768,outage,battery,3,medium_charge,133,0.16964285714285715
+17,32768,outage,battery,4,max_charge,158,0.20153061224489796
+17,32768,outage,grid,0,"curtail=0, grid_charge=False, export=True",97,0.12372448979591837
+17,32768,outage,grid,1,"curtail=0, grid_charge=False, export=False",109,0.13903061224489796
+17,32768,outage,grid,2,"curtail=0, grid_charge=True, export=True",92,0.11734693877551021
+17,32768,outage,grid,3,"curtail=0, grid_charge=True, export=False",105,0.13392857142857142
+17,32768,outage,grid,4,"curtail=0.25, grid_charge=False, export=True",97,0.12372448979591837
+17,32768,outage,grid,5,"curtail=0.25, grid_charge=False, export=False",95,0.1211734693877551
+17,32768,outage,grid,6,"curtail=0.25, grid_charge=True, export=True",88,0.11224489795918367
+17,32768,outage,grid,7,"curtail=0.25, grid_charge=True, export=False",101,0.1288265306122449
+17,32768,outage,battery_applied,0,discharge,257,0.3278061224489796
+17,32768,outage,battery_applied,1,idle,505,0.6441326530612245
+17,32768,outage,battery_applied,2,charge,22,0.02806122448979592
+17,49152,connected,battery,0,max_discharge,4186,0.26582841176097033
+17,49152,connected,battery,1,medium_discharge,3323,0.2110243220930971
+17,49152,connected,battery,2,idle,3075,0.1952752905315298
+17,49152,connected,battery,3,medium_charge,2380,0.15113989966342795
+17,49152,connected,battery,4,max_charge,2783,0.1767320759509748
+17,49152,connected,grid,0,"curtail=0, grid_charge=False, export=True",2208,0.14021718422556678
+17,49152,connected,grid,1,"curtail=0, grid_charge=False, export=False",1788,0.11354543722613832
+17,49152,connected,grid,2,"curtail=0, grid_charge=True, export=True",2252,0.14301136724455452
+17,49152,connected,grid,3,"curtail=0, grid_charge=True, export=False",1961,0.12453165682352194
+17,49152,connected,grid,4,"curtail=0.25, grid_charge=False, export=True",2150,0.13653394297326474
+17,49152,connected,grid,5,"curtail=0.25, grid_charge=False, export=False",1831,0.1162761160856036
+17,49152,connected,grid,6,"curtail=0.25, grid_charge=True, export=True",1938,0.12307106115450563
+17,49152,connected,grid,7,"curtail=0.25, grid_charge=True, export=False",1619,0.10281323426684448
+17,49152,connected,battery_applied,0,discharge,4733,0.30056518701974977
+17,49152,connected,battery_applied,1,idle,8593,0.5456912427764019
+17,49152,connected,battery_applied,2,charge,2421,0.15374357020384835
+17,49152,outage,battery,0,max_discharge,155,0.24332810047095763
+17,49152,outage,battery,1,medium_discharge,142,0.22291993720565148
+17,49152,outage,battery,2,idle,126,0.1978021978021978
+17,49152,outage,battery,3,medium_charge,95,0.14913657770800628
+17,49152,outage,battery,4,max_charge,119,0.18681318681318682
+17,49152,outage,grid,0,"curtail=0, grid_charge=False, export=True",97,0.152276295133438
+17,49152,outage,grid,1,"curtail=0, grid_charge=False, export=False",88,0.13814756671899528
+17,49152,outage,grid,2,"curtail=0, grid_charge=True, export=True",87,0.13657770800627944
+17,49152,outage,grid,3,"curtail=0, grid_charge=True, export=False",88,0.13814756671899528
+17,49152,outage,grid,4,"curtail=0.25, grid_charge=False, export=True",69,0.10832025117739404
+17,49152,outage,grid,5,"curtail=0.25, grid_charge=False, export=False",61,0.09576138147566719
+17,49152,outage,grid,6,"curtail=0.25, grid_charge=True, export=True",82,0.12872841444270017
+17,49152,outage,grid,7,"curtail=0.25, grid_charge=True, export=False",65,0.10204081632653061
+17,49152,outage,battery_applied,0,discharge,189,0.2967032967032967
+17,49152,outage,battery_applied,1,idle,428,0.6718995290423861
+17,49152,outage,battery_applied,2,charge,20,0.03139717425431711
+17,65536,connected,battery,0,max_discharge,4960,0.3184181806509597
+17,65536,connected,battery,1,medium_discharge,3196,0.2051742954355781
+17,65536,connected,battery,2,idle,2721,0.17468061886114142
+17,65536,connected,battery,3,medium_charge,2321,0.1490017333247737
+17,65536,connected,battery,4,max_charge,2379,0.15272517172754702
+17,65536,connected,grid,0,"curtail=0, grid_charge=False, export=True",2109,0.13539192399049882
+17,65536,connected,grid,1,"curtail=0, grid_charge=False, export=False",2033,0.13051293573858894
+17,65536,connected,grid,2,"curtail=0, grid_charge=True, export=True",2128,0.13661167105347627
+17,65536,connected,grid,3,"curtail=0, grid_charge=True, export=False",1857,0.11921422610258715
+17,65536,connected,grid,4,"curtail=0.25, grid_charge=False, export=True",2119,0.136033896128908
+17,65536,connected,grid,5,"curtail=0.25, grid_charge=False, export=False",1793,0.11510560441676831
+17,65536,connected,grid,6,"curtail=0.25, grid_charge=True, export=True",1977,0.12691789176349746
+17,65536,connected,grid,7,"curtail=0.25, grid_charge=True, export=False",1561,0.10021185080567503
+17,65536,connected,battery_applied,0,discharge,4997,0.32079347756307375
+17,65536,connected,battery_applied,1,idle,8257,0.5300763946844707
+17,65536,connected,battery_applied,2,charge,2323,0.14913012775245554
+17,65536,outage,battery,0,max_discharge,277,0.34324659231722426
+17,65536,outage,battery,1,medium_discharge,176,0.218091697645601
+17,65536,outage,battery,2,idle,134,0.16604708798017348
+17,65536,outage,battery,3,medium_charge,109,0.13506815365551425
+17,65536,outage,battery,4,max_charge,111,0.137546468401487
+17,65536,outage,grid,0,"curtail=0, grid_charge=False, export=True",97,0.12019826517967781
+17,65536,outage,grid,1,"curtail=0, grid_charge=False, export=False",126,0.15613382899628253
+17,65536,outage,grid,2,"curtail=0, grid_charge=True, export=True",106,0.13135068153655513
+17,65536,outage,grid,3,"curtail=0, grid_charge=True, export=False",96,0.11895910780669144
+17,65536,outage,grid,4,"curtail=0.25, grid_charge=False, export=True",98,0.12143742255266418
+17,65536,outage,grid,5,"curtail=0.25, grid_charge=False, export=False",95,0.11771995043370508
+17,65536,outage,grid,6,"curtail=0.25, grid_charge=True, export=True",101,0.1251548946716233
+17,65536,outage,grid,7,"curtail=0.25, grid_charge=True, export=False",88,0.1090458488228005
+17,65536,outage,battery_applied,0,discharge,281,0.34820322180916974
+17,65536,outage,battery_applied,1,idle,507,0.6282527881040892
+17,65536,outage,battery_applied,2,charge,19,0.023543990086741014
+17,81920,connected,battery,0,max_discharge,4726,0.29926545086119555
+17,81920,connected,battery,1,medium_discharge,3602,0.2280901722391084
+17,81920,connected,battery,2,idle,2894,0.18325734549138806
+17,81920,connected,battery,3,medium_charge,2244,0.14209726443768997
+17,81920,connected,battery,4,max_charge,2326,0.14728976697061805
+17,81920,connected,grid,0,"curtail=0, grid_charge=False, export=True",2097,0.1327887537993921
+17,81920,connected,grid,1,"curtail=0, grid_charge=False, export=False",2041,0.12924265450861194
+17,81920,connected,grid,2,"curtail=0, grid_charge=True, export=True",2183,0.13823454913880445
+17,81920,connected,grid,3,"curtail=0, grid_charge=True, export=False",1939,0.12278368794326242
+17,81920,connected,grid,4,"curtail=0.25, grid_charge=False, export=True",2098,0.13285207700101317
+17,81920,connected,grid,5,"curtail=0.25, grid_charge=False, export=False",1877,0.11885764944275583
+17,81920,connected,grid,6,"curtail=0.25, grid_charge=True, export=True",1921,0.12164387031408308
+17,81920,connected,grid,7,"curtail=0.25, grid_charge=True, export=False",1636,0.103596757852077
+17,81920,connected,battery_applied,0,discharge,5253,0.3326367781155015
+17,81920,connected,battery_applied,1,idle,8243,0.5219731509625126
+17,81920,connected,battery_applied,2,charge,2296,0.1453900709219858
+17,81920,outage,battery,0,max_discharge,189,0.31925675675675674
+17,81920,outage,battery,1,medium_discharge,128,0.21621621621621623
+17,81920,outage,battery,2,idle,113,0.19087837837837837
+17,81920,outage,battery,3,medium_charge,87,0.14695945945945946
+17,81920,outage,battery,4,max_charge,75,0.1266891891891892
+17,81920,outage,grid,0,"curtail=0, grid_charge=False, export=True",91,0.15371621621621623
+17,81920,outage,grid,1,"curtail=0, grid_charge=False, export=False",73,0.12331081081081081
+17,81920,outage,grid,2,"curtail=0, grid_charge=True, export=True",90,0.15202702702702703
+17,81920,outage,grid,3,"curtail=0, grid_charge=True, export=False",58,0.09797297297297297
+17,81920,outage,grid,4,"curtail=0.25, grid_charge=False, export=True",79,0.13344594594594594
+17,81920,outage,grid,5,"curtail=0.25, grid_charge=False, export=False",62,0.10472972972972973
+17,81920,outage,grid,6,"curtail=0.25, grid_charge=True, export=True",70,0.11824324324324324
+17,81920,outage,grid,7,"curtail=0.25, grid_charge=True, export=False",69,0.11655405405405406
+17,81920,outage,battery_applied,0,discharge,176,0.2972972972972973
+17,81920,outage,battery_applied,1,idle,397,0.6706081081081081
+17,81920,outage,battery_applied,2,charge,19,0.03209459459459459
+17,98304,connected,battery,0,max_discharge,4271,0.2736417221937468
+17,98304,connected,battery,1,medium_discharge,3928,0.25166581240389546
+17,98304,connected,battery,2,idle,2690,0.17234751409533572
+17,98304,connected,battery,3,medium_charge,2075,0.1329446437724244
+17,98304,connected,battery,4,max_charge,2644,0.16940030753459764
+17,98304,connected,grid,0,"curtail=0, grid_charge=False, export=True",2065,0.13230394669400308
+17,98304,connected,grid,1,"curtail=0, grid_charge=False, export=False",1949,0.12487186058431574
+17,98304,connected,grid,2,"curtail=0, grid_charge=True, export=True",2066,0.1323680164018452
+17,98304,connected,grid,3,"curtail=0, grid_charge=True, export=False",1919,0.12294976934905177
+17,98304,connected,grid,4,"curtail=0.25, grid_charge=False, export=True",1957,0.1253844182470528
+17,98304,connected,grid,5,"curtail=0.25, grid_charge=False, export=False",2133,0.13666068682726806
+17,98304,connected,grid,6,"curtail=0.25, grid_charge=True, export=True",1926,0.1233982573039467
+17,98304,connected,grid,7,"curtail=0.25, grid_charge=True, export=False",1593,0.10206304459251665
+17,98304,connected,battery_applied,0,discharge,5263,0.337198872373142
+17,98304,connected,battery_applied,1,idle,8134,0.5211430035879037
+17,98304,connected,battery_applied,2,charge,2211,0.1416581240389544
+17,98304,outage,battery,0,max_discharge,233,0.3002577319587629
+17,98304,outage,battery,1,medium_discharge,193,0.24871134020618557
+17,98304,outage,battery,2,idle,141,0.18170103092783504
+17,98304,outage,battery,3,medium_charge,84,0.10824742268041238
+17,98304,outage,battery,4,max_charge,125,0.16108247422680413
+17,98304,outage,grid,0,"curtail=0, grid_charge=False, export=True",98,0.12628865979381443
+17,98304,outage,grid,1,"curtail=0, grid_charge=False, export=False",99,0.12757731958762886
+17,98304,outage,grid,2,"curtail=0, grid_charge=True, export=True",96,0.12371134020618557
+17,98304,outage,grid,3,"curtail=0, grid_charge=True, export=False",117,0.15077319587628865
+17,98304,outage,grid,4,"curtail=0.25, grid_charge=False, export=True",81,0.10438144329896908
+17,98304,outage,grid,5,"curtail=0.25, grid_charge=False, export=False",100,0.12886597938144329
+17,98304,outage,grid,6,"curtail=0.25, grid_charge=True, export=True",111,0.14304123711340205
+17,98304,outage,grid,7,"curtail=0.25, grid_charge=True, export=False",74,0.09536082474226804
+17,98304,outage,battery_applied,0,discharge,276,0.3556701030927835
+17,98304,outage,battery_applied,1,idle,481,0.6198453608247423
+17,98304,outage,battery_applied,2,charge,19,0.024484536082474227
+17,114688,connected,battery,0,max_discharge,5030,0.32003563020932746
+17,114688,connected,battery,1,medium_discharge,4195,0.26690844308710315
+17,114688,connected,battery,2,idle,2317,0.14741999109244766
+17,114688,connected,battery,3,medium_charge,1808,0.1150346758287205
+17,114688,connected,battery,4,max_charge,2367,0.15060125978240121
+17,114688,connected,grid,0,"curtail=0, grid_charge=False, export=True",2222,0.1413755805815359
+17,114688,connected,grid,1,"curtail=0, grid_charge=False, export=False",1925,0.12247884456321181
+17,114688,connected,grid,2,"curtail=0, grid_charge=True, export=True",2362,0.15028313291340586
+17,114688,connected,grid,3,"curtail=0, grid_charge=True, export=False",1900,0.12088821021823504
+17,114688,connected,grid,4,"curtail=0.25, grid_charge=False, export=True",1984,0.126232741617357
+17,114688,connected,grid,5,"curtail=0.25, grid_charge=False, export=False",1914,0.12177896545142203
+17,114688,connected,grid,6,"curtail=0.25, grid_charge=True, export=True",1944,0.12368772666539415
+17,114688,connected,grid,7,"curtail=0.25, grid_charge=True, export=False",1466,0.09327479798943819
+17,114688,connected,battery_applied,0,discharge,5546,0.35286632308964816
+17,114688,connected,battery_applied,1,idle,8061,0.5128841381943119
+17,114688,connected,battery_applied,2,charge,2110,0.13424953871603995
+17,114688,outage,battery,0,max_discharge,222,0.3328335832083958
+17,114688,outage,battery,1,medium_discharge,192,0.28785607196401797
+17,114688,outage,battery,2,idle,85,0.12743628185907047
+17,114688,outage,battery,3,medium_charge,64,0.095952023988006
+17,114688,outage,battery,4,max_charge,104,0.15592203898050974
+17,114688,outage,grid,0,"curtail=0, grid_charge=False, export=True",96,0.14392803598200898
+17,114688,outage,grid,1,"curtail=0, grid_charge=False, export=False",84,0.12593703148425786
+17,114688,outage,grid,2,"curtail=0, grid_charge=True, export=True",80,0.1199400299850075
+17,114688,outage,grid,3,"curtail=0, grid_charge=True, export=False",76,0.11394302848575712
+17,114688,outage,grid,4,"curtail=0.25, grid_charge=False, export=True",80,0.1199400299850075
+17,114688,outage,grid,5,"curtail=0.25, grid_charge=False, export=False",89,0.13343328335832083
+17,114688,outage,grid,6,"curtail=0.25, grid_charge=True, export=True",91,0.136431784107946
+17,114688,outage,grid,7,"curtail=0.25, grid_charge=True, export=False",71,0.10644677661169415
+17,114688,outage,battery_applied,0,discharge,207,0.3103448275862069
+17,114688,outage,battery_applied,1,idle,444,0.6656671664167916
+17,114688,outage,battery_applied,2,charge,16,0.0239880059970015
+17,131072,connected,battery,0,max_discharge,6180,0.400804202607173
+17,131072,connected,battery,1,medium_discharge,3892,0.2524158505739672
+17,131072,connected,battery,2,idle,2122,0.1376224139049225
+17,131072,connected,battery,3,medium_charge,1287,0.08346844801867825
+17,131072,connected,battery,4,max_charge,1938,0.1256890848952591
+17,131072,connected,grid,0,"curtail=0, grid_charge=False, export=True",1992,0.12919125753939945
+17,131072,connected,grid,1,"curtail=0, grid_charge=False, export=False",1791,0.11615539269732149
+17,131072,connected,grid,2,"curtail=0, grid_charge=True, export=True",2486,0.16122965172838705
+17,131072,connected,grid,3,"curtail=0, grid_charge=True, export=False",1800,0.11673908813801154
+17,131072,connected,grid,4,"curtail=0.25, grid_charge=False, export=True",1882,0.12205720215318762
+17,131072,connected,grid,5,"curtail=0.25, grid_charge=False, export=False",1959,0.1270510409235359
+17,131072,connected,grid,6,"curtail=0.25, grid_charge=True, export=True",1981,0.12847785200077827
+17,131072,connected,grid,7,"curtail=0.25, grid_charge=True, export=False",1528,0.09909851481937869
+17,131072,connected,battery_applied,0,discharge,5870,0.3806991374278488
+17,131072,connected,battery_applied,1,idle,7800,0.5058693819313833
+17,131072,connected,battery_applied,2,charge,1749,0.11343148064076788
+17,131072,outage,battery,0,max_discharge,413,0.42797927461139895
+17,131072,outage,battery,1,medium_discharge,233,0.24145077720207253
+17,131072,outage,battery,2,idle,123,0.12746113989637306
+17,131072,outage,battery,3,medium_charge,63,0.06528497409326425
+17,131072,outage,battery,4,max_charge,133,0.1378238341968912
+17,131072,outage,grid,0,"curtail=0, grid_charge=False, export=True",136,0.14093264248704662
+17,131072,outage,grid,1,"curtail=0, grid_charge=False, export=False",111,0.11502590673575129
+17,131072,outage,grid,2,"curtail=0, grid_charge=True, export=True",146,0.15129533678756477
+17,131072,outage,grid,3,"curtail=0, grid_charge=True, export=False",123,0.12746113989637306
+17,131072,outage,grid,4,"curtail=0.25, grid_charge=False, export=True",121,0.12538860103626942
+17,131072,outage,grid,5,"curtail=0.25, grid_charge=False, export=False",132,0.13678756476683937
+17,131072,outage,grid,6,"curtail=0.25, grid_charge=True, export=True",98,0.10155440414507771
+17,131072,outage,grid,7,"curtail=0.25, grid_charge=True, export=False",98,0.10155440414507771
+17,131072,outage,battery_applied,0,discharge,354,0.36683937823834195
+17,131072,outage,battery_applied,1,idle,585,0.6062176165803109
+17,131072,outage,battery_applied,2,charge,26,0.02694300518134715

@@ -1,0 +1,36 @@
+seeds:
+- 17
+- 29
+timesteps: 49152
+validation_interval: 16384
+max_training_days: 7
+training_outage_probability: 0.25
+outage:
+  start_hour_local: 17
+  duration_h: 4
+  every_n_days: 1
+outage_control: agent
+cpu_threads: 1
+hidden_width: 64
+gamma: 0.99
+gradient_clip: 0.5
+mappo:
+  lr: 0.0001
+  batch_size: 128
+  rollout_size: 2048
+  gae_lambda: 0.95
+  clip: 0.2
+  entropy: 0.03
+  value_weight: 0.05
+  epochs: 4
+  critic_loss: huber
+double_dqn:
+  lr: 0.0003
+  batch_size: 128
+  replay_size: 50000
+  warmup: 512
+  update_interval: 4
+  target_interval: 512
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay_fraction: 0.8

@@ -50,3 +50,14 @@ python3 -m venv .venv
 PYTHONPATH=src .venv/bin/python -m pytest -q -ra -W error
 .venv/bin/python scripts/phase3/run_final.py
 ```
+
+## Contents of this folder
+
+- `final-implementation/` — Phase 3 code (`src/aem/phase3`, improved
+  `src/aem/rl`), `scripts/phase3/` and `tests/phase3/`.
+- `final-report/` — final report, improvement report and protocol,
+  traceability matrix, audit and reproducibility guide.
+- `deliverables/` — robustness, ablation, XAI, generalization and final
+  evaluation results, plus the interactive demo dashboard. Checkpoint
+  binaries (`.pt`), figures (`.png`) and the final report PDF are in the
+  submission package; GitHub copies here are the text deliverables.

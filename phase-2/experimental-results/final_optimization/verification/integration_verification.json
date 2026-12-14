@@ -1,0 +1,116 @@
+{
+  "checkpoints_verified": 6,
+  "checkpoints": [
+    {
+      "file": "double_dqn_seed17.pt",
+      "sha256": "d1633625fe6964454943eac55692a80d5d4903b505ac7ffbc7cfda12bd65f801",
+      "manifest_sha256": "d1633625fe6964454943eac55692a80d5d4903b505ac7ffbc7cfda12bd65f801",
+      "hash_matches_manifest": true,
+      "algorithm": "double_dqn",
+      "seed": 17,
+      "selected_step": 131072,
+      "outage_control": "agent",
+      "validation_selection_score": -0.16316881292951713,
+      "parameters": 22810,
+      "input_checksums_match": true
+    },
+    {
+      "file": "double_dqn_seed29.pt",
+      "sha256": "5f8d4d7cb15a308bcda29d2d8be83f53c29c6892bbed8d0b0837e4efaea2c734",
+      "manifest_sha256": "5f8d4d7cb15a308bcda29d2d8be83f53c29c6892bbed8d0b0837e4efaea2c734",
+      "hash_matches_manifest": true,
+      "algorithm": "double_dqn",
+      "seed": 29,
+      "selected_step": 114688,
+      "outage_control": "agent",
+      "validation_selection_score": -0.09820517659450148,
+      "parameters": 22810,
+      "input_checksums_match": true
+    },
+    {
+      "file": "double_dqn_seed43.pt",
+      "sha256": "fd3d6b106c3f87caa8f9071612234810bbf28e0704a6a21d6e8d5b412837bc90",
+      "manifest_sha256": "fd3d6b106c3f87caa8f9071612234810bbf28e0704a6a21d6e8d5b412837bc90",
+      "hash_matches_manifest": true,
+      "algorithm": "double_dqn",
+      "seed": 43,
+      "selected_step": 131072,
+      "outage_control": "agent",
+      "validation_selection_score": -0.07822662201595941,
+      "parameters": 22810,
+      "input_checksums_match": true
+    },
+    {
+      "file": "mappo_seed17.pt",
+      "sha256": "ce5037aa672bb81ca35dbcf2a0dcd89a777f91053f54c36890732f99b3bbc173",
+      "manifest_sha256": "ce5037aa672bb81ca35dbcf2a0dcd89a777f91053f54c36890732f99b3bbc173",
+      "hash_matches_manifest": true,
+      "algorithm": "mappo",
+      "seed": 17,
+      "selected_step": 81920,
+      "outage_control": "agent",
+      "validation_selection_score": -0.8954167854698591,
+      "parameters": 16910,
+      "input_checksums_match": true
+    },
+    {
+      "file": "mappo_seed29.pt",
+      "sha256": "0fb783dd25df8b8719b611cf4db10d06c91aa2e91e68038a83711316ccc73940",
+      "manifest_sha256": "0fb783dd25df8b8719b611cf4db10d06c91aa2e91e68038a83711316ccc73940",
+      "hash_matches_manifest": true,
+      "algorithm": "mappo",
+      "seed": 29,
+      "selected_step": 114688,
+      "outage_control": "agent",
+      "validation_selection_score": -0.8021991024764022,
+      "parameters": 16910,
+      "input_checksums_match": true
+    },
+    {
+      "file": "mappo_seed43.pt",
+      "sha256": "85f67e9cb51b4fcddb9554e750201d98efe5dde2f584f7c4a2956161e44e1390",
+      "manifest_sha256": "85f67e9cb51b4fcddb9554e750201d98efe5dde2f584f7c4a2956161e44e1390",
+      "hash_matches_manifest": true,
+      "algorithm": "mappo",
+      "seed": 43,
+      "selected_step": 16384,
+      "outage_control": "agent",
+      "validation_selection_score": -0.7570653183482816,
+      "parameters": 16910,
+      "input_checksums_match": true
+    }
+  ],
+  "input_sha256_canonical": {
+    "data/processed/aem_hourly_dataset.csv": "e3d4e6c7e8cc8eb4384cbe00659ee3dfe2b91cc7c38592bf3070ac3c4ec56e70",
+    "data/processed/day_index.csv": "f201007a87c31cd706d54f1b3049dc841177493b329ea17fc8ef9b3d60771e31",
+    "configs/system.yaml": "7954f7b90a774ce0f44f966a8612dcafe78adf7a0fe478eebf136303a7a6eb4e",
+    "configs/scenarios.yaml": "1e94e5dca736c2234364cfbd9e2c7b0ee02c651cd50e244d6cdabdb2540a1b7f"
+  },
+  "scenarios_evaluated": [
+    "base_test",
+    "outage_stress_test",
+    "load_high_test",
+    "pv_low_test",
+    "battery_aged_test",
+    "outage_low_soc_test",
+    "outage_high_soc_test",
+    "flat_tariff_test",
+    "spot_export_test",
+    "pv_high_test",
+    "battery_reserve_test",
+    "price_volatility_test"
+  ],
+  "hours_per_scenario": 2377,
+  "physical_audit_hours": 28524,
+  "max_physical_residual_kwh": 4.440892098500626e-15,
+  "demo_trace_hours_per_controller": 168,
+  "rule_based_explanations": 18,
+  "quick_mode": false,
+  "figures": [
+    "convergence_validation.png",
+    "final_comparison_base_test.png",
+    "final_comparison_outage_stress_test.png",
+    "xai_feature_importance.png"
+  ],
+  "dashboard": "demo/index.html"
+}

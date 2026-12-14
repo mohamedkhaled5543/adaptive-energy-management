@@ -1,0 +1,6 @@
+fallback_plan: configs/person2/model_excellence/stage_e_fallback.yaml
+previous_run: artifacts/person2/model_excellence/stage_e_fallback_2026-12-14
+arms: [original, reserve_only, recovery_only, combined]
+bootstrap_replicates: 10000
+bootstrap_seed: 2026121504
+prior_regression_minimum_kwh: 0.00000001

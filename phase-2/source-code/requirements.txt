@@ -1,0 +1,7 @@
+# Person 1 (data pipeline + simulator)
+numpy>=1.26
+pandas>=2.2
+pyyaml>=6.0
+matplotlib>=3.8      # validation figures only
+pytest>=8.0
+# optional: zstandard (decompress raw .zst files without Node.js)

@@ -1,0 +1,17 @@
+{
+  "algorithm": "double_dqn",
+  "label": "no_degradation",
+  "seed": 29,
+  "timesteps": 65536,
+  "reward_variant": "no_degradation",
+  "runtime_seconds": 134.117674352,
+  "selected_step": 65536,
+  "validation_best": -0.1891713895081781,
+  "validation_first": -0.5379111533303172,
+  "validation_final": -0.1891713895081781,
+  "best_base_validation_reward_per_hour": -0.02376548908606432,
+  "best_outage_validation_reward_per_hour": -0.3545772899302919,
+  "best_outage_validation_served_energy_fraction": 0.977126538463343,
+  "best_outage_validation_unmet_kwh": 38.90826129000753,
+  "checkpoint": "artifacts/phase3/improvement/ablation/no_degradation/seed29/checkpoints/double_dqn_seed29.pt"
+}

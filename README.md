@@ -125,6 +125,23 @@ $env:PYTHONPATH = "src"
 
 The demo loads a saved checkpoint and shows proposed actions, applied battery power, supply by source, reward, emissions and unmet demand during synthetic outages. The [Phase 3 reproducibility guide](reports/phase3/REPRODUCIBILITY_AND_DEMO.md) includes retraining, evaluation replay and submission packaging commands.
 
+## Repository organization by phase
+
+The repository is organized around the three official project phases. Each
+phase folder states its official deliverables and links directly to the
+code, reports, results and demonstration that satisfy them. Shared source
+code stays in `src/`, `configs/` and `tests/` because Phase 3 builds on the
+Phase 2 implementation; duplicating it per phase would break imports and
+reproducibility. The submission builder
+(`scripts/phase3/build_submission.py`) assembles the literal Phase 1/2/3
+folders with copies for the Google Drive submission.
+
+| Phase | Official deliverables | Folder |
+| --- | --- | --- |
+| Phase 1 | Project Description and Team Information | [`phase-1/`](phase-1/README.md) |
+| Phase 2 | Source Code, Implementation Report, Experimental Results, Demonstration | [`phase-2/`](phase-2/README.md) |
+| Phase 3 | Final Project Implementation, Final Report, Remaining Deliverables | [`phase-3/`](phase-3/README.md) |
+
 ## Repository layout
 
 | Path | Contents |

@@ -1,0 +1,363 @@
+[
+  {
+    "algorithm": "final_mappo",
+    "episode_start": "2016-10-08",
+    "timestamp_local": "2016-10-08 12:00:00+02:00",
+    "hour_of_day": 12,
+    "soc": 0.4779818909529718,
+    "grid_available": true,
+    "battery_decision": "idle",
+    "grid_decision": "curtail=0, grid_charge=False, export=True",
+    "score_margins": {
+      "battery": 0.3520761728286743,
+      "grid": 3.604570150375366
+    },
+    "reasons": [
+      "Battery idles at SOC 48%, consistent with avoiding conversion losses and wear when neither charging nor discharging pays.",
+      "Previous hour PV minus load was +1.48 kWh (PV 1.98, load 0.50), the most recent causal signal of surplus or deficit.",
+      "Grid Agent forbids grid charging, so any charging must come from local PV.",
+      "Grid Agent permits PV export at 0.123 EUR/kWh."
+    ],
+    "caveat": "Rule-based account of conditions consistent with the decision; it does not prove the network's internal cause. See the feature-importance and counterfactual analyses for measured input sensitivity."
+  },
+  {
+    "algorithm": "final_mappo",
+    "episode_start": "2016-10-08",
+    "timestamp_local": "2016-10-08 16:00:00+02:00",
+    "hour_of_day": 16,
+    "soc": 0.6737623066526514,
+    "grid_available": true,
+    "battery_decision": "max_charge",
+    "grid_decision": "curtail=0, grid_charge=False, export=True",
+    "score_margins": {
+      "battery": 2.1080832481384277,
+      "grid": 1.5926196575164795
+    },
+    "reasons": [
+      "Battery charges at SOC 67% with import price 0.302 EUR/kWh, consistent with storing PV surplus or buying before a higher-price period.",
+      "Previous hour PV minus load was +0.46 kWh (PV 1.39, load 0.93), the most recent causal signal of surplus or deficit.",
+      "Grid Agent forbids grid charging, so any charging must come from local PV.",
+      "Grid Agent permits PV export at 0.123 EUR/kWh."
+    ],
+    "caveat": "Rule-based account of conditions consistent with the decision; it does not prove the network's internal cause. See the feature-importance and counterfactual analyses for measured input sensitivity."
+  },
+  {
+    "algorithm": "final_mappo",
+    "episode_start": "2016-10-08",
+    "timestamp_local": "2016-10-08 17:00:00+02:00",
+    "hour_of_day": 17,
+    "soc": 0.6806490549435948,
+    "grid_available": false,
+    "battery_decision": "max_discharge",
+    "grid_decision": "curtail=0.25, grid_charge=False, export=True",
+    "score_margins": {
+      "battery": 3.7398650646209717,
+      "grid": 0.7290651798248291
+    },
+    "reasons": [
+      "Grid is unavailable (synthetic outage): export and grid charging are physically disabled, so only the Battery Agent's setpoint can act.",
+      "Battery discharges at SOC 68%, consistent with serving local demand that PV and the grid cannot cover during the outage."
+    ],
+    "caveat": "Rule-based account of conditions consistent with the decision; it does not prove the network's internal cause. See the feature-importance and counterfactual analyses for measured input sensitivity."
+  },
+  {
+    "algorithm": "final_mappo",
+    "episode_start": "2016-10-08",
+    "timestamp_local": "2016-10-08 19:00:00+02:00",
+    "hour_of_day": 19,
+    "soc": 0.5700905644269401,
+    "grid_available": false,
+    "battery_decision": "max_discharge",
+    "grid_decision": "curtail=0.25, grid_charge=False, export=True",
+    "score_margins": {
+      "battery": 4.015398263931274,
+      "grid": 2.2505123615264893
+    },
+    "reasons": [
+      "Grid is unavailable (synthetic outage): export and grid charging are physically disabled, so only the Battery Agent's setpoint can act.",
+      "Battery discharges at SOC 57%, consistent with serving local demand that PV and the grid cannot cover during the outage."
+    ],
+    "caveat": "Rule-based account of conditions consistent with the decision; it does not prove the network's internal cause. See the feature-importance and counterfactual analyses for measured input sensitivity."
+  },
+  {
+    "algorithm": "final_mappo",
+    "episode_start": "2016-10-08",
+    "timestamp_local": "2016-10-08 20:00:00+02:00",
+    "hour_of_day": 20,
+    "soc": 0.54455881314864,
+    "grid_available": false,
+    "battery_decision": "max_discharge",
+    "grid_decision": "curtail=0.25, grid_charge=False, export=True",
+    "score_margins": {
+      "battery": 4.043908596038818,
+      "grid": 3.0051651000976562
+    },
+    "reasons": [
+      "Grid is unavailable (synthetic outage): export and grid charging are physically disabled, so only the Battery Agent's setpoint can act.",
+      "Battery discharges at SOC 54%, consistent with serving local demand that PV and the grid cannot cover during the outage."
+    ],
+    "caveat": "Rule-based account of conditions consistent with the decision; it does not prove the network's internal cause. See the feature-importance and counterfactual analyses for measured input sensitivity."
+  },
+  {
+    "algorithm": "final_mappo",
+    "episode_start": "2016-10-08",
+    "timestamp_local": "2016-10-08 21:00:00+02:00",
+    "hour_of_day": 21,
+    "soc": 0.4999756350182512,
+    "grid_available": true,
+    "battery_decision": "max_charge",
+    "grid_decision": "curtail=0.25, grid_charge=False, export=True",
+    "score_margins": {
+      "battery": 0.3352024555206299,
+      "grid": 4.197674095630646
+    },
+    "reasons": [
+      "Battery charges at SOC 50% with import price 0.300 EUR/kWh, consistent with storing PV surplus or buying before a higher-price period.",
+      "Previous hour PV minus load was -0.57 kWh (PV 0.00, load 0.57), the most recent causal signal of surplus or deficit.",
+      "Grid Agent forbids grid charging, so any charging must come from local PV.",
+      "Grid Agent permits PV export at 0.123 EUR/kWh.",
+      "Grid Agent voluntarily curtails 25% of PV, which trades export revenue against the curtailment penalty in the reward."
+    ],
+    "caveat": "Rule-based account of conditions consistent with the decision; it does not prove the network's internal cause. See the feature-importance and counterfactual analyses for measured input sensitivity."
+  },
+  {
+    "algorithm": "final_double_dqn",
+    "episode_start": "2016-10-08",
+    "timestamp_local": "2016-10-08 12:00:00+02:00",
+    "hour_of_day": 12,
+    "soc": 0.5081602522640333,
+    "grid_available": true,
+    "battery_decision": "max_charge",
+    "grid_decision": "curtail=0, grid_charge=False, export=True",
+    "score_margins": {
+      "battery": 0.06683862209320068,
+      "grid": 0.06392288208007812
+    },
+    "reasons": [
+      "Battery charges at SOC 51% with import price 0.298 EUR/kWh, consistent with storing PV surplus or buying before a higher-price period.",
+      "Previous hour PV minus load was +1.48 kWh (PV 1.98, load 0.50), the most recent causal signal of surplus or deficit.",
+      "Grid Agent forbids grid charging, so any charging must come from local PV.",
+      "Grid Agent permits PV export at 0.123 EUR/kWh."
+    ],
+    "caveat": "Rule-based account of conditions consistent with the decision; it does not prove the network's internal cause. See the feature-importance and counterfactual analyses for measured input sensitivity."
+  },
+  {
+    "algorithm": "final_double_dqn",
+    "episode_start": "2016-10-08",
+    "timestamp_local": "2016-10-08 16:00:00+02:00",
+    "hour_of_day": 16,
+    "soc": 1.0,
+    "grid_available": true,
+    "battery_decision": "idle",
+    "grid_decision": "curtail=0, grid_charge=False, export=True",
+    "score_margins": {
+      "battery": 0.04352566599845886,
+      "grid": 0.037920087575912476
+    },
+    "reasons": [
+      "Battery idles at SOC 100%, consistent with avoiding conversion losses and wear when neither charging nor discharging pays.",
+      "Previous hour PV minus load was +0.46 kWh (PV 1.39, load 0.93), the most recent causal signal of surplus or deficit.",
+      "Grid Agent forbids grid charging, so any charging must come from local PV.",
+      "Grid Agent permits PV export at 0.123 EUR/kWh."
+    ],
+    "caveat": "Rule-based account of conditions consistent with the decision; it does not prove the network's internal cause. See the feature-importance and counterfactual analyses for measured input sensitivity."
+  },
+  {
+    "algorithm": "final_double_dqn",
+    "episode_start": "2016-10-08",
+    "timestamp_local": "2016-10-08 17:00:00+02:00",
+    "hour_of_day": 17,
+    "soc": 1.0,
+    "grid_available": false,
+    "battery_decision": "max_discharge",
+    "grid_decision": "curtail=0.25, grid_charge=True, export=False",
+    "score_margins": {
+      "battery": 0.295145183801651,
+      "grid": 0.10228431224822998
+    },
+    "reasons": [
+      "Grid is unavailable (synthetic outage): export and grid charging are physically disabled, so only the Battery Agent's setpoint can act.",
+      "Battery discharges at SOC 100%, consistent with serving local demand that PV and the grid cannot cover during the outage."
+    ],
+    "caveat": "Rule-based account of conditions consistent with the decision; it does not prove the network's internal cause. See the feature-importance and counterfactual analyses for measured input sensitivity."
+  },
+  {
+    "algorithm": "final_double_dqn",
+    "episode_start": "2016-10-08",
+    "timestamp_local": "2016-10-08 19:00:00+02:00",
+    "hour_of_day": 19,
+    "soc": 0.8894430446933332,
+    "grid_available": false,
+    "battery_decision": "max_discharge",
+    "grid_decision": "curtail=0.25, grid_charge=True, export=False",
+    "score_margins": {
+      "battery": 0.7750256061553955,
+      "grid": 0.07755601406097412
+    },
+    "reasons": [
+      "Grid is unavailable (synthetic outage): export and grid charging are physically disabled, so only the Battery Agent's setpoint can act.",
+      "Battery discharges at SOC 89%, consistent with serving local demand that PV and the grid cannot cover during the outage."
+    ],
+    "caveat": "Rule-based account of conditions consistent with the decision; it does not prove the network's internal cause. See the feature-importance and counterfactual analyses for measured input sensitivity."
+  },
+  {
+    "algorithm": "final_double_dqn",
+    "episode_start": "2016-10-08",
+    "timestamp_local": "2016-10-08 20:00:00+02:00",
+    "hour_of_day": 20,
+    "soc": 0.8639116479459018,
+    "grid_available": false,
+    "battery_decision": "max_discharge",
+    "grid_decision": "curtail=0.25, grid_charge=True, export=False",
+    "score_margins": {
+      "battery": 0.7972879707813263,
+      "grid": 0.0410078763961792
+    },
+    "reasons": [
+      "Grid is unavailable (synthetic outage): export and grid charging are physically disabled, so only the Battery Agent's setpoint can act.",
+      "Battery discharges at SOC 86%, consistent with serving local demand that PV and the grid cannot cover during the outage."
+    ],
+    "caveat": "Rule-based account of conditions consistent with the decision; it does not prove the network's internal cause. See the feature-importance and counterfactual analyses for measured input sensitivity."
+  },
+  {
+    "algorithm": "final_double_dqn",
+    "episode_start": "2016-10-08",
+    "timestamp_local": "2016-10-08 21:00:00+02:00",
+    "hour_of_day": 21,
+    "soc": 0.8193290888905916,
+    "grid_available": true,
+    "battery_decision": "idle",
+    "grid_decision": "curtail=0, grid_charge=False, export=True",
+    "score_margins": {
+      "battery": 0.05450829863548279,
+      "grid": 0.04346191883087158
+    },
+    "reasons": [
+      "Battery idles at SOC 82%, consistent with avoiding conversion losses and wear when neither charging nor discharging pays.",
+      "Previous hour PV minus load was -0.57 kWh (PV 0.00, load 0.57), the most recent causal signal of surplus or deficit.",
+      "Grid Agent forbids grid charging, so any charging must come from local PV.",
+      "Grid Agent permits PV export at 0.123 EUR/kWh."
+    ],
+    "caveat": "Rule-based account of conditions consistent with the decision; it does not prove the network's internal cause. See the feature-importance and counterfactual analyses for measured input sensitivity."
+  },
+  {
+    "algorithm": "original_mappo",
+    "episode_start": "2016-10-08",
+    "timestamp_local": "2016-10-08 12:00:00+02:00",
+    "hour_of_day": 12,
+    "soc": 0.2538150623660004,
+    "grid_available": true,
+    "battery_decision": "max_discharge",
+    "grid_decision": "curtail=0, grid_charge=True, export=True",
+    "score_margins": {
+      "battery": 0.07201045751571655,
+      "grid": 0.1315709874033928
+    },
+    "reasons": [
+      "Battery discharges at SOC 25% with import price 0.298 EUR/kWh, consistent with offsetting grid imports and their emissions.",
+      "Previous hour PV minus load was +1.48 kWh (PV 1.98, load 0.50), the most recent causal signal of surplus or deficit.",
+      "Grid Agent permits grid charging.",
+      "Grid Agent permits PV export at 0.123 EUR/kWh."
+    ],
+    "caveat": "Rule-based account of conditions consistent with the decision; it does not prove the network's internal cause. See the feature-importance and counterfactual analyses for measured input sensitivity."
+  },
+  {
+    "algorithm": "original_mappo",
+    "episode_start": "2016-10-08",
+    "timestamp_local": "2016-10-08 16:00:00+02:00",
+    "hour_of_day": 16,
+    "soc": 0.2538150623660004,
+    "grid_available": true,
+    "battery_decision": "max_discharge",
+    "grid_decision": "curtail=0, grid_charge=True, export=True",
+    "score_margins": {
+      "battery": 0.14186115562915802,
+      "grid": 0.08483466506004333
+    },
+    "reasons": [
+      "Battery discharges at SOC 25% with import price 0.302 EUR/kWh, consistent with offsetting grid imports and their emissions.",
+      "Previous hour PV minus load was +0.46 kWh (PV 1.39, load 0.93), the most recent causal signal of surplus or deficit.",
+      "Grid Agent permits grid charging.",
+      "Grid Agent permits PV export at 0.123 EUR/kWh."
+    ],
+    "caveat": "Rule-based account of conditions consistent with the decision; it does not prove the network's internal cause. See the feature-importance and counterfactual analyses for measured input sensitivity."
+  },
+  {
+    "algorithm": "original_mappo",
+    "episode_start": "2016-10-08",
+    "timestamp_local": "2016-10-08 17:00:00+02:00",
+    "hour_of_day": 17,
+    "soc": 0.2538150623660004,
+    "grid_available": false,
+    "battery_decision": "max_discharge",
+    "grid_decision": "curtail=0, grid_charge=True, export=True",
+    "score_margins": {
+      "battery": 0.1596677601337433,
+      "grid": 0.019381947815418243
+    },
+    "reasons": [
+      "Grid is unavailable (synthetic outage): export and grid charging are physically disabled, so only the Battery Agent's setpoint can act.",
+      "Battery discharges at SOC 25%, consistent with serving local demand that PV and the grid cannot cover during the outage."
+    ],
+    "caveat": "Rule-based account of conditions consistent with the decision; it does not prove the network's internal cause. See the feature-importance and counterfactual analyses for measured input sensitivity."
+  },
+  {
+    "algorithm": "original_mappo",
+    "episode_start": "2016-10-08",
+    "timestamp_local": "2016-10-08 19:00:00+02:00",
+    "hour_of_day": 19,
+    "soc": 0.1432516944279451,
+    "grid_available": false,
+    "battery_decision": "max_discharge",
+    "grid_decision": "curtail=0, grid_charge=True, export=False",
+    "score_margins": {
+      "battery": 0.1703493297100067,
+      "grid": 0.013161391019821167
+    },
+    "reasons": [
+      "Grid is unavailable (synthetic outage): export and grid charging are physically disabled, so only the Battery Agent's setpoint can act.",
+      "Battery discharges at SOC 14%, consistent with serving local demand that PV and the grid cannot cover during the outage."
+    ],
+    "caveat": "Rule-based account of conditions consistent with the decision; it does not prove the network's internal cause. See the feature-importance and counterfactual analyses for measured input sensitivity."
+  },
+  {
+    "algorithm": "original_mappo",
+    "episode_start": "2016-10-08",
+    "timestamp_local": "2016-10-08 20:00:00+02:00",
+    "hour_of_day": 20,
+    "soc": 0.11771881678200954,
+    "grid_available": false,
+    "battery_decision": "max_discharge",
+    "grid_decision": "curtail=0, grid_charge=True, export=False",
+    "score_margins": {
+      "battery": 0.17043107748031616,
+      "grid": 0.02522169053554535
+    },
+    "reasons": [
+      "Grid is unavailable (synthetic outage): export and grid charging are physically disabled, so only the Battery Agent's setpoint can act.",
+      "Battery discharges at SOC 12%, consistent with serving local demand that PV and the grid cannot cover during the outage."
+    ],
+    "caveat": "Rule-based account of conditions consistent with the decision; it does not prove the network's internal cause. See the feature-importance and counterfactual analyses for measured input sensitivity."
+  },
+  {
+    "algorithm": "original_mappo",
+    "episode_start": "2016-10-08",
+    "timestamp_local": "2016-10-08 21:00:00+02:00",
+    "hour_of_day": 21,
+    "soc": 0.07313367180138221,
+    "grid_available": true,
+    "battery_decision": "max_discharge",
+    "grid_decision": "curtail=0, grid_charge=True, export=False",
+    "score_margins": {
+      "battery": 0.1619817614555359,
+      "grid": 0.01588486135005951
+    },
+    "reasons": [
+      "Battery discharges at SOC 7% with import price 0.300 EUR/kWh, consistent with offsetting grid imports and their emissions.",
+      "Previous hour PV minus load was -0.57 kWh (PV 0.00, load 0.57), the most recent causal signal of surplus or deficit.",
+      "Grid Agent permits grid charging.",
+      "Grid Agent forbids export, so surplus PV is stored or curtailed."
+    ],
+    "caveat": "Rule-based account of conditions consistent with the decision; it does not prove the network's internal cause. See the feature-importance and counterfactual analyses for measured input sensitivity."
+  }
+]

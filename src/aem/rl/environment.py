@@ -64,6 +64,15 @@ class EnergyEnv(gym.Env):
         return self._normal_sim.cfg
 
     @property
+    def simulator(self):
+        """Active simulator, for labelled real-time reference controllers only.
+
+        Learned policies never receive this object; they act on the causal
+        observation vectors returned by reset()/step().
+        """
+        return self._sim
+
+    @property
     def outage_control(self):
         return self._normal_sim.outage_control
 

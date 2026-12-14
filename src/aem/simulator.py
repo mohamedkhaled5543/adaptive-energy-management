@@ -86,7 +86,7 @@ class EnergySystemSimulator:
 
     def __init__(self, config: SystemConfig | None = None, *, outage_mask_fn=None,
                  exogenous_transform=None, require_valid_days: bool = True, expose_oracle: bool = False,
-                 outage_control: str | None = None):
+                 outage_control: str | None = None, dataset=None):
         self.cfg = config or load_system_config()
         if outage_control is not None and outage_control not in OUTAGE_CONTROL_MODES:
             raise ValueError(f"Unknown outage control: {outage_control!r}")
@@ -97,6 +97,7 @@ class EnergySystemSimulator:
         self._outage_mask_fn = outage_mask_fn          # f(index_utc) -> bool array (True = outage)
         self._transform = exogenous_transform          # f(DataFrame) -> DataFrame
         self.require_valid_days = require_valid_days
+        self._dataset = dataset  # optional processed hourly frame (generalization households)
         self._t = 0
         self._horizon = 0
         self.history: list[dict[str, float]] = []
@@ -121,7 +122,8 @@ class EnergySystemSimulator:
             start_utc, horizon = pd.Timestamp(start), int(horizon_hours)
         if horizon <= 0:
             raise ValueError("horizon must be positive")
-        data = window(start_utc, horizon).copy()
+        data = (window(start_utc, horizon) if self._dataset is None
+                else window(start_utc, horizon, self._dataset)).copy()
         if self.require_valid_days and not data["day_valid"].astype(bool).all():
             bad = sorted(set(data.loc[~data["day_valid"].astype(bool), "local_date"]))
             raise ValueError(f"episode touches invalid (quality-excluded) days: {bad}")
@@ -149,7 +151,9 @@ class EnergySystemSimulator:
         """
         nan = (float("nan"),) * 3
         try:
-            row = window(pd.Timestamp(start_utc) - pd.Timedelta(hours=1), 1).iloc[0]
+            row = (window(pd.Timestamp(start_utc) - pd.Timedelta(hours=1), 1)
+                   if self._dataset is None else
+                   window(pd.Timestamp(start_utc) - pd.Timedelta(hours=1), 1, self._dataset)).iloc[0]
         except ValueError:
             return nan
         vals = (row["pv_kwh"] * self.cfg.pv_scale, row["load_kwh"] * self.cfg.demand_scale,

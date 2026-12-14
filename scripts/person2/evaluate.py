@@ -11,7 +11,7 @@ from aem.rl.checkpoints import ALGORITHMS, load_checkpoint
 from aem.rl.environment import EnergyEnv
 from aem.rl.evaluation import action_profile, evaluate_policy, heldout_scenarios
 from aem.rl.rewards import Reward
-from aem.rl.training import input_checksums
+from aem.rl.training import input_checksums, input_checksums_match
 from aem.rl.xai import explain
 from aem.simulator import OUTAGE_CONTROL_MODES
 
@@ -53,7 +53,7 @@ def main():
             if (metadata["algorithm"], metadata["seed"]) != (algorithm, seed):
                 raise ValueError(f"Checkpoint identity mismatch for {path}")
             experiment = metadata.get("experiment")
-            if experiment and experiment["input_sha256"] != input_checksums():
+            if experiment and not input_checksums_match(experiment["input_sha256"]):
                 raise ValueError(f"Dataset or physical scenario configuration differs from training for {path}")
             objective = Reward(**metadata["reward_config"])
             trained_mode = metadata["config"].get("outage_control")

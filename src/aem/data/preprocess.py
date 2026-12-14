@@ -109,13 +109,13 @@ def assign_split_blocks(local_date: pd.Timestamp, valid: bool) -> str:
     return "train" if block < 0 else BLOCK_PATTERN[block % len(BLOCK_PATTERN)]
 
 
-def build(system_config_path: Path | None = None) -> BuildResult:
+def build(system_config_path: Path | None = None, household: str = "DE_KN_residential4") -> BuildResult:
     cfg = load_system_config(system_config_path) if system_config_path else load_system_config()
     start = pd.Timestamp(STUDY_START_LOCAL, tz=TZ).tz_convert("UTC")
     end = pd.Timestamp(STUDY_END_LOCAL, tz=TZ).tz_convert("UTC")
     index = pd.date_range(start, end, freq="1h", inclusive="left", name="timestamp_utc")
 
-    hh = load_household().reindex(index)
+    hh = load_household(household=household).reindex(index)
     prices = load_ember_prices().reindex(index)
     gen, ci_filled = load_smard_generation()
     gen, ci_filled = gen.reindex(index), ci_filled.reindex(index)
@@ -190,7 +190,7 @@ def build(system_config_path: Path | None = None) -> BuildResult:
 
     metadata = {
         "study_period_local": [STUDY_START_LOCAL, STUDY_END_LOCAL],
-        "household": "DE_KN_residential4 (OPSD household_data 2020-04-15)",
+        "household": f"{household} (OPSD household_data 2020-04-15)",
         "rows": int(len(df)),
         "days_total": int(len(days)),
         "days_valid": int(days["valid"].sum()),

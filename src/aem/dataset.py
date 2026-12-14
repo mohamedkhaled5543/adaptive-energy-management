@@ -33,8 +33,8 @@ def day_bounds_utc(local_date: str) -> tuple[pd.Timestamp, pd.Timestamp]:
     return start.tz_convert("UTC"), end.tz_convert("UTC")
 
 
-def window(start_utc: pd.Timestamp, n_hours: int) -> pd.DataFrame:
-    df = load_hourly()
+def window(start_utc: pd.Timestamp, n_hours: int, df: pd.DataFrame | None = None) -> pd.DataFrame:
+    df = load_hourly() if df is None else df
     start_utc = pd.Timestamp(start_utc)
     start_utc = start_utc.tz_localize("UTC") if start_utc.tz is None else start_utc.tz_convert("UTC")
     idx = pd.date_range(start_utc, periods=n_hours, freq="1h")

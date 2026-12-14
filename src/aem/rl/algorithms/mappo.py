@@ -28,7 +28,21 @@ class MAPPO(nn.Module):
             nn.init.orthogonal_(actor[-1].weight, gain=0.01)
             nn.init.zeros_(actor[-1].bias)
         self.to(self.device)
-        self.optimizer = torch.optim.Adam(self.parameters(), lr=self.h["lr"])
+        # Optional separate actor/critic optimizers. The original single-optimizer
+        # configuration remains the default for checkpoint compatibility. Separate
+        # optimizers prevent the large critic loss (returns include a 20/kWh unmet
+        # penalty) from dominating the shared gradient clipping budget and
+        # starving the actors, which the Phase 3 audit found in the original runs
+        # (actor entropy stayed near its maximum for all of training).
+        if "actor_lr" in self.h or "critic_lr" in self.h:
+            self.actor_optimizer = torch.optim.Adam(
+                self.actors.parameters(), lr=self.h.get("actor_lr", self.h["lr"]))
+            self.critic_optimizer = torch.optim.Adam(
+                self.critic.parameters(), lr=self.h.get("critic_lr", self.h["lr"]))
+            self.optimizer = None
+        else:
+            self.optimizer = torch.optim.Adam(self.parameters(), lr=self.h["lr"])
+            self.actor_optimizer = self.critic_optimizer = None
         self.gradient_clip = config["gradient_clip"]
         self.value_loss = {"mse": mse_loss, "huber": huber_loss}[self.h.get("critic_loss", "mse")]
 
@@ -91,7 +105,10 @@ class MAPPO(nn.Module):
                 values = self.critic(obs["critic"][indices]).squeeze(-1)
                 value_loss = self.value_loss(values, returns[indices])
                 loss = policy_loss + self.h["value_weight"] * value_loss - self.h["entropy"] * entropy
-                self.optimizer.zero_grad(set_to_none=True)
+                optimizers = ((self.optimizer,) if self.optimizer is not None
+                              else (self.actor_optimizer, self.critic_optimizer))
+                for optimizer in optimizers:
+                    optimizer.zero_grad(set_to_none=True)
                 loss.backward()
                 if detailed:
                     actor_norm, critic_norm = (
@@ -102,9 +119,17 @@ class MAPPO(nn.Module):
                     kl = [(ratio - 1 - log_ratio).mean() for ratio, log_ratio in zip(ratios, log_ratios)]
                     clip_fraction = [(ratio.sub(1).abs() > self.h["clip"]).float().mean() for ratio in ratios]
                     extra += len(indices) * torch.stack((actor_norm, critic_norm, *kl, *clip_fraction))
-                gradient_norm = nn.utils.clip_grad_norm_(
-                    self.parameters(), self.gradient_clip, error_if_nonfinite=True)
-                self.optimizer.step()
+                if self.optimizer is not None:
+                    gradient_norm = nn.utils.clip_grad_norm_(
+                        self.parameters(), self.gradient_clip, error_if_nonfinite=True)
+                else:
+                    actor_norm = nn.utils.clip_grad_norm_(
+                        self.actors.parameters(), self.gradient_clip, error_if_nonfinite=True)
+                    critic_norm = nn.utils.clip_grad_norm_(
+                        self.critic.parameters(), self.gradient_clip, error_if_nonfinite=True)
+                    gradient_norm = torch.sqrt(actor_norm ** 2 + critic_norm ** 2)
+                for optimizer in optimizers:
+                    optimizer.step()
                 totals += len(indices) * torch.stack(
                     (policy_loss, value_loss, entropy, gradient_norm, *policy_losses, *entropies)).detach()
                 samples += len(indices)

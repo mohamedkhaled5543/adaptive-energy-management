@@ -3,7 +3,7 @@ from collections import Counter
 from dataclasses import asdict, replace
 from datetime import datetime, timezone
 from functools import lru_cache
-from hashlib import file_digest
+from hashlib import sha256
 import platform
 from pathlib import Path
 from time import perf_counter
@@ -28,14 +28,38 @@ HISTORICAL_ARTIFACT_PATH = PROJECT_ROOT / "artifacts/person2"
 ARTIFACT_PATH = HISTORICAL_ARTIFACT_PATH / "engineering_audit"
 
 
+_INPUT_PATHS = (PROCESSED_DATASET, DAY_INDEX, DEFAULT_SYSTEM_CONFIG, DEFAULT_SCENARIO_CONFIG)
+
+
+def _canonical_bytes(path):
+    """Text inputs hash identically on Windows (CRLF) and POSIX (LF) checkouts."""
+    return path.read_bytes().replace(b"\r\n", b"\n")
+
+
 @lru_cache(maxsize=1)
 def input_checksums():
-    paths = (PROCESSED_DATASET, DAY_INDEX, DEFAULT_SYSTEM_CONFIG, DEFAULT_SCENARIO_CONFIG)
-    checksums = {}
-    for path in paths:
-        with path.open("rb") as stream:
-            checksums[path.relative_to(PROJECT_ROOT).as_posix()] = file_digest(stream, "sha256").hexdigest()
-    return checksums
+    """SHA-256 of each training input with line endings canonicalized to LF."""
+    return {path.relative_to(PROJECT_ROOT).as_posix(): sha256(_canonical_bytes(path)).hexdigest()
+            for path in _INPUT_PATHS}
+
+
+def input_checksums_match(stored):
+    """Accept canonical hashes and legacy raw-byte hashes recorded on CRLF checkouts.
+
+    Checkpoints trained before canonicalization stored the SHA-256 of the file as
+    checked out (CRLF on Windows). The content is identical; only the newline
+    bytes differ, so both spellings of the same input must verify.
+    """
+    if not isinstance(stored, dict) or set(stored) != set(input_checksums()):
+        return False
+    for path in _INPUT_PATHS:
+        key = path.relative_to(PROJECT_ROOT).as_posix()
+        canonical = _canonical_bytes(path)
+        variants = {sha256(canonical).hexdigest(),
+                    sha256(canonical.replace(b"\n", b"\r\n")).hexdigest()}
+        if stored[key] not in variants:
+            return False
+    return True
 
 
 def validate_config(config):
@@ -59,6 +83,9 @@ def validate_config(config):
     bounded(ppo, ("entropy", "value_weight"), 0, np.inf)
     if ppo.get("critic_loss", "mse") not in ("mse", "huber"):
         raise ValueError("Unknown MAPPO critic loss")
+    for key in ("actor_lr", "critic_lr"):
+        if key in ppo:
+            bounded(ppo, (key,), np.finfo(float).tiny, np.inf)
     positive_int(dqn, ("batch_size", "replay_size", "update_interval", "target_interval", "warmup"))
     bounded(dqn, ("lr", "epsilon_decay_fraction"), np.finfo(float).tiny, np.inf)
     bounded(dqn, ("epsilon_start", "epsilon_end", "epsilon_decay_fraction"), 0, 1)

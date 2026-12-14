@@ -1,0 +1,4 @@
+algorithm,seed,steps,device,smoke,runtime_seconds,validation_seconds,selected_step,validation_score,checkpoint,degradation_method,curtailment_basis,outage_control,mean_cumulative_reward,mean_episode_hours
+mappo,17,131072,cpu,False,385.71628579997923,43.625074800045695,81920,-0.8954167854698591,checkpoints/mappo_seed17.pt,capacity_loss_value,voluntary,agent,-43.09099174758113,109.46153846153847
+mappo,29,131072,cpu,False,385.58709459999227,42.96693720004987,114688,-0.8021991024764022,checkpoints/mappo_seed29.pt,capacity_loss_value,voluntary,agent,-46.26377560083988,112.08468776732249
+mappo,43,131072,cpu,False,384.9272231000068,43.51029309997102,16384,-0.7570653183482816,checkpoints/mappo_seed43.pt,capacity_loss_value,voluntary,agent,-47.57879512680467,115.93716814159292

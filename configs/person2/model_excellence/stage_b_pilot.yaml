@@ -1,0 +1,10 @@
+base_config: configs/person2/final_optimization.yaml
+reward_config: configs/person2/reward.yaml
+block_starts: ['2016-01-25', '2017-07-03']
+days_per_block: 3
+horizon_hours: 12
+beam_width: 48
+solve_limit_seconds: 0.10
+max_real_solves: 450
+max_mpc_decisions: 512
+max_controller_hours: 2048

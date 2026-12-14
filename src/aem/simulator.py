@@ -32,8 +32,10 @@ from aem.models.battery import Battery
 from aem.models.demand import DemandModel
 from aem.models.grid import GridModel
 from aem.models.pv import PVModel
+from aem.models.provenance import BatteryProvenance
 
 BALANCE_TOL_KWH = 1e-9
+OUTAGE_CONTROL_MODES = ("agent", "auto_backup")
 
 # Observation boundary (audit fix, Issue B). Keys an agent may use: information that a real
 # controller has *before* the hour starts.
@@ -83,8 +85,13 @@ class EnergySystemSimulator:
     """Hourly simulator over a contiguous window of the processed real-world dataset."""
 
     def __init__(self, config: SystemConfig | None = None, *, outage_mask_fn=None,
-                 exogenous_transform=None, require_valid_days: bool = True, expose_oracle: bool = False):
+                 exogenous_transform=None, require_valid_days: bool = True, expose_oracle: bool = False,
+                 outage_control: str | None = None):
         self.cfg = config or load_system_config()
+        if outage_control is not None and outage_control not in OUTAGE_CONTROL_MODES:
+            raise ValueError(f"Unknown outage control: {outage_control!r}")
+        self.outage_control = (outage_control if outage_control is not None else
+                               ("auto_backup" if self.cfg.grid.outage_auto_backup else "agent"))
         self.expose_oracle = bool(expose_oracle)       # perfect current-hour information in observe()
         self.dt = self.cfg.step_hours
         self._outage_mask_fn = outage_mask_fn          # f(index_utc) -> bool array (True = outage)
@@ -128,6 +135,7 @@ class EnergySystemSimulator:
         self.grid = GridModel(self.cfg.grid, self.cfg.tariff, data["spot_price_eur_per_mwh"].to_numpy(),
                               data["carbon_intensity_kg_per_kwh"].to_numpy(), availability=~outage)
         self.battery = Battery(self.cfg.battery, initial_soc=initial_soc, capacity_kwh=initial_capacity_kwh)
+        self.provenance = BatteryProvenance(self.battery.state.energy_kwh)
         self._prev_realised = self._realised_hour_before(start_utc)
         self._t, self._horizon = 0, horizon
         self.history = []
@@ -241,7 +249,7 @@ class EnergySystemSimulator:
 
         # 2. battery set-point -> feasible (charge, discharge)
         req = float(action.battery_power_kw)
-        if not sig.available and self.cfg.grid.outage_auto_backup:
+        if not sig.available and self.outage_control == "auto_backup":
             req = surplus0 / dt if surplus0 > 0 else -deficit0 / dt
             notes.append("outage_auto_backup")
         c_max, d_max = self.battery.max_charge_kw(dt), self.battery.max_discharge_kw(dt)
@@ -330,6 +338,13 @@ class EnergySystemSimulator:
             "export_displaced_emissions_kg": grid_export * sig.carbon_intensity_kg_per_kwh,
             "balance_residual_kwh": residual,
         }
+        flows.update(self.provenance.account(
+            bres, pv_charge_kwh=pv_to_batt, grid_charge_kwh=grid_to_batt,
+            discharge_to_load_kwh=batt_to_load, charge_efficiency=b.charge_efficiency,
+            discharge_efficiency=b.discharge_efficiency,
+        ))
+        flows["battery_retired"] = float(self.battery.retired)
+        flows["battery_usable_ac_energy_kwh"] = self.battery.usable_ac_energy_kwh
         self.history.append({"timestamp_utc": self.index[t], **flows})
         self._t += 1
         return StepResult(observation=self.observe(), flows=flows, done=self.done,

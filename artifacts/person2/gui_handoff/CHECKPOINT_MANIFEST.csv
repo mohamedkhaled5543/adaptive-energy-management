@@ -1,0 +1,7 @@
+﻿"Model","SHA256","Verified"
+"double_dqn_seed17.pt","d1633625fe6964454943eac55692a80d5d4903b505ac7ffbc7cfda12bd65f801","True"
+"double_dqn_seed29.pt","5f8d4d7cb15a308bcda29d2d8be83f53c29c6892bbed8d0b0837e4efaea2c734","True"
+"double_dqn_seed43.pt","fd3d6b106c3f87caa8f9071612234810bbf28e0704a6a21d6e8d5b412837bc90","True"
+"mappo_seed17.pt","ce5037aa672bb81ca35dbcf2a0dcd89a777f91053f54c36890732f99b3bbc173","True"
+"mappo_seed29.pt","0fb783dd25df8b8719b611cf4db10d06c91aa2e91e68038a83711316ccc73940","True"
+"mappo_seed43.pt","85f67e9cb51b4fcddb9554e750201d98efe5dde2f584f7c4a2956161e44e1390","True"

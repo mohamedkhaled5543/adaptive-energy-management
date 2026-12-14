@@ -6,6 +6,7 @@ All physical/economic parameters live in ``configs/system.yaml``; named scenario
 from __future__ import annotations
 
 import copy
+import math
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -38,13 +39,19 @@ class BatteryParams:
     allow_battery_export: bool = False
     product: str = "Tesla Powerwall 2 AC"
     degradation_cost_method: str = "replacement_over_lifetime_throughput"
+    eol_policy: str = "linear_extrapolation"
+    minimum_operating_capacity_fraction: float = 0.01
 
     def __post_init__(self) -> None:
         if not 0.0 < self.round_trip_efficiency <= 1.0:
             raise ValueError("round_trip_efficiency must be in (0, 1]")
         if not 0.0 <= self.soc_min < self.soc_max <= 1.0:
             raise ValueError("require 0 <= soc_min < soc_max <= 1")
-        if self.usable_capacity_kwh <= 0 or self.max_charge_kw < 0 or self.max_discharge_kw < 0:
+        if (not all(math.isfinite(v) for v in (self.usable_capacity_kwh, self.max_charge_kw,
+                                               self.max_discharge_kw, self.warranty_throughput_kwh,
+                                               self.replacement_cost_eur_per_kwh))
+                or self.usable_capacity_kwh <= 0 or min(self.max_charge_kw, self.max_discharge_kw,
+                                                        self.replacement_cost_eur_per_kwh) < 0):
             raise ValueError("capacity must be > 0 and power limits >= 0")
         if not 0.0 <= self.self_discharge_per_hour < 1.0:
             raise ValueError("self_discharge_per_hour must be in [0, 1)")
@@ -52,6 +59,16 @@ class BatteryParams:
             raise ValueError("invalid degradation parameters")
         if self.degradation_cost_method not in DEGRADATION_COST_METHODS:
             raise ValueError(f"degradation_cost_method must be one of {DEGRADATION_COST_METHODS}")
+        if self.eol_policy not in {"linear_extrapolation", "retire_at_eol"}:
+            raise ValueError("Unknown battery end-of-life policy")
+        if not 0 < self.minimum_operating_capacity_fraction < self.eol_capacity_fraction:
+            raise ValueError("Minimum operating capacity must be positive and below the warranty reference")
+
+    @property
+    def retirement_capacity_kwh(self) -> float:
+        fraction = (self.eol_capacity_fraction if self.eol_policy == "retire_at_eol"
+                    else self.minimum_operating_capacity_fraction)
+        return fraction * self.usable_capacity_kwh
 
     @property
     def charge_efficiency(self) -> float:
@@ -72,8 +89,7 @@ class BatteryParams:
         """Monetised wear per kWh of AC discharge, according to ``degradation_cost_method``.
 
         replacement_over_lifetime_throughput (default):
-            C_rep * E_nom / L  — the battery is retired at the end-of-life capacity (80 %) after
-            lifetime throughput L, so the whole replacement cost is spread over L
+            C_rep * E_nom / L — spread the whole replacement cost over warranty throughput L
             (cycle-ageing cost convention). = 0.464 EUR/kWh with the default parameters.
         capacity_loss_value:
             C_rep * k_fade      — only the lost usable capacity is valued, at the new-battery

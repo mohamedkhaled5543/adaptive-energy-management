@@ -34,6 +34,10 @@ class Scenario:
     transform: dict[str, Any] | None = None
     system_config_path: Path = DEFAULT_SYSTEM_CONFIG
 
+    def __post_init__(self):
+        if self.days_per_episode < 1:
+            raise ValueError("Scenario episode length must be positive")
+
     # ---- days -------------------------------------------------------------------------
     def days(self) -> list[str]:
         di = load_day_index()
@@ -85,9 +89,11 @@ class Scenario:
             return out
         return tf
 
-    def make_simulator(self, expose_oracle: bool = False) -> EnergySystemSimulator:
+    def make_simulator(self, expose_oracle: bool = False, *,
+                       outage_control: str | None = None) -> EnergySystemSimulator:
         return EnergySystemSimulator(self.system_config(), outage_mask_fn=self._outage_fn(),
-                                     exogenous_transform=self._transform_fn(), expose_oracle=expose_oracle)
+                                     exogenous_transform=self._transform_fn(), expose_oracle=expose_oracle,
+                                     outage_control=outage_control)
 
     def contiguous_blocks(self) -> list[list[str]]:
         """This split's days grouped into runs of consecutive calendar days.

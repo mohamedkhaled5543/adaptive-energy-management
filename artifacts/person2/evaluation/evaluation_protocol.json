@@ -1,0 +1,15 @@
+{
+  "scenarios": [
+    "base_test",
+    "outage_stress_test"
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "initial_soc": 0.5,
+  "initial_capacity_kwh": 13.5,
+  "degradation_method": "capacity_loss_value",
+  "episode_protocol": "whole contiguous test blocks"
+}

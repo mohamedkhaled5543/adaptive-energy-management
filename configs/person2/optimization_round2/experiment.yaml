@@ -1,0 +1,18 @@
+base_config: configs/person2/final_optimization.yaml
+reward_config: configs/person2/reward.yaml
+input_date_filters:
+  train: {seasonal_split: train, before: '2017-01-01'}
+  validation: {seasonal_split: validation, from: '2017-01-01', before: '2017-07-01'}
+  reserved: {seasonal_split: test, from: '2017-07-01'}
+stages:
+  smoke: {seeds: [17], steps: 1024}
+  screening: {seeds: [17, 29], steps: 8192}
+  max_screening_transitions: 65536
+challengers:
+  mappo: {id: huber_critic, overrides: {mappo: {critic_loss: huber}}}
+  double_dqn: {id: dueling_head, overrides: {double_dqn: {architecture: dueling}}}
+screening_gate:
+  minimum_reward_delta_per_hour: 0.005
+  minimum_paired_mean_outage_unmet_improvement_kwh: 0.0
+  maximum_per_seed_outage_served_fraction_drop: 0.01
+  maximum_mean_relative_fade_increase: 0.05

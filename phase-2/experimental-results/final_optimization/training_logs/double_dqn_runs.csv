@@ -1,0 +1,4 @@
+algorithm,seed,steps,device,smoke,runtime_seconds,validation_seconds,selected_step,validation_score,checkpoint,degradation_method,curtailment_basis,outage_control,mean_cumulative_reward,mean_episode_hours
+double_dqn,17,131072,cpu,False,390.6193923999963,42.30281040002592,131072,-0.16316881292951713,checkpoints/double_dqn_seed17.pt,capacity_loss_value,voluntary,agent,-32.82562851258713,109.46153846153847
+double_dqn,29,131072,cpu,False,390.6830634000071,42.472614000027534,114688,-0.09820517659450148,checkpoints/double_dqn_seed29.pt,capacity_loss_value,voluntary,agent,-35.63404277614631,112.08468776732249
+double_dqn,43,131072,cpu,False,391.69602669999585,42.47683980001602,131072,-0.07822662201595941,checkpoints/double_dqn_seed43.pt,capacity_loss_value,voluntary,agent,-30.023361434772614,115.93716814159292

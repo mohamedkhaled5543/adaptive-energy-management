@@ -1,0 +1,180 @@
+{
+  "degradation": {
+    "fade_kwh_per_kwh_discharged": 7.142857142857141e-05,
+    "cost_eur_per_kwh_replacement_over_lifetime_throughput": 0.4642857142857143,
+    "cost_eur_per_kwh_capacity_loss_value": 0.09285714285714283,
+    "equivalent_full_cycles_to_eol": 2800.0,
+    "validation_discharge_kwh": 2106.3,
+    "expected_capacity_after_kwh": 13.34955,
+    "reported_capacity_after_kwh": 13.3495,
+    "monetised_eur_replacement_method": 977.9250000000001,
+    "monetised_eur_capacity_value_method": 195.58499999999995,
+    "reported_monetised_eur": 977.93,
+    "energy_cost_saving_vs_idle_eur": 271.94,
+    "self_consumption_spread_eur_per_kwh_2017_mean": 0.1757,
+    "cycles_per_year_self_consumption": 113.15,
+    "throughput_10y_kwh": 15275.25
+  },
+  "netting": {
+    "hours_valid": 12097,
+    "hours_with_import_and_export": 2788,
+    "hidden_gross_import_kwh": 375.6,
+    "metered_import_kwh": 5684.0,
+    "hidden_share_of_import": 0.0661,
+    "bill_effect_if_unnetted_eur": 65.87,
+    "hidden_emissions_kg": 162.2
+  },
+  "seasonal_coverage": {
+    "valid_days_per_month_by_split": {
+      "1": {
+        "excluded": 1,
+        "test": 7,
+        "train": 40,
+        "validation": 14
+      },
+      "2": {
+        "excluded": 0,
+        "test": 14,
+        "train": 35,
+        "validation": 8
+      },
+      "3": {
+        "excluded": 5,
+        "test": 12,
+        "train": 33,
+        "validation": 12
+      },
+      "4": {
+        "excluded": 19,
+        "test": 5,
+        "train": 27,
+        "validation": 9
+      },
+      "5": {
+        "excluded": 15,
+        "test": 13,
+        "train": 29,
+        "validation": 5
+      },
+      "6": {
+        "excluded": 22,
+        "test": 8,
+        "train": 24,
+        "validation": 6
+      },
+      "7": {
+        "excluded": 26,
+        "test": 9,
+        "train": 17,
+        "validation": 10
+      },
+      "8": {
+        "excluded": 13,
+        "test": 10,
+        "train": 28,
+        "validation": 11
+      },
+      "9": {
+        "excluded": 16,
+        "test": 11,
+        "train": 25,
+        "validation": 8
+      },
+      "10": {
+        "excluded": 24,
+        "test": 9,
+        "train": 21,
+        "validation": 8
+      },
+      "11": {
+        "excluded": 31,
+        "test": 1,
+        "train": 22,
+        "validation": 6
+      },
+      "12": {
+        "excluded": 55,
+        "test": 0,
+        "train": 4,
+        "validation": 3
+      }
+    }
+  },
+  "tariff_2016": {
+    "levies_net_2016_ct": 9.267,
+    "levies_net_2017_ct": 9.734,
+    "gross_price_overstatement_2016_ct_per_kwh": 0.556,
+    "relative_overstatement_vs_mean_2016_import_price": 0.0191
+  },
+  "exclusions": {
+    "days_excluded": 227,
+    "excluded_with_interpolated_gap": 186,
+    "excluded_with_copy": 43,
+    "excluded_with_negative_or_missing_load": 17,
+    "excluded_only_because_copied": 32,
+    "valid_days_without_copy_rule": 536
+  },
+  "copy_detector_separation": {
+    "pv_kwh": {
+      "flagged": 41,
+      "flagged_max_diff_kwh": 0.001000000000000334,
+      "next_closest_unflagged_kwh": 0.046,
+      "unflagged_p01_kwh": 0.1006
+    },
+    "grid_import_measured_kwh": {
+      "flagged": 40,
+      "flagged_max_diff_kwh": 0.001000000000000334,
+      "next_closest_unflagged_kwh": 0.019000000000000003,
+      "unflagged_p01_kwh": 0.034850000000000006
+    },
+    "grid_export_measured_kwh": {
+      "flagged": 36,
+      "flagged_max_diff_kwh": 0.001000000000000334,
+      "next_closest_unflagged_kwh": 0.10300000000000001,
+      "unflagged_p01_kwh": 0.17736000000000002
+    }
+  },
+  "interpolation_threshold_sensitivity_valid_days": {
+    "max_run_2h": 455,
+    "max_run_3h": 504,
+    "max_run_4h": 543,
+    "max_run_6h": 614
+  },
+  "split": {
+    "days_with_train_neighbour": {
+      "validation": 13,
+      "test": 12
+    },
+    "chronological_train_max_date": "2016-12-26",
+    "chronological_eval_min_date": "2017-01-01"
+  },
+  "determinism": {
+    "two_builds_identical": true,
+    "processed_csv_sha256": "e3d4e6c7e8cc8eb4384cbe00659ee3dfe2b91cc7c38592bf3070ac3c4ec56e70"
+  },
+  "gap_reset_sensitivity": {
+    "reset_soc_0": {
+      "net_cost_eur": -199.04,
+      "import_kwh": 3199.5,
+      "run_starts": 52
+    },
+    "reset_soc_0.5": {
+      "net_cost_eur": -268.26,
+      "import_kwh": 3037.3,
+      "run_starts": 52
+    },
+    "carry_across_gap": {
+      "net_cost_eur": -277.01,
+      "import_kwh": 3089.6,
+      "run_starts": 52
+    }
+  },
+  "wind_scope": {
+    "source_lines_mentioning_wind": [
+      "src/aem/data/carbon.py:8",
+      "src/aem/data/loaders.py:26",
+      "src/aem/data/loaders.py:27"
+    ],
+    "processed_columns_with_wind": []
+  }
+}

@@ -34,3 +34,10 @@ system and data foundations the later phases build on.
   real outage events.
 
 Next: [Phase 2](../phase-2/README.md) builds the two-agent prototype.
+
+## Contents of this folder
+
+- `Adaptive_Energy_Management_Phase_1_Report.pdf` — the Phase 1 report.
+- `TEAM_INFORMATION.md` — team names, IDs, sections and contributions.
+- `project-description/` — project plan, engineering architecture and the
+  Person 1 data/system reports.

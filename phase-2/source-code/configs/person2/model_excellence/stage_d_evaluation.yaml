@@ -1,0 +1,7 @@
+stage_c_manifest: artifacts/person2/model_excellence/stage_c_benchmark_2026-12-14/manifest.json
+benchmark_design: artifacts/person2/model_excellence/benchmark_design.yaml
+additional_single_factor_cases:
+  high_pv: {pv_scale: 1.35}
+  low_demand: {demand_scale: 0.70}
+max_controller_hours: 320895
+simultaneous_primary_family_confidence: 0.95

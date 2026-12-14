@@ -1,0 +1,22 @@
+degradation_method: capacity_loss_value
+terminal_inventory_eur_per_kwh: 0.24
+components:
+  operating_cost:
+    scale: 1.0
+    weight: 1.0
+  emissions:
+    scale: 1.0
+    weight: 0.12
+  unmet_load:
+    scale: 1.0
+    weight: 20.0
+  degradation:
+    scale: 1.0
+    weight: 1.0
+  curtailment:
+    scale: 1.0
+    weight: 0.03
+  infeasibility:
+    scale: 5.0
+    weight: 0.025
+curtailment_basis: voluntary

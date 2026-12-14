@@ -1,0 +1,9 @@
+stage_c_plan: configs/person2/model_excellence/stage_c_benchmark.yaml
+reserve_soc_source: development_opening_soc
+recovery_release_soc_source: connected_opening_soc
+late_development_case:
+  local_hour: 20
+  duration_hours: 4
+  validation_months: [12, 1, 2]
+bootstrap_replicates: 10000
+bootstrap_seed: 2026121503

@@ -25,7 +25,7 @@ Machine-readable results: `reports/person1/validation_metrics.json`, per-day res
 ### 2.1 Time alignment (Figure 2)
 Solar position for Konstanz was computed with the NOAA algorithm (`aem/validation/solar_geometry.py`). With the adopted interval-start convention, only 0.505 kWh of PV energy falls into hours when the sun is below the horizon for the whole hour (dawn/dusk rounding); the alternative convention would put 38.8 kWh there. The energy-weighted daily PV centre lies 21 min after astronomical solar noon — physically plausible for a slightly west-oriented roof and far from the ±60 min error a time-zone/DST mistake would produce. Household PV correlates with national PV (SMARD, an independent source) at r = 0.873 hourly.
 
-![PV alignment](figures/fig2_pv_alignment.png)
+![PV alignment](../../../reports/person1/figures/fig2_pv_alignment.png)
 
 ### 2.2 Market prices
 Ember/ENTSO-E hourly prices: no missing hours 2015-01 … 2026-02; means 28.98 €/MWh (2016) and 34.19 €/MWh (2017) match the BNetzA (28.98) and Agora (34.2) figures; 97 and 147 negative-price hours (Agora: 146 for 2017 — Ember's gap interpolation can differ by one hour).
@@ -35,7 +35,7 @@ SMARD 2017 lignite 129.3 TWh vs Fraunhofer ISE ≈ 134 TWh net public (−3.5 %)
 
 The diurnal structure (Figure 5) shows why control matters: median price is lowest at night and at midday and peaks at 08:00 and 19:00; carbon intensity drops by ~110 g/kWh around midday as national PV displaces fossil generation.
 
-![Grid signals](figures/fig5_grid_signals.png)
+![Grid signals](../../../reports/person1/figures/fig5_grid_signals.png)
 
 ### 2.4 Household data quality (Figure 3)
 * 731 days in the study window; **504 valid** (305 train / 100 validation / 99 test).
@@ -43,7 +43,7 @@ The diurnal structure (Figure 5) shows why control matters: median price is lowe
 * **Finding:** OPSD filled some gaps "with data of prior days" without setting its `interpolated` flag (e.g. the PV series repeats a single day from 2017-11-24 to year end; import/export repeat the profile from exactly 7 or 14 days earlier). A daily-total scatter against national PV first revealed this; a copy detector now removes all such days, and a test asserts none remain in the valid set.
 * 2016 summer and autumn have fewer valid days than 2017; seasonal weekly-block splits keep ≥ 11 calendar months in every split.
 
-![Day validity](figures/fig3_day_splits.png)
+![Day validity](../../../reports/person1/figures/fig3_day_splits.png)
 
 ### 2.5 Annual household figures (raw meters, full years)
 | | 2016 | 2017 |
@@ -82,7 +82,7 @@ The autarky gain (39 % → 63 %) is consistent with field data: the RWTH ISEA st
 
 **Episode design finding.** If the same rule is run on *independent daily episodes that start empty*, the battery ends each day holding on average 7.4 kWh that is never used, and the net cost becomes +355.65 € — worse than having no battery. Daily RL episodes therefore need either SOC carried over, random initial SOC with a terminal value for stored energy, or multi-day episodes (`weekly_train` scenario). This is written into the interface contract.
 
-![Simulated day](figures/fig4_simulated_day.png)
+![Simulated day](../../../reports/person1/figures/fig4_simulated_day.png)
 
 ### 3.4 Reliability under a synthetic outage (stress test, not observed data)
 `outage_stress_test` removes the grid from 17:00 to 21:00 local time every test day. With the self-consumption rule: 266 kWh of load fell inside outage windows, 75.4 % of it was served from PV and battery, and 14 of 99 days had unmet load (65.4 kWh in total) — mostly winter days with little PV to charge the battery. No unmet load occurs outside outage hours, and import/export are exactly zero during outages (tests).
@@ -90,7 +90,7 @@ The autarky gain (39 % → 63 %) is consistent with field data: the RWTH ISEA st
 ### 3.5 Edge cases covered by tests
 Import limit binding (grid charging dropped before any load is shed); export disabled (surplus becomes forced curtailment); voluntary curtailment; battery export disabled; DST days of 23 and 25 hours; refusal of invalid days; deterministic reset; publication-time rule for known day-ahead prices.
 
-![Example week](figures/fig1_example_week.png)
+![Example week](../../../reports/person1/figures/fig1_example_week.png)
 
 ## 4. Simplifications and their expected effect
 

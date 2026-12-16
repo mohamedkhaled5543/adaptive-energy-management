@@ -15,7 +15,7 @@ These are the retained checkpoints on the historical seasonal benchmark. Values 
 | MAPPO, evening outage | −1.19657 ± 0.13107 | −101.16 ± 12.17 | 301.97 ± 17.66 | 143.81 ± 16.09 | 45.94% ± 6.05 pp | 91.40% |
 | Double DQN, evening outage | −0.16100 ± 0.16633 | −31.32 ± 4.86 | 378.73 ± 11.96 | 16.68 ± 19.95 | 93.73% ± 7.50 pp | 90.60% |
 
-The retained training logs report mean selected validation scores of −0.81823 for MAPPO and −0.11326 for Double DQN on their original validation protocol. Compare Round 2 arms using the matched control results collected on the same chronological development panel. [Replayed baseline](../../../artifacts/person2/optimization_round2/audit_2026-12-14/baseline_hourly_replay.csv) · [Prior baseline training diagnosis](../optimization/BASELINE_DIAGNOSIS.md)
+The retained training logs report mean selected validation scores of −0.81823 for MAPPO and −0.11326 for Double DQN on their original validation protocol. Compare Round 2 arms using the matched control results collected on the same chronological development panel. Replayed baseline · [Prior baseline training diagnosis](../optimization/BASELINE_DIAGNOSIS.md)
 
 ## Problems and scope
 
@@ -25,7 +25,7 @@ The previous optimization already explored static learning rates, entropy and PP
 
 ## Physical validation and tests
 
-Reconstructed totals reconcile against the retained benchmark’s stored block and seed records. The audit also reconstructed both saved hourly demos and replayed 28,524 hours from six retained checkpoints, with a maximum residual of 4.66 × 10⁻¹⁵ kWh. Checks covered source accounting, AC and battery balances, SOC and limits, outage isolation, tariffs and imported emissions. The historical reserve tables were reconciled from their saved per-policy aggregates. The post-change suite passed all 110 tests with warnings treated as errors. [Audit artifacts](../../../artifacts/person2/optimization_round2/audit_2026-12-14/) · [Archive and retained hashes](../../../artifacts/person2/optimization_round2/checkpoint_sha256_manifest.csv)
+Reconstructed totals reconcile against the retained benchmark’s stored block and seed records. The audit also reconstructed both saved hourly demos and replayed 28,524 hours from six retained checkpoints, with a maximum residual of 4.66 × 10⁻¹⁵ kWh. Checks covered source accounting, AC and battery balances, SOC and limits, outage isolation, tariffs and imported emissions. The historical reserve tables were reconciled from their saved per-policy aggregates. The post-change suite passed all 110 tests with warnings treated as errors. Audit artifacts · Archive and retained hashes
 
 ## Configurations and reproducibility
 
@@ -41,7 +41,7 @@ Each run preserves its resolved configuration, policy checkpoint and digest, tra
 | Screening | 8 | 65,536 | 157 seconds with 4 workers | 19,560 hours |
 | Total | 12 | 69,632 | 215 seconds | 29,340 hours |
 
-All experimental checkpoint replays passed physical validation, with residuals at most 2.32 × 10⁻¹⁵ kWh. Inference timings capture greedy action selection inside these CPU runs and include concurrent CPU load. [Smoke results](../../../artifacts/person2/optimization_round2/smoke_2026-12-14/results.csv) · [Screening results](../../../artifacts/person2/optimization_round2/screening_2026-12-14/results.csv)
+All experimental checkpoint replays passed physical validation, with residuals at most 2.32 × 10⁻¹⁵ kWh. Inference timings capture greedy action selection inside these CPU runs and include concurrent CPU load. Smoke results · Screening results
 
 ## Ablations and promotion decision
 
@@ -55,7 +55,7 @@ Differences are challenger minus matched control. The ± values are sample SD ac
 - **MAPPO.** Huber passed both outage reliability thresholds. It missed the +0.005 reward/hour minimum and exceeded the 5% mean fade limit. Absolute mean fade rose from 0.00247 to 0.00346 kWh per validation replay. Bill and imported CO₂ fell by €4.03 and 6.53 kg on average, while throughput-based replacement wear rose by €6.41. Final minibatch-averaged critic gradient norms fell from 52.83 and 9.64 to 0.99 and 0.38. Final actor norms remained around 0.11–0.12, mean policy entropy around 1.844 nats, and per-agent approximate KL below 0.00026. Final post-update explained variance was about 0.001 for seed 17 in both arms and rose from 0.034 to 0.072 in seed 29. The improved seed-29 value fit accompanied a 0.01616 reward/hour decline and 2.13 kWh more unmet load on that seed.
 - **Double DQN.** The dueling head failed the reward and both reliability criteria. It increased unmet outage demand by 44.24 and 18.71 kWh on the two seeds. Sampled replay contained about 6.35% and 5.12% outage transitions for the respective seeds in both arms. Final mean absolute TD error increased for both agents in both pairs. Mean PV utilization fell by 1.77 pp and action latency rose by about 0.33 ms in these concurrent runs.
 
-[Matched differences and standard deviations](../../../artifacts/person2/optimization_round2/screening_2026-12-14/paired_screening_summary.csv) · [Per-seed differences](../../../artifacts/person2/optimization_round2/screening_2026-12-14/paired_screening_differences.csv) · [Gate results](../../../artifacts/person2/optimization_round2/screening_2026-12-14/screening_gates.csv) · [Screening comparison plot](../../../artifacts/person2/optimization_round2/screening_2026-12-14/screening_comparison.png)
+Matched differences and standard deviations · Per-seed differences · Gate results · Screening comparison plot
 
 ## Generalization and next experiment
 

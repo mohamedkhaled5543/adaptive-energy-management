@@ -43,7 +43,7 @@ All reported unmet demand occurred during outages. Arm values are four-seed mean
 - **MAPPO** passed the validation thresholds. Seed 211 contributed the only reward gain (+0.02790/hour) and the entire mean cost reduction. The policy served the same outage demand on every matched seed. The reward change by condition was +0.00814/hour connected, +0.00776/hour at the fixed evening outage, and +0.00497/hour under compounded development stress.
 - **Double DQN** passed the validation thresholds. The mean improvement came from compounded development stress (+0.06168 reward/hour and −2.66 kWh unmet). On the standard evening outage the challenger lost 0.01072 reward/hour and left 0.34 kWh more unmet, averaged across seeds. Operating cost rose on all four seeds. Seed 211 lost 0.92 percentage points of outage coverage over the combined validation panel, within the one-point gate.
 
-[Absolute validation KPIs and runtime](../../../artifacts/person2/optimization_round2/randomized_evening_outage_2026-12-14/results.csv) · [Paired seed statistics](../../../artifacts/person2/optimization_round2/randomized_evening_outage_2026-12-14/paired_seed_statistics.csv) · [Individual pairs](../../../artifacts/person2/optimization_round2/randomized_evening_outage_2026-12-14/paired_screening_differences.csv) · [Condition-level differences](../../../artifacts/person2/optimization_round2/randomized_evening_outage_2026-12-14/paired_validation_condition_differences.csv) · [Matched training exposure](../../../artifacts/person2/optimization_round2/randomized_evening_outage_2026-12-14/matched_training_exposure.csv) · [Performance plot](../../../artifacts/person2/optimization_round2/randomized_evening_outage_2026-12-14/screening_comparison.png)
+Absolute validation KPIs and runtime · Paired seed statistics · Individual pairs · Condition-level differences · Matched training exposure · Performance plot
 
 ## Reserved stress results and promotion
 
@@ -67,7 +67,7 @@ MAPPO increased average reserved unmet demand by 0.00135 kWh, driven by seed 227
 
 All six original Phase 2 and all six selected checkpoint hashes matched their historical manifests both before and after the run. The two selected policy sets remain under `artifacts/person2/final_optimization/checkpoints/`. All 16 experimental checkpoint digests were verified against the run results.
 
-[Promotion gates](../../../artifacts/person2/optimization_round2/randomized_evening_outage_2026-12-14/promotion_gates.csv) · [MAPPO reserved policy KPIs](../../../artifacts/person2/optimization_round2/randomized_evening_outage_2026-12-14/reserved_kpis_mappo.csv) · [Double DQN reserved policy KPIs](../../../artifacts/person2/optimization_round2/randomized_evening_outage_2026-12-14/reserved_kpis_double_dqn.csv) · [MAPPO reserved pairs](../../../artifacts/person2/optimization_round2/randomized_evening_outage_2026-12-14/reserved_paired_differences_mappo.csv) · [Double DQN reserved pairs](../../../artifacts/person2/optimization_round2/randomized_evening_outage_2026-12-14/reserved_paired_differences_double_dqn.csv) · [Budget and initial hashes](../../../artifacts/person2/optimization_round2/randomized_evening_outage_2026-12-14/manifest.json) · [Completion and final hashes](../../../artifacts/person2/optimization_round2/randomized_evening_outage_2026-12-14/completed.json)
+Promotion gates · MAPPO reserved policy KPIs · Double DQN reserved policy KPIs · MAPPO reserved pairs · Double DQN reserved pairs · Budget and initial hashes · Completion and final hashes
 
 ## Reproduction
 

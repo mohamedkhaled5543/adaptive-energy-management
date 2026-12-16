@@ -73,11 +73,15 @@ def main():
         folder.mkdir(parents=True)
 
     # Phase 1
-    if args.phase1_report:
-        copy_file(args.phase1_report, phase1 / "Adaptive_Energy_Management_Phase_1_Report.pdf")
+    phase1_report = args.phase1_report or (ROOT / "phase-1/Adaptive_Energy_Management_Phase_1_Report.pdf")
+    copy_file(phase1_report, phase1 / "Adaptive_Energy_Management_Phase_1_Report.pdf")
     copy_tree(ROOT / "reports/person1", phase1 / "person1_reports")
     copy_file(ROOT / "docs/00_project_plan.md", phase1 / "00_project_plan.md")
-    (phase1 / "TEAM_INFORMATION.md").write_text(TEAM_TEMPLATE, encoding="utf-8")
+    team_info = ROOT / "phase-1/TEAM_INFORMATION.md"
+    if team_info.exists():
+        copy_file(team_info, phase1 / "TEAM_INFORMATION.md")
+    else:
+        (phase1 / "TEAM_INFORMATION.md").write_text(TEAM_TEMPLATE, encoding="utf-8")
 
     # Phase 2
     for name in ("src", "configs", "tests"):
@@ -104,7 +108,8 @@ def main():
     copy_tree(ROOT / "reports/phase3", phase3 / "final_report")
     copy_file(ROOT / "reports/INDEX.md", phase3 / "final_report/REPORTS_INDEX.md")
     copy_tree(ROOT / "artifacts/phase3", phase3 / "deliverables/artifacts_phase3")
-    copy_tree(ROOT / "artifacts/person2/gui_handoff/checkpoints", phase3 / "deliverables/checkpoints")
+    copy_tree(ROOT / "artifacts/phase3/final_checkpoints", phase3 / "deliverables/final_checkpoints")
+    copy_tree(ROOT / "artifacts/person2/gui_handoff/checkpoints", phase3 / "deliverables/original_checkpoints_historical_baseline")
     copy_file(ROOT / "README.md", phase3 / "README.md")
 
     archive = output.with_suffix(".zip")
@@ -116,7 +121,7 @@ def main():
     size_mb = sum(p.stat().st_size for p in files) / 1e6
     print(f"Submission package: {output} ({len(files)} files, {size_mb:.1f} MB)")
     print(f"Zip archive: {archive} ({archive.stat().st_size / 1e6:.1f} MB)")
-    print("Remember: complete Phase 1 TEAM_INFORMATION.md, upload the three folders to")
+    print("Remember: upload the three folders to")
     print("Google Drive with viewing permissions, and submit the single Drive link.")
 
 

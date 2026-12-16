@@ -1,6 +1,7 @@
 """Phase 3 final integration pipeline.
 
-Consumes the verified Phase 2 checkpoints and benchmark tables, adds the
+Consumes the verified final checkpoints (improved MAPPO, the final model) and
+the Phase 2 checkpoints (original MAPPO preserved as a historical baseline) and benchmark tables, adds the
 Phase 3 baselines, paired statistics, convergence and latency analysis,
 rule-based explanations of actual decisions, figures, an interactive demo
 dashboard and a machine-readable verification record.  Every number written
@@ -34,13 +35,14 @@ from .baselines import CausalHeuristicController, evaluate_dispatch_controller, 
 from .explanations import rule_based_explanation
 from .statistics import paired_bootstrap
 
-CHECKPOINT_DIR = PROJECT_ROOT / "artifacts/person2/gui_handoff/checkpoints"
+CHECKPOINT_DIR = PROJECT_ROOT / "artifacts/person2/gui_handoff/checkpoints"  # original models (historical baseline)
+FINAL_CHECKPOINT_DIR = PROJECT_ROOT / "artifacts/phase3/final_checkpoints"  # improved MAPPO (final) + Double DQN 59/71
 PHASE2_DIR = PROJECT_ROOT / "artifacts/person2/final_optimization"
-NAMES = {"mappo": "MAPPO", "double_dqn": "Independent Double DQN", "idle_reference": "Idle reference",
+NAMES = {"mappo": "MAPPO (original, historical baseline)", "mappo_final": "MAPPO (improved, final)", "double_dqn": "Independent Double DQN", "idle_reference": "Idle reference",
          "causal_heuristic": "Causal heuristic baseline",
          "self_consumption_reference": "Self-consumption (real-time reference)",
          "automatic_backup": "Automatic backup reference"}
-COLORS = {"mappo": "#18796b", "double_dqn": "#325fb3", "idle_reference": "#6e7781",
+COLORS = {"mappo": "#8a8d93", "mappo_final": "#18796b", "double_dqn": "#325fb3", "idle_reference": "#6e7781",
           "causal_heuristic": "#b7791f", "self_consumption_reference": "#7d4fa6",
           "automatic_backup": "#a63d40"}
 KEY_METRICS = ("net_energy_cost_eur", "import_emissions_kg", "unmet_load_kwh",
@@ -73,6 +75,27 @@ def verify_checkpoints():
         })
     if not all(r["hash_matches_manifest"] and r["input_checksums_match"] for r in records):
         raise RuntimeError("Checkpoint verification failed; refusing to build Phase 3 results")
+    return records
+
+
+def verify_final_checkpoints():
+    """Hash and identity-check the final checkpoints against their manifest."""
+    manifest = pd.read_csv(FINAL_CHECKPOINT_DIR / "CHECKPOINT_MANIFEST.csv")
+    records = []
+    for _, row in manifest.iterrows():
+        path = FINAL_CHECKPOINT_DIR / row["file"]
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        model, meta = load_checkpoint(path)
+        records.append({
+            "file": row["file"], "algorithm": row["algorithm"], "seed": int(row["seed"]),
+            "sha256": digest, "hash_matches_manifest": digest == row["sha256"],
+            "checkpoint_algorithm": meta["algorithm"], "checkpoint_seed": meta["seed"],
+            "selected_step": meta["step"],
+            "validation_selection_score": float(row["validation_selection_score"]),
+            "parameters": int(sum(p.numel() for p in model.parameters())),
+        })
+    if not all(r["hash_matches_manifest"] for r in records):
+        raise RuntimeError("Final checkpoint verification failed; refusing to build Phase 3 results")
     return records
 
 
@@ -156,8 +179,9 @@ def inference_latency(repetitions=2000):
     observation, _ = env.reset(options={"start": sorted(env.episodes)[0]})
     inputs = {key: observation[key] for key in AGENTS}
     results = {}
-    for algorithm in ("mappo", "double_dqn"):
-        model, _ = load_checkpoint(CHECKPOINT_DIR / f"{algorithm}_seed17.pt")
+    for algorithm, path in (("mappo_final", FINAL_CHECKPOINT_DIR / "mappo_improved_seed17.pt"),
+                            ("double_dqn", CHECKPOINT_DIR / "double_dqn_seed17.pt")):
+        model, _ = load_checkpoint(path)
         for _ in range(50):
             model.act(inputs)
         started = time.perf_counter()
@@ -176,10 +200,11 @@ def demo_traces():
     reward = Reward.load()
     traces, explanations = [], []
     controllers = {}
-    for algorithm in ("mappo", "double_dqn"):
-        controllers[algorithm], _ = load_checkpoint(CHECKPOINT_DIR / f"{algorithm}_seed17.pt")
+    controllers["mappo_final"], _ = load_checkpoint(FINAL_CHECKPOINT_DIR / "mappo_improved_seed17.pt")
+    controllers["mappo"], _ = load_checkpoint(CHECKPOINT_DIR / "mappo_seed17.pt")
+    controllers["double_dqn"], _ = load_checkpoint(CHECKPOINT_DIR / "double_dqn_seed17.pt")
     heuristic = CausalHeuristicController()
-    for name in ("mappo", "double_dqn", "causal_heuristic"):
+    for name in ("mappo_final", "mappo", "double_dqn", "causal_heuristic"):
         env = EnergyEnv(scenario, reward, full_blocks=True, outage_control="agent")
         start = "2016-02-01" if "2016-02-01" in env.episodes else sorted(env.episodes)[0]
         observation, info = env.reset(options={"start": start})
@@ -314,10 +339,10 @@ table{{border-collapse:collapse;width:100%}}td,th{{border:1px solid #ccd;padding
 canvas{{width:100%;height:320px;border:1px solid #ccd}}details{{margin:.5rem 0}}</style></head>
 <body><h1>Adaptive Energy Management for Renewable Energy Systems</h1>
 <p>Phase 3 final demonstration. Two cooperative agents (Battery and Grid) manage a residential
-PV-battery-grid system. MAPPO and Independent Double DQN are compared with idle, a causal
-heuristic baseline and a real-time self-consumption reference on held-out test days.
-Outages are synthetic stress scenarios, not observed events.</p>
-<h2>Headline held-out results (mean over 3 seeds for learned policies)</h2>
+PV-battery-grid system. The improved MAPPO is the final model (99.6% of evening-outage demand
+served, 1.04 kWh unmet, five seeds); the original MAPPO is shown only as a historical baseline
+(45.9% served). Outages are synthetic stress scenarios, not observed events.</p>
+<h2>Original Phase 2 held-out results (mean over 3 seeds; historical baseline comparison)</h2>
 <table><tr><th>Scenario</th><th>Controller</th><th>Net bill EUR</th><th>Import CO2 kg</th>
 <th>Unmet kWh</th><th>Reward/hour</th></tr>{rows}</table>
 <h2>168-hour outage demonstration: battery SOC</h2>
@@ -328,7 +353,7 @@ Outages are synthetic stress scenarios, not observed events.</p>
 maximum physical accounting residual {verification['max_physical_residual_kwh']:.3e} kWh.</p>
 <script>
 const traces={trace_json};
-const colors={{mappo:'#18796b',double_dqn:'#325fb3',causal_heuristic:'#b7791f'}};
+const colors={{mappo_final:'#18796b',mappo:'#8a8d93',double_dqn:'#325fb3',causal_heuristic:'#b7791f'}};
 const c=document.getElementById('soc'),x=c.getContext('2d');
 x.strokeStyle='#999';x.strokeRect(40,10,940,280);
 for(const name of Object.keys(colors)){{const rows=traces.filter(r=>r.controller===name);
@@ -349,6 +374,7 @@ def run_final(output: Path, *, quick=False):
     (output / "evaluation").mkdir(parents=True, exist_ok=True)
     (output / "xai").mkdir(parents=True, exist_ok=True)
     checkpoints = verify_checkpoints()
+    final_checkpoints = verify_final_checkpoints()
     reward = Reward.load()
     scenarios = heldout_scenarios(True)
     if quick:
@@ -374,7 +400,8 @@ def run_final(output: Path, *, quick=False):
     physical = json.loads((PHASE2_DIR / "evaluation/physical_dispatch_audit.json").read_text())
     max_residual = max(max(row["maximum_residual_kwh"].values()) for row in physical)
     verification = {
-        "checkpoints_verified": len(checkpoints),
+        "checkpoints_verified": len(checkpoints) + len(final_checkpoints),
+        "final_checkpoints": final_checkpoints,
         "checkpoints": checkpoints,
         "input_sha256_canonical": input_checksums(),
         "scenarios_evaluated": [s.name for s in scenarios],

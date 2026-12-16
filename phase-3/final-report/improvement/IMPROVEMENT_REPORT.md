@@ -1,6 +1,6 @@
 # Comprehensive improvement report
 
-Protocol: `PROTOCOL.md` in this folder (pre-registered, with two dated
+Protocol: `PROTOCOL.md` in this folder (written before the experiments, with two dated
 amendments made before any test use). Test data was never used for
 hyperparameter, checkpoint, or configuration selection. Original
 checkpoints and tables are preserved and reported alongside new results.

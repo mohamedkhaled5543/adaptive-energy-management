@@ -6,7 +6,7 @@ Double DQN improved first-to-last validation for all three seeds, while seed 29 
 
 The approved experiment will contrast already implemented validation-only checkpoint selection with a predeclared patience rule, and will save both stopped-run and common-budget metrics. Selection and reliability guards will use validation only. A future test-condition panel is reserved outside the search, and fresh matched training seeds separate apparent screening wins from seed luck. The audit retains fixed reward terms. Entropy, target lag, and domain randomization are controlled experimental variables rather than assumptions that more updates are beneficial.
 
-[Diagnostic learning statistics](../../../artifacts/person2/advanced_optimization/diagnostic_2026-12-14/baseline_learning_diagnostics.csv) · [Proposed stopping and confirmation rules](HYPERPARAMETER_EXPERIMENTS.md)
+Diagnostic learning statistics · [Proposed stopping and confirmation rules](HYPERPARAMETER_EXPERIMENTS.md)
 
 ## Fresh-seed confirmation
 
@@ -23,4 +23,4 @@ Checkpoint selection improved MAPPO's mean by 0.23715 reward/hour, but its commo
 
 Early stopping cut confirmation from 2,097,152 to 1,761,280 transitions while retaining the common-budget checkpoints. The full three-stage search used 2,613,248 transitions, leaving 335,872 below the approved ceiling.
 
-[Confirmation run records](../../../artifacts/person2/advanced_optimization/run_2026-12-14/confirmation/stage_summary.csv) · [Validation ranking](../../../artifacts/person2/advanced_optimization/run_2026-12-14/confirmation/validation_ranking.csv)
+Confirmation run records · Validation ranking

@@ -64,7 +64,7 @@ All 32 screening runs completed, using 262,144 transitions. The following are ex
 
 The larger Double DQN batch showed a positive mean reward difference of +0.07451, but one seed lost 12.47 percentage points of outage coverage, so it failed the guard. The tighter MAPPO ratio clip matched the control's measured validation outcome on these runs. The shorter MAPPO update cadence and the slower Double DQN target copies lowered mean validation reward at this budget. These screens do not establish future improvement or deployment recommendations.
 
-[All screening results](../../../artifacts/person2/advanced_optimization/run_2026-12-14/screening/validation_ranking.csv)
+All screening results
 
 ## Promotion and augmentation ablation
 
@@ -79,7 +79,7 @@ All 18 promotion runs completed, using 589,824 transitions. Differences below co
 
 Both nominal variants entered fresh-seed confirmation as the better measured variants in their respective promotions. The MAPPO challenger already failed the development approval gate and cannot be adopted under the preregistered rules. Confirmation measures the size and repeatability of that failure and gives the comparable policy results. Domain randomization did not improve reliability consistently at the tested budget, so neither randomized policy entered the reserved panel.
 
-[All promotion results](../../../artifacts/person2/advanced_optimization/run_2026-12-14/promotion/validation_ranking.csv)
+All promotion results
 
 ## Reproduction
 

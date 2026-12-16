@@ -37,6 +37,6 @@ Each seed ran 32,768 transitions. Greedy validation ran every 8,192 steps, scori
 
 The numerical tests check clipped loss values and gradients and verify GAE through terminal and bootstrapped cuts. The optimizer test checks that both actors and the critic update, and checkpoint and deterministic short-run tests verify predictions and CPU repeatability. The audit found no defect requiring a change to MAPPO mathematics.
 
-[MAPPO source](../../src/aem/rl/algorithms/mappo.py) · [Training and validation loop](../../src/aem/rl/training.py) · [Rollout buffer and GAE](../../src/aem/rl/buffers.py) · [Algorithm tests](../../tests/person2/test_algorithms.py) · [Run records](../../artifacts/person2/engineering_audit/training_logs/mappo_runs.csv)
+[MAPPO source](../../src/aem/rl/algorithms/mappo.py) · [Training and validation loop](../../src/aem/rl/training.py) · [Rollout buffer and GAE](../../src/aem/rl/buffers.py) · [Algorithm tests](../../tests/person2/test_algorithms.py) · [Run records](../../artifacts/person2/final_optimization/training_logs/mappo_runs.csv)
 
-![MAPPO training curves from three saved seed logs](../../artifacts/person2/engineering_audit/figures/mappo_learning_curve.png)
+![MAPPO training curves from three saved seed logs](../../artifacts/person2/final_optimization/figures/mappo_learning_curve.png)

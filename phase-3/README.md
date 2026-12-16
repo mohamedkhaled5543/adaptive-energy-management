@@ -38,7 +38,7 @@ model or hyperparameter selection.
 | Final implementation | [`src/aem/phase3/`](../src/aem/phase3), [`scripts/phase3/`](../scripts/phase3), [`tests/phase3/`](../tests/phase3) on top of the shared [`src/aem/`](../src/aem) |
 | Final report | [Final report](../reports/phase3/FINAL_REPORT.md), [improvement report](../reports/phase3/improvement/IMPROVEMENT_REPORT.md), [experiment protocol](../reports/phase3/improvement/PROTOCOL.md) |
 | Traceability to grading criteria | [Traceability matrix](../reports/phase3/TRACEABILITY_MATRIX.md) |
-| Robustness (24 scenarios), ablations, XAI, generalization | [`artifacts/phase3/improvement/`](../artifacts/phase3/improvement) |
+| Robustness (24 scenarios plus base), ablations, XAI, generalization | [`artifacts/phase3/improvement/`](../artifacts/phase3/improvement) |
 | Demonstration | [Interactive dashboard](../artifacts/phase3/improvement/Phase3_Demo_Dashboard.html), [reproducibility and demo guide](../reports/phase3/REPRODUCIBILITY_AND_DEMO.md) |
 | Submission packaging | `scripts/phase3/build_submission.py` builds the official Phase 1/2/3 folders and zip |
 

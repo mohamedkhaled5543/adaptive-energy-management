@@ -1,6 +1,6 @@
-# Comprehensive improvement protocol (pre-registered before new experiments)
+# Comprehensive improvement protocol (written before the new experiments)
 
-Date: 2026-12-14. Branch: `phase3-final-completion`. Nothing is pushed.
+Date: 2026-12-14. Branch: `phase3-final-completion`.
 
 ## Rules
 - Test split is never used for hyperparameter, checkpoint, or configuration selection.
@@ -29,7 +29,7 @@ Budget 49,152 steps, validation every 16,384, seeds 17 and 29, seven
 candidate packages (see `scripts/phase3/run_improvement_experiments.py`):
 control, separate-optimizers-only, Huber+low value weight, separate package,
 stronger actor, separate+50% outage augmentation, separate+longer horizon.
-Estimated cost: ~2.5 min/run, 14 runs, ~20-35 min wall on this machine.
+Estimated cost: ~2.5 min/run, 14 runs.
 Selection metric: mean best validation selection score across the two seeds,
 with final entropy and outage validation served fraction as diagnostics.
 
@@ -46,7 +46,7 @@ configuration; existing seeds 17/29/43 preserved, new seeds 59/71 trained
 identically. Test evaluation happens once, after all selection is frozen.
 
 ## Stage 4 — Robustness (test split, evaluation only)
-Randomized outage start/duration (seeded, pre-registered schedules), fixed
+Randomized outage start/duration (seeded schedules fixed in advance), fixed
 outages at other hours/durations, initial SOC 20/50/80%, aged battery,
 reserve SOC, low/high PV, high load, flat tariff, spot export, price
 volatility. Controllers: final MAPPO (5 seeds), final Double DQN (5 seeds),

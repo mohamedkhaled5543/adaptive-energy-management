@@ -3,9 +3,8 @@
 Scope: both repository branches (`main` = Person 1 data/simulator;
 `phase2-gui-handoff` = Person 1 + Phase 2 RL, one commit ahead), all source code,
 configs, tests, reports, checkpoints and artifacts, checked against the official
-Phase 2 & 3 submission document and grading criteria. Work was done on a dedicated
-local branch (`phase3-final-completion`); original branches were preserved and nothing
-was pushed.
+Phase 2 & 3 submission document and grading criteria. Work was done on the
+`phase3-final-completion` branch; the original branches were preserved.
 
 ## What was already correct (verified, preserved)
 
@@ -56,14 +55,18 @@ was pushed.
    paths wrong; Windows-only run commands. **Fix:** reports index marking canonical
    vs historical, README corrected with Linux + Windows commands.
 7. **Submission not assembled.** **Fix:** `scripts/phase3/build_submission.py` builds
-   the official Phase 1 / Phase 2 / Phase 3 folder structure and zip. Team names/IDs
-   are not in the repository, so a team-information template is included for the team
-   to complete — this is the one remaining manual item.
+   the official Phase 1 / Phase 2 / Phase 3 folder structure and zip, including the
+   final checkpoints and figures. Team information (six members, names, IDs, roles)
+   is complete in `phase-1/TEAM_INFORMATION.md` and the Phase 1 report; uploading to
+   Google Drive and submitting the link remain manual steps.
 
 ## Known weaknesses reported, not hidden
 
-- MAPPO's validation curve is flat and its outage reliability is poor (45.9% served).
-  The implementation is correct; the learned policy is weak. Double DQN is selected.
+- The original MAPPO's validation curve is flat and its outage reliability is poor
+  (45.9% served). The implementation is correct; the learned policy was weak. This
+  was later diagnosed and fixed in the improvement round: the improved MAPPO
+  (99.6% served, five seeds) is the final model, with the original preserved as a
+  historical baseline. See `improvement/IMPROVEMENT_REPORT.md`.
 - Learned causal policies cycle far less than the real-time self-consumption reference
   and therefore lose on connected-day bill/emissions to that reference.
 - One household, synthetic fixed-schedule outages, three seeds, coarse actions,
@@ -71,7 +74,9 @@ was pushed.
 
 ## Verification performed
 
-- 142 tests pass, warnings as errors (135 pre-existing + 7 new Phase 3 tests).
-- Six checkpoints hash-verified against manifest; input fingerprints verified.
+- 144 tests pass, warnings as errors.
+- Six original checkpoints hash-verified against their manifest with input
+  fingerprints verified; seven final checkpoints in `artifacts/phase3/final_checkpoints/`
+  hash-verified against `CHECKPOINT_MANIFEST.csv` and load-tested.
 - Smoke training of both algorithms; CLI demo; full Phase 3 pipeline rerun (~36 s).
 - Phase 2 benchmark regenerated and matched recorded results exactly.

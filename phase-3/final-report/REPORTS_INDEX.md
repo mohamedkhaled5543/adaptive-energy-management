@@ -24,9 +24,10 @@ To avoid confusion during grading, this index marks which documents describe the
   `mappo_documentation.md`, `double_dqn_documentation.md`,
   `phase2_completion_checklist.md`, `PORTFOLIO_SUMMARY.md` — earlier experiment with
   automatic outage backup. Some link to `artifacts/person2/engineering_audit/`, which
-  was not committed to this branch; treat their numbers as historical.
+  is not part of the deliverable; treat their numbers as historical.
 - `person2/optimization/`, `person2/optimization_round2/`, `person2/model_excellence/`
   — hyperparameter/robustness experiment records. Their conclusion (retain the archived
-  policies) is consistent with the final system.
+  policies) was superseded in Phase 3: the improved MAPPO is the final model and the
+  archived original MAPPO is a historical baseline only.
 - `person2/FINAL_TECHNICAL_AUDIT.md`, `IMPLEMENTATION_CHANGELOG.md` — engineering audit
   history leading to the final configuration.

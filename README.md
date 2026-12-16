@@ -40,6 +40,8 @@ All controllers served all base-test demand. MAPPO lowered the mean base operati
 
 ![Outage comparison by starting SOC](artifacts/person2/final_optimization/figures/outage_robustness.png)
 
+*Figure files (`.png`) and checkpoint binaries (`.pt`) are included in the submission package; the GitHub text route cannot carry binaries, so some figure links may not render on GitHub.*
+
 [MAPPO learning curve](artifacts/person2/final_optimization/figures/mappo_learning_curve.png) · [Double DQN learning curve](artifacts/person2/final_optimization/figures/double_dqn_learning_curve.png) · [Validation stability](artifacts/person2/final_optimization/figures/training_stability.png) · [Action distributions](artifacts/person2/final_optimization/figures/action_distributions.png)
 
 ## Phase 3 final system
@@ -66,7 +68,7 @@ See the
 
 ### Comprehensive improvement round
 
-A pre-registered, validation-only improvement round audited why the original
+A validation-only improvement round, run under a written protocol, audited why the original
 MAPPO learned weakly and fixed it. Problems found and solved:
 
 1. **Actors barely learned.** Actor entropy stayed near its maximum
@@ -94,7 +96,7 @@ from -0.818 to -0.074 (5-seed mean); on the held-out synthetic evening outage
 it serves 99.6% of outage demand (1.04 kWh unmet) versus 45.9% (143.81 kWh)
 for the original MAPPO and 90.3% (25.74 kWh, 5 seeds) for Double DQN, and it
 also leads under seeded random outage timing/duration and zero-shot on two
-additional CoSSMic households. Robustness (24 scenarios), reward ablations,
+additional CoSSMic households. Robustness (24 scenarios plus base), reward ablations,
 per-feature XAI and an upgraded interactive dashboard are documented in the
 [improvement report](reports/phase3/improvement/IMPROVEMENT_REPORT.md) and
 [protocol](reports/phase3/improvement/PROTOCOL.md); artifacts are in
@@ -109,7 +111,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-rl.txt
 PYTHONPATH=src .venv/bin/python -m pytest -q -ra -W error
 .venv/bin/python scripts/phase3/run_final.py
-.venv/bin/python scripts/person2/run_demo.py --checkpoint artifacts/person2/gui_handoff/checkpoints/mappo_seed17.pt
+.venv/bin/python scripts/person2/run_demo.py --checkpoint artifacts/phase3/final_checkpoints/mappo_improved_seed17.pt
 .venv/bin/python scripts/person2/run_demo.py --checkpoint artifacts/person2/gui_handoff/checkpoints/double_dqn_seed17.pt
 ```
 
@@ -152,7 +154,8 @@ folders with copies for the Google Drive submission.
 | `scripts/person2/` | Train, demo, evaluate, compare, audit and report |
 | `tests/` | Physical, causal-observation, reward, algorithm and integration tests |
 | `artifacts/person2/final_optimization/` | Final training diagnostics, regenerated evaluation, figures and XAI |
-| `artifacts/person2/gui_handoff/checkpoints/` | Six verified final checkpoints (3 seeds x 2 algorithms) |
+| `artifacts/phase3/final_checkpoints/` | Final checkpoints: 5 improved MAPPO + Double DQN seeds 59/71, with hash manifest |
+| `artifacts/person2/gui_handoff/checkpoints/` | Six original Phase 2 checkpoints (3 seeds x 2 algorithms; original MAPPO = historical baseline) |
 | `src/aem/phase3/`, `scripts/phase3/`, `artifacts/phase3/` | Phase 3 baselines, statistics, explanations, final pipeline, dashboard and results |
 | `reports/phase3/` | Final report, traceability matrix, audit and reproducibility guide |
 | `artifacts/person2/engineering_audit/` | Preserved earlier experiment with automatic outage backup |

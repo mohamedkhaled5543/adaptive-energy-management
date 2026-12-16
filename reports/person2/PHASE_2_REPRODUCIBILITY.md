@@ -46,4 +46,4 @@ $Run = "artifacts/person2/phase2_retraining"
 
 Deterministic training is covered by the repeated short CPU tests. A full exact mid-run resume would also need optimizer, replay or rollout, and RNG states. Software versions and matching dataset/configuration fingerprints support reproducing the recorded CPU experiment.
 
-[Run configuration](../../configs/person2/rl.yaml) · [Reward configuration](../../configs/person2/reward.yaml) · [Recorded protocol with fingerprints](../../artifacts/person2/engineering_audit/evaluation/evaluation_protocol.json) · [Checkpoint loader](../../src/aem/rl/checkpoints.py)
+[Run configuration](../../configs/person2/rl.yaml) · [Reward configuration](../../configs/person2/reward.yaml) · [Recorded protocol with fingerprints](../../artifacts/person2/final_optimization/evaluation/evaluation_protocol.json) · [Checkpoint loader](../../src/aem/rl/checkpoints.py)

@@ -20,4 +20,4 @@ $AemPy = ".\.venv\Scripts\python.exe"
 
 Add `--all-hours` to print all decisions. The saved hourly traces include action IDs, requested and applied power, SOC, grid flows, provenance, realized reward and operational KPIs.
 
-[Demo implementation](../../scripts/person2/run_demo.py) · [MAPPO trace](../../artifacts/person2/engineering_audit/evaluation/mappo_demo.csv) · [Double DQN trace](../../artifacts/person2/engineering_audit/evaluation/double_dqn_demo.csv)
+[Demo implementation](../../scripts/person2/run_demo.py) · MAPPO trace · Double DQN trace

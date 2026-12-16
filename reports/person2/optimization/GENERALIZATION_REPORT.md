@@ -50,6 +50,6 @@ The frozen roster was evaluated on both reserved compounded stresses without fur
 
 The higher-rate MAPPO reduced mean unmet demand in both cases relative to the archive, but the matched training controls exposed a large reliability regression on one seed. The wider Double DQN performed worse than the archive in both stress conditions. The audit verified 78,741 simulator-hours across 39 controller runs. The results apply to the locked synthetic cases and these dates. They do not establish performance on a new household or naturally observed outage.
 
-[Frozen roster](../../../artifacts/person2/advanced_optimization/run_2026-12-14/reserved_evaluation/frozen_roster.json) · [Reserved scenario parameters](../../../artifacts/person2/advanced_optimization/run_2026-12-14/reserved_evaluation/scenario_manifest.json) · [Full comparison and gates](FINAL_MODEL_COMPARISON.md)
+Frozen roster · Reserved scenario parameters · [Full comparison and gates](FINAL_MODEL_COMPARISON.md)
 
-[Validation probe CSV](../../../artifacts/person2/advanced_optimization/diagnostic_2026-12-14/validation_probe.csv) · [Recorded date and probe manifest](../../../artifacts/person2/advanced_optimization/diagnostic_2026-12-14/diagnostic_protocol.json)
+Validation probe CSV · Recorded date and probe manifest

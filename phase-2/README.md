@@ -16,27 +16,30 @@ the original MAPPO is kept here as a historical baseline.
 - Both agents share one cooperative reward: operating cost, imported
   emissions, unmet load, battery degradation, curtailment, infeasibility
   and a terminal inventory settlement. Definitions:
-  [state, action and reward](../reports/person2/state_action_reward.md),
-  [multi-agent design](../reports/person2/multi_agent_design.md).
+  Definitions are in the [Phase 2 final report](../reports/person2/PHASE2_FINAL_REPORT.md)
+  and the [final report](../reports/phase3/FINAL_REPORT.md) §2; earlier design
+  notes are preserved under `implementation-report/historical/`.
 
 ## The two RL algorithms
 
 - **MAPPO** (original configuration) — two categorical actors with a
-  centralized critic. [Documentation](../reports/person2/mappo_documentation.md),
-  [audit](../reports/person2/PHASE_2_MAPPO_AUDIT.md).
+  centralized critic.
 - **Independent Double DQN** — separate online/target Q-networks per agent.
-  [Documentation](../reports/person2/double_dqn_documentation.md),
-  [audit](../reports/person2/PHASE_2_DOUBLE_DQN_AUDIT.md).
+
+  Both are documented and compared in the canonical
+  [Phase 2 final report](../reports/person2/PHASE2_FINAL_REPORT.md) and
+  [results](../reports/person2/PHASE2_RESULTS.md); earlier algorithm notes and
+  audits are under `implementation-report/historical/`.
 
 ## Deliverables
 
 | Official requirement | Where it is |
 | --- | --- |
 | Source code | [`src/aem/`](../src/aem), [`configs/`](../configs), [`scripts/person2/`](../scripts/person2), [`tests/`](../tests) |
-| Implementation report | [Phase 2 final report](../reports/person2/PHASE2_FINAL_REPORT.md), [architecture](../reports/person2/architecture.md), [training report](../reports/person2/training_report.md) |
-| Experimental results and comparison | [Results](../reports/person2/PHASE2_RESULTS.md), [results analysis](../reports/person2/PHASE_2_RESULTS_ANALYSIS.md), [evaluation methodology](../reports/person2/PHASE_2_EVALUATION_METHODOLOGY.md), artifacts in [`artifacts/person2/final_optimization/`](../artifacts/person2/final_optimization) |
+| Implementation report | [Phase 2 final report](../reports/person2/PHASE2_FINAL_REPORT.md) (canonical; historical reports under `implementation-report/historical/`) |
+| Experimental results and comparison | [Results](../reports/person2/PHASE2_RESULTS.md), artifacts in [`artifacts/person2/final_optimization/`](../artifacts/person2/final_optimization) |
 | XAI (feature importance, counterfactuals, rule-based) | [XAI report](../reports/person2/xai_report.md) |
-| Demonstration | [Demo guide](../reports/person2/PHASE_2_DEMO_GUIDE.md), checkpoints in [`artifacts/person2/gui_handoff/checkpoints/`](../artifacts/person2/gui_handoff/checkpoints) |
+| Demonstration | [Demo guide](demonstration/PHASE_2_DEMO_GUIDE.md), checkpoints in [`artifacts/person2/gui_handoff/checkpoints/`](../artifacts/person2/gui_handoff/checkpoints) |
 | Reproducibility and limitations | [Reproducibility](../reports/person2/PHASE2_REPRODUCIBILITY.md), [limitations](../reports/person2/PHASE2_LIMITATIONS.md), [rubric checklist](../reports/person2/PHASE_2_RUBRIC_CHECKLIST.md) |
 
 ## Headline result (original configuration, held-out test)
@@ -48,9 +51,11 @@ and fixing that weakness is the core of [Phase 3](../phase-3/README.md).
 ## Contents of this folder
 
 - `source-code/` — `src/`, `configs/`, `scripts/person2/`, `tests/`,
-  requirements and data provenance.
-- `implementation-report/` — the Phase 2 reports (final report, results,
-  XAI, audits, reproducibility, limitations).
+  requirements and data provenance. Note: this is the current code, which
+  includes the Phase 3 additions, not a frozen Phase 2 snapshot.
+- `implementation-report/` — the canonical Phase 2 reports (final report,
+  results, XAI, reproducibility, limitations, rubric checklist), with
+  superseded historical reports separated under `implementation-report/historical/`.
 - `experimental-results/` — final optimization evaluation, figures data and
   XAI outputs.
 - `demonstration/` — demo guide and checkpoint manifest. Checkpoint

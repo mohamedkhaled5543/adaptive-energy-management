@@ -54,8 +54,8 @@ Positive reward differences favor the challenger. Negative unmet differences fav
 - **Double DQN:** the width-96 challenger was stronger on the promotion panel, then missed the fresh validation reliability gate. On reserved stresses, it left 2.36 kWh more unmet demand than its refit and 40.76 kWh more than the archived Double DQN. Its small operating-bill difference of −€0.04 versus the refit became +€0.20 after wear. The archive remains the best outage performer in this panel.
 - **Budget and safety:** 78,741 evaluation hours across 39 controller runs passed the SOC, charge/discharge, connected-grid, islanded-grid, battery-origin, and AC balance audit. The largest residual was 4.88 × 10⁻¹⁵ kWh against a 10⁻⁹ kWh tolerance. The final warning-as-error suite returned 108 passed in 10.75 s. Dataset fingerprints and the historical submission archive matched the prior records.
 
-[All absolute KPIs and SDs](../../../artifacts/person2/advanced_optimization/run_2026-12-14/reserved_evaluation/aggregate_kpis.csv) · [Paired KPI summary](../../../artifacts/person2/advanced_optimization/run_2026-12-14/reserved_evaluation/paired_kpi_summary.csv) · [Individual matched seeds](../../../artifacts/person2/advanced_optimization/run_2026-12-14/reserved_evaluation/paired_seed_differences.csv) · [Promotion gates](../../../artifacts/person2/advanced_optimization/run_2026-12-14/reserved_evaluation/confirmation_gates.csv) · [Physical audit](../../../artifacts/person2/advanced_optimization/run_2026-12-14/reserved_evaluation/physical_audit.csv)
+All absolute KPIs and SDs · Paired KPI summary · [Individual matched seeds](../../../artifacts/person2/final_optimization/evaluation/paired_seed_differences.csv) · Promotion gates · Physical audit
 
-![Reserved stress comparison with per-seed points](../../../artifacts/person2/advanced_optimization/run_2026-12-14/reserved_evaluation/reserved_comparison.png)
+!Reserved stress comparison with per-seed points
 
-![Fresh-seed validation curves with comparable training budget and early stopping traces](../../../artifacts/person2/advanced_optimization/run_2026-12-14/reserved_evaluation/validation_curves.png)
+!Fresh-seed validation curves with comparable training budget and early stopping traces

@@ -30,6 +30,6 @@ The target is y = r + γ(1−done) Q_target(s′, argmax_a Q_online(s′, a)). T
 
 Each seed ran 32,768 steps. The shared validation protocol selected step 24,576 for seeds 17 and 29, and 32,768 for seed 43. Evaluation uses greedy online inference. Tests verify replay replacement, the separate selection/evaluation networks, target copies, independently updated parameters, deterministic CPU short runs and checkpoint round trips. The audit found no defect requiring a change to Double DQN mathematics.
 
-[Algorithm source](../../src/aem/rl/algorithms/double_dqn.py) · [Replay buffer](../../src/aem/rl/buffers.py) · [Algorithm tests](../../tests/person2/test_algorithms.py) · [Run records](../../artifacts/person2/engineering_audit/training_logs/double_dqn_runs.csv)
+[Algorithm source](../../src/aem/rl/algorithms/double_dqn.py) · [Replay buffer](../../src/aem/rl/buffers.py) · [Algorithm tests](../../tests/person2/test_algorithms.py) · [Run records](../../artifacts/person2/final_optimization/training_logs/double_dqn_runs.csv)
 
-![Independent Double DQN training curves from three saved seed logs](../../artifacts/person2/engineering_audit/figures/double_dqn_learning_curve.png)
+![Independent Double DQN training curves from three saved seed logs](../../artifacts/person2/final_optimization/figures/double_dqn_learning_curve.png)

@@ -40,7 +40,7 @@ Values are fixed-roster means per snapshot across the four development condition
 | MAPPO · Recovery only | 83.36% | 117.69 | 444.06 | 1,855.23 | 0.15278 | 4,465.13 |
 | MAPPO · Combined | 82.21% | 125.83 | 391.99 | 1,777.84 | 0.06334 | 1,789.26 |
 
-[Full arm metrics, including throughput, SOC and charging opportunities](../../../artifacts/person2/model_excellence/stage_e2_ablation_2026-12-14/arm_metrics.csv) · [Coverage and fade by seed](../../../artifacts/person2/model_excellence/stage_e2_ablation_2026-12-14/figures/coverage_and_fade_by_seed.png)
+Full arm metrics, including throughput, SOC and charging opportunities · Coverage and fade by seed
 
 ### Paired component effects
 
@@ -56,7 +56,7 @@ Negative unmet-demand deltas favor the first named arm. The intervals below are 
 
 Adding recovery to reserve-only removed another **44.39 kWh** of unmet demand for Double DQN and **342.70 kWh** for MAPPO. The positive interaction shows that the isolated reliability gains are subadditive on this panel. Both components can address the same shortfall, and they can also move the policy to different SOC and action trajectories.
 
-Reserve-only reduced fade for **every seed**. Recovery-only increased fade for **every seed**. Adding the cap to recovery reduced family-mean fade by **0.00479 kWh** for Double DQN and **0.08944 kWh** for MAPPO, with paired intervals excluding zero. The MAPPO reduction was **58.5%** relative to recovery-only and saved **€52.07** per snapshot with **8.15 kWh** additional unmet demand. For Double DQN, the same change saved **€4.56** and reduced fade by **6.1%**. The paired reliability difference for Double DQN was inconclusive. [Paired factorial contrasts](../../../artifacts/person2/model_excellence/stage_e2_ablation_2026-12-14/paired_factorial_differences.csv)
+Reserve-only reduced fade for **every seed**. Recovery-only increased fade for **every seed**. Adding the cap to recovery reduced family-mean fade by **0.00479 kWh** for Double DQN and **0.08944 kWh** for MAPPO, with paired intervals excluding zero. The MAPPO reduction was **58.5%** relative to recovery-only and saved **€52.07** per snapshot with **8.15 kWh** additional unmet demand. For Double DQN, the same change saved **€4.56** and reduced fade by **6.1%**. The paired reliability difference for Double DQN was inconclusive. Paired factorial contrasts
 
 ## Seed-level results
 
@@ -84,7 +84,7 @@ On Double DQN 29’s **winter late-start development analogue**, coverage was **
 
 The arms each contain 46,782 controller-hours. Every counted no-effect change came from reserve protection. The simulator would already have applied the same power on that hour’s realized flows. Recovery-only made **5.57%** of commands intervention hours. Combined made **30.09%** intervention hours but needed only **904** supplemental grid charges, compared with **2,606** for recovery-only. A reserve cap therefore reduces dependence on recovery while adding frequent commands that the plant may already clip. Across all snapshots, missed opportunities fell from **15,643** in the original arm to **10,545** under reserve-only and **zero** under either recovery arm, measured on each arm’s own state trajectory.
 
-Mean end-to-end decision time averaged **0.664 / 0.673 / 0.669 / 0.683 ms** across seeds in A–D order under the four-worker run. Recovery-only reuses the combined decision routine and suppresses only the cap result, so its observed latency includes the check for a reserve restriction. [Intervention audit by seed, condition and reason](../../../artifacts/person2/model_excellence/stage_e2_ablation_2026-12-14/intervention_efficiency.csv) · [Latency by arm and seed](../../../artifacts/person2/model_excellence/stage_e2_ablation_2026-12-14/latency.csv)
+Mean end-to-end decision time averaged **0.664 / 0.673 / 0.669 / 0.683 ms** across seeds in A–D order under the four-worker run. Recovery-only reuses the combined decision routine and suppresses only the cap result, so its observed latency includes the check for a reserve restriction. Intervention audit by seed, condition and reason · Latency by arm and seed
 
 ## The three previously observed regressions
 
@@ -100,7 +100,7 @@ The table gives additional unmet demand relative to original in each previously 
 - **MAPPO 43, July.** Recovery added 2.080 kWh of grid charge early on 23 July. At 01:00 on 24 July, recovery-only and combined entered the hour at 36.87% SOC and the unchanged actor chose idle. Original and reserve-only entered at 19.67% and chose discharge, serving the full 0.23575 kWh load in that hour. The difference arose in the policy response on the changed state during islanded pass-through.
 - **MAPPO 43, August.** Recovery added 2.028 kWh earlier on 27 August. At 23:00, recovery-only and combined had 45.99% SOC and the actor chose idle. Original and reserve-only had 29.22% SOC and the actor served 0.253 kWh via discharge. Both episodes show that additional SOC does not guarantee additional service when islanded dispatch remains learned.
 
-[Regression comparisons](../../../artifacts/person2/model_excellence/stage_e2_ablation_2026-12-14/prior_regressions_by_arm.csv) · [Hourly regression traces](../../../artifacts/person2/model_excellence/stage_e2_ablation_2026-12-14/prior_regressions_hourly.csv) · [Episode-level differences](../../../artifacts/person2/model_excellence/stage_e2_ablation_2026-12-14/paired_episodes.csv) · [Regression SOC figure](../../../artifacts/person2/model_excellence/stage_e2_ablation_2026-12-14/figures/prior_regression_soc.png)
+Regression comparisons · Hourly regression traces · Episode-level differences · Regression SOC figure
 
 ## Recommendation and remaining risks
 
@@ -112,7 +112,7 @@ The table gives additional unmet demand relative to original in each previously 
 
 All **187,128 controller-hours** were completed across 24 snapshot/arm runs. The original and combined arms matched Stage E on the overlapping physical KPI and intervention records. Paired input hashes matched for every episode. There were **zero infeasible commands and zero battery or grid violations**, with maximum physical residual **5.31 × 10⁻¹⁵ kWh**. All 40 protected checkpoints and the original reserve-and-recovery module matched their before/after hashes. **50 targeted regression and integration tests passed.**
 
-Rollouts took approximately **107 seconds** on four workers, based on saved rollout timestamps. A missing plotting import interrupted the final figure generation. The figures were regenerated from the saved records with no repeated rollout. No training or reserved evaluation was run and no configuration was promoted. [Frozen inputs and scope](../../../artifacts/person2/model_excellence/stage_e2_ablation_2026-12-14/manifest.json) · [Completion and audit](../../../artifacts/person2/model_excellence/stage_e2_ablation_2026-12-14/completed.json) · [Verified checkpoints](../../../artifacts/person2/model_excellence/stage_e2_ablation_2026-12-14/protected_sha256_after.json) · [Raw hourly data](../../../artifacts/person2/model_excellence/stage_e2_ablation_2026-12-14/hourly/)
+Rollouts took approximately **107 seconds** on four workers, based on saved rollout timestamps. A missing plotting import interrupted the final figure generation. The figures were regenerated from the saved records with no repeated rollout. No training or reserved evaluation was run and no configuration was promoted. Frozen inputs and scope · Completion and audit · Verified checkpoints · Raw hourly data
 
 ## Reproduction
 

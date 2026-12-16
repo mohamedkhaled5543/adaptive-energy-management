@@ -15,4 +15,4 @@ For outage-sensitive analysis, use the archived Double DQN as the reference poli
 
 The existing YAML and checkpoint files remain authoritative. This experiment supplies a chronological runner, reliability-guarded checkpoint selection, telemetry and archived negative results. The reserved-condition outcomes are now inspected. Future model selection requires a different reserved synthetic draw and preferably new real measurements or a separate household if observational generalization is the goal.
 
-[Retained settings](../../../configs/person2/final_optimization.yaml) · [Retained checkpoint set](../../../artifacts/person2/final_optimization/checkpoints) · [Final comparison](FINAL_MODEL_COMPARISON.md) · [Reproduce all stages](HYPERPARAMETER_EXPERIMENTS.md)
+[Retained settings](../../../configs/person2/final_optimization.yaml) · Retained checkpoint set · [Final comparison](FINAL_MODEL_COMPARISON.md) · [Reproduce all stages](HYPERPARAMETER_EXPERIMENTS.md)

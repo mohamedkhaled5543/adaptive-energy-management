@@ -22,7 +22,7 @@ $env:PYTHONPATH = "src"
 .\.venv\Scripts\python.exe -m pytest -q -ra -W error
 ```
 
-Expected: **142 passed**.
+Expected: **144 passed**.
 
 ## Regenerate everything
 
@@ -46,11 +46,17 @@ baselines on the base and outage scenarios only.
 ## Retrain (optional, not required for grading)
 
 ```bash
+# Final improved MAPPO (the final model), 5 seeds
 .venv/bin/python -W error scripts/person2/train_mappo.py \
-  --config configs/person2/final_optimization.yaml --output artifacts/retrain --jobs 3
+  --config configs/phase3/mappo_improved.yaml --output artifacts/retrain --jobs 3
+# Independent Double DQN (configuration unchanged from Phase 2)
 .venv/bin/python -W error scripts/person2/train_double_dqn.py \
   --config configs/person2/final_optimization.yaml --output artifacts/retrain --jobs 3
 ```
+
+`configs/person2/final_optimization.yaml` is the original Phase 2 configuration,
+preserved as a historical baseline; retraining MAPPO with it reproduces the
+original (weak-reliability) model, not the final one.
 
 Each seed is 131,072 transitions, about 6.5 minutes on one CPU core. Training refuses
 to overwrite existing artifacts; always use a fresh output directory. `--smoke` runs
@@ -59,25 +65,32 @@ to overwrite existing artifacts; always use a fresh output directory. `--smoke` 
 ## Demonstration (for the project discussion)
 
 1. Open `artifacts/phase3/demo/index.html` in any browser (no server needed).
-   Show the headline table, then the 168-hour SOC traces: Double DQN preserves and
-   discharges reserve during the 17:00–21:00 outages and leaves 0.00 kWh unmet that
-   week; MAPPO leaves 28.86 kWh; the causal heuristic leaves 6.94 kWh.
+   Show the headline table, then the 168-hour SOC traces: the improved MAPPO (final
+   model) and Double DQN preserve and discharge reserve during the 17:00–21:00
+   outages and leave 0.00 kWh unmet that week; the causal heuristic leaves 6.94 kWh;
+   the original MAPPO (historical baseline) leaves 28.86 kWh.
 2. Expand a rule-based explanation and walk through one joint decision: Battery
    setpoint, Grid permissions, SOC, prices and score margin.
 3. Live CLI demo of either algorithm:
 
 ```bash
+# Final model: improved MAPPO
+.venv/bin/python scripts/person2/run_demo.py \
+  --checkpoint artifacts/phase3/final_checkpoints/mappo_improved_seed17.pt
 .venv/bin/python scripts/person2/run_demo.py \
   --checkpoint artifacts/person2/gui_handoff/checkpoints/double_dqn_seed17.pt
+# Historical baseline only: original MAPPO
 .venv/bin/python scripts/person2/run_demo.py \
   --checkpoint artifacts/person2/gui_handoff/checkpoints/mappo_seed17.pt
 ```
 
-4. Talking points that match the evidence: Double DQN = reliability-first
-   (93.7% outage served); MAPPO = economics-first on connected days but weak
-   reliability; causal heuristic baseline = strong transparent reference;
+4. Talking points that match the evidence: improved MAPPO = final model, best
+   reliability and emissions (99.6% evening-outage served, five seeds); Double DQN =
+   strong reliability-first comparator (90.3%, five seeds); original MAPPO =
+   historical baseline whose weak reliability (45.9%) was diagnosed as an
+   optimization failure and fixed; causal heuristic = strong transparent reference;
    self-consumption reference shows learned policies under-cycle. Outages are
-   synthetic; one household; three seeds.
+   synthetic; one training household plus two zero-shot households; five seeds.
 
 ## Submission package
 
@@ -86,5 +99,5 @@ to overwrite existing artifacts; always use a fresh output directory. `--smoke` 
 ```
 
 Creates `Phase 1/`, `Phase 2/`, `Phase 3/` folders and a zip, matching the official
-submission structure. Complete the team-information sheet in Phase 1 before uploading
-the folder to Google Drive and submitting the single Drive link through the official form.
+submission structure. Upload the three folders to Google Drive and submit the single Drive link through
+the official form. Checkpoint and figure binaries are included in the package.

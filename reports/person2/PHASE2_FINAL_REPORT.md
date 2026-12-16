@@ -74,13 +74,23 @@ The 12 valid seasonal variants each use 2,377 held-out hours. They cover the sta
 | Standard outage unmet demand, kWh | 179.79 | 143.81 | 16.68 |
 | Standard outage energy served | 32.42% | 45.94% | 93.73% |
 
-Independent Double DQN is selected for the shared objective. Its three-seed validation selection score averaged −0.113 reward per hour versus −0.818 for MAPPO. The held-out data support that selection when outage reliability is emphasized. MAPPO achieved the lower base bill and emissions among all three controllers and used less battery throughput than Double DQN in both the base and standard outage scenarios. The preference depends on the objective. Automatic backup was measured separately and left 101.06 kWh unmet during the standard outage. Previous checkpoints replayed under direct control left 179.79 kWh unmet for MAPPO and 131.67 kWh for Double DQN.
+Independent Double DQN was selected for the shared objective at the end of Phase 2 (in Phase 3 the improved MAPPO became the final model; see the Phase 3 final report). Its three-seed validation selection score averaged −0.113 reward per hour versus −0.818 for MAPPO. The held-out data support that selection when outage reliability is emphasized. MAPPO achieved the lower base bill and emissions among all three controllers and used less battery throughput than Double DQN in both the base and standard outage scenarios. The preference depends on the objective. Automatic backup was measured separately and left 101.06 kWh unmet during the standard outage. Previous checkpoints replayed under direct control left 179.79 kWh unmet for MAPPO and 131.67 kWh for Double DQN.
 
 ## Final verification
 
-- The warning-as-error suite returned **103 passed in 19.16 s**. Existing tests still pass.
+- The warning-as-error suite returned **103 passed in 19.16 s** at Phase 2 time (the suite has since grown to 144 tests in Phase 3). Existing tests still pass.
 - All six 131,072-step training runs completed, totaling **786,432 transitions**. Independently repeated smoke jobs reproduced the checkpoint tensors, update metrics, validation scores and action logs exactly.
 - The **28,524-hour** independent physical audit had a maximum energy-accounting residual of **4.44 × 10⁻¹⁵ kWh**. The evaluation generated 84 controller-scenario totals, with all three seeds included for both learned algorithms.
 - An independent replay loaded six new and twelve historical checkpoints and reproduced twelve learned base/outage rows. In the seed-17 demonstration, both policies completed a full 168-hour held-out block, including 28 outage hours. Direct battery setpoints were applied. Double DQN left no unmet demand in this block; MAPPO left 28.86 kWh unmet. The full-split stress results above reflect the broader reliability distribution.
 
 The requested engineering and experimental completion criteria are met. These measurements describe one household and one synthetic outage schedule across three training seeds. [Integration verification](../../artifacts/person2/final_optimization/verification/integration_verification.json)
+
+## Remaining work
+
+At the end of Phase 2 the remaining work was: diagnose and improve MAPPO's weak
+outage reliability, increase both algorithms beyond three seeds, test robustness
+under varied outage timing/duration and household configurations, strengthen XAI
+to per-feature explanations of the final models, and integrate everything into the
+final system and demonstration. That work was completed in Phase 3 (see
+`reports/phase3/FINAL_REPORT.md` and `reports/phase3/improvement/IMPROVEMENT_REPORT.md`).
+Known Phase 2 limitations are documented in [PHASE2_LIMITATIONS.md](PHASE2_LIMITATIONS.md).

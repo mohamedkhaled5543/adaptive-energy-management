@@ -41,10 +41,10 @@ The outage comparison exhibits substantial seed dependence. The component costs 
 
 ![Observed unmet demand for each matched seed and paired outage differences](figures/phase_2_paired_outage.png)
 
-![Validation reward per hour across checkpoints and seeds](../../artifacts/person2/engineering_audit/figures/training_stability.png)
+![Validation reward per hour across checkpoints and seeds](../../artifacts/person2/final_optimization/figures/training_stability.png)
 
 ## Figure index and evidence
 
-- [Reward comparison](../../artifacts/person2/engineering_audit/figures/reward_comparison.png) · [Operating cost](../../artifacts/person2/engineering_audit/figures/operational_cost_comparison.png) · [Import emissions](../../artifacts/person2/engineering_audit/figures/emissions_comparison.png)
-- [Reliability](../../artifacts/person2/engineering_audit/figures/reliability_comparison.png) · [Battery degradation](../../artifacts/person2/engineering_audit/figures/battery_degradation_comparison.png) · [PV autarky and utilization](../../artifacts/person2/engineering_audit/figures/energy_autarky_and_pv_utilization.png)
-- [All scenarios](../../artifacts/person2/engineering_audit/evaluation/benchmark_report.md) · [Seed-level results](../../artifacts/person2/engineering_audit/evaluation/seed_comparison.csv) · [Mean and SD](../../artifacts/person2/engineering_audit/evaluation/algorithm_comparison.csv) · [Paired summaries](../../artifacts/person2/engineering_audit/evaluation/paired_seed_summary.csv)
+- [Reward comparison](../../artifacts/person2/final_optimization/figures/reward_comparison.png) · [Operating cost](../../artifacts/person2/final_optimization/figures/operational_cost_comparison.png) · [Import emissions](../../artifacts/person2/final_optimization/figures/emissions_comparison.png)
+- [Reliability](../../artifacts/person2/final_optimization/figures/reliability_comparison.png) · [Battery degradation](../../artifacts/person2/final_optimization/figures/battery_degradation_comparison.png) · [PV autarky and utilization](../../artifacts/person2/final_optimization/figures/energy_autarky_and_pv_utilization.png)
+- [All scenarios](../../artifacts/person2/final_optimization/evaluation/benchmark_report.md) · [Seed-level results](../../artifacts/person2/final_optimization/evaluation/seed_comparison.csv) · [Mean and SD](../../artifacts/person2/final_optimization/evaluation/algorithm_comparison.csv) · [Paired summaries](../../artifacts/person2/final_optimization/evaluation/paired_seed_summary.csv)

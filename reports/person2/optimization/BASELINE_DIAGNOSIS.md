@@ -25,6 +25,6 @@ Each seed improved its first-to-final validation score and epsilon reached 0.05.
 
 In the previously inspected benchmark, MAPPO reduced the base net bill by €23.36 relative to idle. Its larger synthetic-outage export credit accompanied 143.81 kWh of unmet load. This is a trade-off and warrants checking reliability before interpreting a negative bill. There is no verified reward implementation defect or hidden energy credit. An outage forces grid permissions off, so the grid action is logged but cannot affect islanded exchange. Selected battery actions can be clipped by energy constraints. The diagnostics use applied discharge, not just requested action IDs.
 
-![Archived validation curves and validation-only outage diagnostic](../../../artifacts/person2/advanced_optimization/diagnostic_2026-12-14/baseline_diagnostic.png)
+!Archived validation curves and validation-only outage diagnostic
 
-[Archived benchmark](../../../artifacts/person2/final_optimization/evaluation/benchmark_report.md) · [Per-seed learning diagnostics](../../../artifacts/person2/advanced_optimization/diagnostic_2026-12-14/baseline_learning_diagnostics.csv) · [Validation-only generalization probe](GENERALIZATION_REPORT.md)
+[Archived benchmark](../../../artifacts/person2/final_optimization/evaluation/benchmark_report.md) · Per-seed learning diagnostics · [Validation-only generalization probe](GENERALIZATION_REPORT.md)

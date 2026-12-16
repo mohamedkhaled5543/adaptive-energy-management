@@ -31,7 +31,7 @@ Each CPU learner ran 32,768 transitions for seeds 17, 29 and 43. The 305 seasona
 1. **Operational KPI evaluation** measures bill, imported CO₂, source-aware PV autarky, grid dependence, PV utilization, served and unmet demand, outage reliability and battery wear. It uses observed household data in the base simulator and explicit synthetic stress variations.
 2. **Paired multi-seed evaluation** reports seed means, sample SDs and the Double DQN-minus-MAPPO difference for each matching training seed, with idle as a fixed operational comparator.
 
-[Evaluation methodology and metric definitions](PHASE_2_EVALUATION_METHODOLOGY.md) · [Complete experiment protocol](../../artifacts/person2/engineering_audit/evaluation/evaluation_protocol.json)
+[Evaluation methodology and metric definitions](PHASE_2_EVALUATION_METHODOLOGY.md) · [Complete experiment protocol](../../artifacts/person2/final_optimization/evaluation/evaluation_protocol.json)
 
 ## 6. Results and discussion
 
@@ -45,7 +45,7 @@ All policies served all base-test demand. Double DQN's €1.13 lower base bill t
 
 The experiment covers one household, three training seeds, a fixed synthetic evening outage schedule, and a linear battery-wear model. It supports a descriptive comparison and leaves statistical significance and other-site generalization open. Reliability remains bounded by available PV and storage and learned dispatch can leave unmet demand during outages. Existing feature importance and counterfactuals are optional Phase 3 readiness.
 
-[Results analysis and figures](PHASE_2_RESULTS_ANALYSIS.md) · [Machine-generated benchmark](../../artifacts/person2/engineering_audit/evaluation/benchmark_report.md)
+[Results analysis and figures](PHASE_2_RESULTS_ANALYSIS.md) · [Machine-generated benchmark](../../artifacts/person2/final_optimization/evaluation/benchmark_report.md)
 
 ## 7. Verification, reproduction, and conclusion
 

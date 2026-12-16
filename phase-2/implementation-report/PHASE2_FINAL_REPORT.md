@@ -78,7 +78,7 @@ Independent Double DQN was selected for the shared objective at the end of Phase
 
 ## Final verification
 
-- The warning-as-error suite returned **103 passed in 19.16 s** at Phase 2 time (the suite has since grown to 144 tests in Phase 3). Existing tests still pass.
+- The warning-as-error suite returned **103 passed in 19.16 s** — this is the Phase-2-era test count, recorded at the end of Phase 2; the current suite has since grown to **144 tests** in Phase 3, and 144 is the count that applies to the final submission. Existing tests still pass.
 - All six 131,072-step training runs completed, totaling **786,432 transitions**. Independently repeated smoke jobs reproduced the checkpoint tensors, update metrics, validation scores and action logs exactly.
 - The **28,524-hour** independent physical audit had a maximum energy-accounting residual of **4.44 × 10⁻¹⁵ kWh**. The evaluation generated 84 controller-scenario totals, with all three seeds included for both learned algorithms.
 - An independent replay loaded six new and twelve historical checkpoints and reproduced twelve learned base/outage rows. In the seed-17 demonstration, both policies completed a full 168-hour held-out block, including 28 outage hours. Direct battery setpoints were applied. Double DQN left no unmet demand in this block; MAPPO left 28.86 kWh unmet. The full-split stress results above reflect the broader reliability distribution.

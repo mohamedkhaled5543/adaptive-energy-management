@@ -45,7 +45,9 @@ Phase 2 & 3 submission document and grading criteria. Work was done on the
    on all 12 scenarios. This exposed an honest finding: learned policies under-cycle
    versus real-time control on connected days.
 4. **XAI artifacts predated final checkpoints.** **Fix:** regenerated feature-importance
-   and counterfactual XAI on the final policies (133 counterfactual examples) and added
+   and counterfactual XAI on the original Phase 2 checkpoints (133 counterfactual
+   examples in that run; the improvement round later ran XAI on the final models,
+   62 counterfactuals, seed 17 only) and added
    a third method — rule-based explanations of actual decisions with score margins.
 5. **No integrated final system or demo.** **Fix:** `src/aem/phase3/` package,
    `scripts/phase3/run_final.py` one-command pipeline, interactive self-contained

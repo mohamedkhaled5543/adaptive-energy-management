@@ -1,0 +1,63 @@
+mappo_screen2: 12 runs, 2 parallel
+mappo seed=29 step=16384/49152 validation=-0.59310
+mappo seed=17 step=16384/49152 validation=-0.90070
+mappo seed=17 step=32768/49152 validation=-0.80703
+mappo seed=29 step=32768/49152 validation=-0.19841
+mappo seed=17 step=49152/49152 validation=-0.43850
+mappo seed=17 runtime=85.2s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/mappo_screen2/strong_outage50/seed17/checkpoints/mappo_seed17.pt
+mappo seed=29 step=49152/49152 validation=-0.13239
+mappo seed=29 runtime=85.7s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/mappo_screen2/strong_outage50/seed29/checkpoints/mappo_seed29.pt
+mappo seed=17 step=16384/49152 validation=-0.89582
+mappo seed=29 step=16384/49152 validation=-0.88566
+mappo seed=29 step=32768/49152 validation=-0.62857
+mappo seed=17 step=32768/49152 validation=-0.87071
+mappo seed=29 step=49152/49152 validation=-0.21984
+mappo seed=29 runtime=92.2s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/mappo_screen2/strong_actor5e4/seed29/checkpoints/mappo_seed29.pt
+mappo seed=17 step=49152/49152 validation=-0.83108
+mappo seed=17 runtime=93.1s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/mappo_screen2/strong_actor5e4/seed17/checkpoints/mappo_seed17.pt
+mappo seed=17 step=16384/49152 validation=-0.89412
+mappo seed=29 step=16384/49152 validation=-0.78098
+mappo seed=17 step=32768/49152 validation=-0.78882
+mappo seed=29 step=32768/49152 validation=-0.69647
+mappo seed=17 step=49152/49152 validation=-0.30851
+mappo seed=17 runtime=81.3s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/mappo_screen2/strong_actor2e3/seed17/checkpoints/mappo_seed17.pt
+mappo seed=29 step=49152/49152 validation=-0.32628
+mappo seed=29 runtime=81.3s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/mappo_screen2/strong_actor2e3/seed29/checkpoints/mappo_seed29.pt
+mappo seed=17 step=16384/49152 validation=-0.91083
+mappo seed=29 step=16384/49152 validation=-0.75944
+mappo seed=17 step=32768/49152 validation=-0.70401
+mappo seed=29 step=32768/49152 validation=-0.40993
+mappo seed=17 step=49152/49152 validation=-0.40612
+mappo seed=17 runtime=80.7s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/mappo_screen2/strong_rollout2048/seed17/checkpoints/mappo_seed17.pt
+mappo seed=29 step=49152/49152 validation=-0.18202
+mappo seed=29 runtime=82.8s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/mappo_screen2/strong_rollout2048/seed29/checkpoints/mappo_seed29.pt
+mappo seed=17 step=16384/49152 validation=-0.90693
+mappo seed=29 step=16384/49152 validation=-0.68434
+mappo seed=17 step=32768/49152 validation=-0.44174
+mappo seed=29 step=32768/49152 validation=-0.08949
+mappo seed=17 step=49152/49152 validation=-0.35559
+mappo seed=17 runtime=90.9s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/mappo_screen2/strong_epochs8/seed17/checkpoints/mappo_seed17.pt
+mappo seed=29 step=49152/49152 validation=-0.07974
+mappo seed=29 runtime=91.4s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/mappo_screen2/strong_epochs8/seed29/checkpoints/mappo_seed29.pt
+mappo seed=17 step=16384/49152 validation=-0.93201
+mappo seed=29 step=16384/49152 validation=-0.84302
+mappo seed=17 step=32768/49152 validation=-0.43479
+mappo seed=29 step=32768/49152 validation=-0.72119
+mappo seed=17 step=49152/49152 validation=-0.46124
+mappo seed=17 runtime=80.4s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/mappo_screen2/strong_entropy001/seed17/checkpoints/mappo_seed17.pt
+mappo seed=29 step=49152/49152 validation=-0.20090
+mappo seed=29 runtime=80.7s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/mappo_screen2/strong_entropy001/seed29/checkpoints/mappo_seed29.pt
+algorithm              label  seed  timesteps reward_variant  runtime_seconds  selected_step  validation_best  validation_first  validation_final  best_base_validation_reward_per_hour  best_outage_validation_reward_per_hour  best_outage_validation_served_energy_fraction  best_outage_validation_unmet_kwh                                                                                       checkpoint  final_quarter_battery_entropy  final_quarter_grid_entropy  final_quarter_value_loss  final_quarter_gradient_norm
+    mappo    strong_actor2e3    17      49152        control        81.269317          49152        -0.308509         -0.894119         -0.308509                             -0.070238                               -0.546781                                       0.966417                         57.125681    artifacts/phase3/improvement/mappo_screen2/strong_actor2e3/seed17/checkpoints/mappo_seed17.pt                       1.050001                    1.674717                  1.924383                     0.246199
+    mappo    strong_actor2e3    29      49152        control        81.299758          49152        -0.326283         -0.780984         -0.326283                             -0.043615                               -0.608950                                       0.960357                         67.434096    artifacts/phase3/improvement/mappo_screen2/strong_actor2e3/seed29/checkpoints/mappo_seed29.pt                       1.183936                    1.548116                  3.719498                     0.236205
+    mappo    strong_actor5e4    17      49152        control        93.088154          49152        -0.831084         -0.895821         -0.831084                             -0.036868                               -1.625300                                       0.886861                        192.452552    artifacts/phase3/improvement/mappo_screen2/strong_actor5e4/seed17/checkpoints/mappo_seed17.pt                       1.179550                    1.463349                  2.967647                     0.252215
+    mappo    strong_actor5e4    29      49152        control        92.201721          49152        -0.219837         -0.885657         -0.219837                             -0.057933                               -0.381741                                       0.977693                         37.944775    artifacts/phase3/improvement/mappo_screen2/strong_actor5e4/seed29/checkpoints/mappo_seed29.pt                       1.265253                    1.996377                  3.441116                     0.226387
+    mappo  strong_entropy001    17      49152        control        80.377762          32768        -0.434789         -0.932010         -0.461240                             -0.054864                               -0.814713                                       0.946375                         91.217775  artifacts/phase3/improvement/mappo_screen2/strong_entropy001/seed17/checkpoints/mappo_seed17.pt                       0.804384                    1.745751                  2.613963                     0.234976
+    mappo  strong_entropy001    29      49152        control        80.655134          49152        -0.200896         -0.843016         -0.200896                             -0.043142                               -0.358650                                       0.978337                         36.849388  artifacts/phase3/improvement/mappo_screen2/strong_entropy001/seed29/checkpoints/mappo_seed29.pt                       1.152127                    1.615571                  3.319175                     0.231738
+    mappo     strong_epochs8    17      49152        control        90.869495          49152        -0.355588         -0.906928         -0.355588                             -0.055388                               -0.655787                                       0.957544                         72.218969     artifacts/phase3/improvement/mappo_screen2/strong_epochs8/seed17/checkpoints/mappo_seed17.pt                       1.251630                    1.543003                  1.179515                     0.272828
+    mappo     strong_epochs8    29      49152        control        91.355903          49152        -0.079737         -0.684344         -0.079737                             -0.060411                               -0.099064                                       0.998175                          3.105125     artifacts/phase3/improvement/mappo_screen2/strong_epochs8/seed29/checkpoints/mappo_seed29.pt                       0.891259                    1.439722                  1.638683                     0.264038
+    mappo    strong_outage50    17      49152        control        85.218568          49152        -0.438500         -0.900702         -0.438500                             -0.045521                               -0.831478                                       0.944423                         94.538003    artifacts/phase3/improvement/mappo_screen2/strong_outage50/seed17/checkpoints/mappo_seed17.pt                       1.271771                    1.786245                  2.171630                     0.249195
+    mappo    strong_outage50    29      49152        control        85.657358          49152        -0.132389         -0.593103         -0.132389                             -0.073093                               -0.191685                                       0.992413                         12.904977    artifacts/phase3/improvement/mappo_screen2/strong_outage50/seed29/checkpoints/mappo_seed29.pt                       0.992763                    1.925378                  2.702896                     0.229837
+    mappo strong_rollout2048    17      49152        control        80.703005          49152        -0.406124         -0.910826         -0.406124                             -0.059041                               -0.753206                                       0.951087                         83.201888 artifacts/phase3/improvement/mappo_screen2/strong_rollout2048/seed17/checkpoints/mappo_seed17.pt                       1.133547                    1.918725                  2.492748                     0.200931
+    mappo strong_rollout2048    29      49152        control        82.795987          49152        -0.182016         -0.759438         -0.182016                             -0.038465                               -0.325566                                       0.980176                         33.720766 artifacts/phase3/improvement/mappo_screen2/strong_rollout2048/seed29/checkpoints/mappo_seed29.pt                       1.242349                    1.834472                  3.467333                     0.229414
+wrote /home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/mappo_screen2_summary.csv

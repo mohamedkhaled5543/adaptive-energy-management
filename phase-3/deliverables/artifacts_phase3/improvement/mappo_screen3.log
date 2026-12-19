@@ -1,0 +1,13 @@
+mappo_screen2: 2 runs, 2 parallel
+mappo seed=29 step=16384/49152 validation=-0.37829
+mappo seed=17 step=16384/49152 validation=-0.62363
+mappo seed=17 step=32768/49152 validation=-0.12493
+mappo seed=29 step=32768/49152 validation=-0.08346
+mappo seed=17 step=49152/49152 validation=-0.40052
+mappo seed=17 runtime=93.2s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/mappo_screen2/strong_epochs8_outage50/seed17/checkpoints/mappo_seed17.pt
+mappo seed=29 step=49152/49152 validation=-0.07559
+mappo seed=29 runtime=93.6s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/mappo_screen2/strong_epochs8_outage50/seed29/checkpoints/mappo_seed29.pt
+algorithm                   label  seed  timesteps reward_variant  runtime_seconds  selected_step  validation_best  validation_first  validation_final  best_base_validation_reward_per_hour  best_outage_validation_reward_per_hour  best_outage_validation_served_energy_fraction  best_outage_validation_unmet_kwh                                                                                            checkpoint  final_quarter_battery_entropy  final_quarter_grid_entropy  final_quarter_value_loss  final_quarter_gradient_norm
+    mappo strong_epochs8_outage50    17      49152        control        93.236216          32768        -0.124930         -0.623633         -0.400518                             -0.057818                               -0.192042                                       0.991120                         15.104906 artifacts/phase3/improvement/mappo_screen2/strong_epochs8_outage50/seed17/checkpoints/mappo_seed17.pt                       1.162419                    1.379117                  1.415655                     0.273816
+    mappo strong_epochs8_outage50    29      49152        control        93.585924          49152        -0.075591         -0.378290         -0.075591                             -0.059705                               -0.091478                                       0.998744                          2.135782 artifacts/phase3/improvement/mappo_screen2/strong_epochs8_outage50/seed29/checkpoints/mappo_seed29.pt                       1.125255                    1.407686                  1.485763                     0.294602
+wrote /home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/mappo_screen2_summary.csv

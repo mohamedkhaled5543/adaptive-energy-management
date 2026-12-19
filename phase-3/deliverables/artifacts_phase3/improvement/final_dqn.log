@@ -1,0 +1,23 @@
+final_dqn: 2 runs, 2 parallel
+double_dqn seed=71 step=16384/131072 validation=-0.75842
+double_dqn seed=59 step=16384/131072 validation=-0.82224
+double_dqn seed=71 step=32768/131072 validation=-0.75993
+double_dqn seed=59 step=32768/131072 validation=-0.62583
+double_dqn seed=71 step=49152/131072 validation=-0.53415
+double_dqn seed=59 step=49152/131072 validation=-0.44686
+double_dqn seed=59 step=65536/131072 validation=-0.44784
+double_dqn seed=71 step=65536/131072 validation=-0.34549
+double_dqn seed=59 step=81920/131072 validation=-0.29601
+double_dqn seed=71 step=81920/131072 validation=-0.24327
+double_dqn seed=59 step=98304/131072 validation=-0.29598
+double_dqn seed=71 step=98304/131072 validation=-0.24541
+double_dqn seed=59 step=114688/131072 validation=-0.20063
+double_dqn seed=71 step=114688/131072 validation=-0.27971
+double_dqn seed=59 step=131072/131072 validation=-0.12807
+double_dqn seed=71 step=131072/131072 validation=-0.24333
+double_dqn seed=59 runtime=278.2s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/final/double_dqn/seed59/checkpoints/double_dqn_seed59.pt
+double_dqn seed=71 runtime=278.4s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/final/double_dqn/seed71/checkpoints/double_dqn_seed71.pt
+ algorithm           label  seed  timesteps reward_variant  runtime_seconds  selected_step  validation_best  validation_first  validation_final  best_base_validation_reward_per_hour  best_outage_validation_reward_per_hour  best_outage_validation_served_energy_fraction  best_outage_validation_unmet_kwh                                                                            checkpoint
+double_dqn original_config    59     131072        control       278.206081         131072        -0.128066         -0.822245         -0.128066                             -0.049757                               -0.206374                                       0.989734                         17.463512 artifacts/phase3/improvement/final/double_dqn/seed59/checkpoints/double_dqn_seed59.pt
+double_dqn original_config    71     131072        control       278.366762          81920        -0.243265         -0.758419         -0.243327                             -0.050279                               -0.436252                                       0.973082                         45.787755 artifacts/phase3/improvement/final/double_dqn/seed71/checkpoints/double_dqn_seed71.pt
+wrote /home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/final_dqn_summary.csv

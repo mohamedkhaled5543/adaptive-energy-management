@@ -1,0 +1,21 @@
+{
+  "algorithm": "mappo",
+  "label": "strong_epochs8_outage50",
+  "seed": 29,
+  "timesteps": 49152,
+  "reward_variant": "control",
+  "runtime_seconds": 93.58592415100065,
+  "selected_step": 49152,
+  "validation_best": -0.07559149760391201,
+  "validation_first": -0.3782899122691161,
+  "validation_final": -0.07559149760391201,
+  "best_base_validation_reward_per_hour": -0.05970456384181547,
+  "best_outage_validation_reward_per_hour": -0.09147843136600856,
+  "best_outage_validation_served_energy_fraction": 0.9987444127320251,
+  "best_outage_validation_unmet_kwh": 2.135781565745292,
+  "checkpoint": "artifacts/phase3/improvement/mappo_screen2/strong_epochs8_outage50/seed29/checkpoints/mappo_seed29.pt",
+  "final_quarter_battery_entropy": 1.125255435705185,
+  "final_quarter_grid_entropy": 1.4076855182647705,
+  "final_quarter_value_loss": 1.4857625365257263,
+  "final_quarter_gradient_norm": 0.29460152238607407
+}

@@ -1,0 +1,206 @@
+[
+  {
+    "scenario": "base_test",
+    "seed": 17,
+    "hours": 2377,
+    "outage_hours": 0,
+    "outage_served_kwh": 0.0,
+    "outage_unmet_kwh": 0.0,
+    "outage_battery_discharge_kwh": 0.0,
+    "maximum_residual_kwh": {
+      "ac_balance": 8.881784197001252e-16,
+      "dc_balance": 0.0,
+      "origin_losses": 3.8979236505198855e-15,
+      "origin_storage": 3.552713678800501e-15,
+      "demand_sources": 4.440892098500626e-16
+    },
+    "outage_control": "agent"
+  },
+  {
+    "scenario": "outage_stress_test",
+    "seed": 17,
+    "hours": 2377,
+    "outage_hours": 396,
+    "outage_served_kwh": 149.6484463942933,
+    "outage_unmet_kwh": 116.38055360570668,
+    "outage_battery_discharge_kwh": 65.65194639429336,
+    "maximum_residual_kwh": {
+      "ac_balance": 8.881784197001252e-16,
+      "dc_balance": 0.0,
+      "origin_losses": 3.8979236505198855e-15,
+      "origin_storage": 3.552713678800501e-15,
+      "demand_sources": 4.440892098500626e-16
+    },
+    "outage_control": "agent"
+  },
+  {
+    "scenario": "load_high_test",
+    "seed": 17,
+    "hours": 2377,
+    "outage_hours": 0,
+    "outage_served_kwh": 0.0,
+    "outage_unmet_kwh": 0.0,
+    "outage_battery_discharge_kwh": 0.0,
+    "maximum_residual_kwh": {
+      "ac_balance": 8.881784197001252e-16,
+      "dc_balance": 0.0,
+      "origin_losses": 3.774758283725532e-15,
+      "origin_storage": 3.552713678800501e-15,
+      "demand_sources": 4.440892098500626e-16
+    },
+    "outage_control": "agent"
+  },
+  {
+    "scenario": "pv_low_test",
+    "seed": 17,
+    "hours": 2377,
+    "outage_hours": 0,
+    "outage_served_kwh": 0.0,
+    "outage_unmet_kwh": 0.0,
+    "outage_battery_discharge_kwh": 0.0,
+    "maximum_residual_kwh": {
+      "ac_balance": 4.440892098500626e-16,
+      "dc_balance": 0.0,
+      "origin_losses": 3.778227730677486e-15,
+      "origin_storage": 3.552713678800501e-15,
+      "demand_sources": 4.440892098500626e-16
+    },
+    "outage_control": "agent"
+  },
+  {
+    "scenario": "battery_aged_test",
+    "seed": 17,
+    "hours": 2377,
+    "outage_hours": 0,
+    "outage_served_kwh": 0.0,
+    "outage_unmet_kwh": 0.0,
+    "outage_battery_discharge_kwh": 0.0,
+    "maximum_residual_kwh": {
+      "ac_balance": 8.881784197001252e-16,
+      "dc_balance": 0.0,
+      "origin_losses": 3.4416913763379853e-15,
+      "origin_storage": 1.7763568394002505e-15,
+      "demand_sources": 4.440892098500626e-16
+    },
+    "outage_control": "agent"
+  },
+  {
+    "scenario": "outage_low_soc_test",
+    "seed": 17,
+    "hours": 2377,
+    "outage_hours": 396,
+    "outage_served_kwh": 146.53383988979604,
+    "outage_unmet_kwh": 119.49516011020394,
+    "outage_battery_discharge_kwh": 62.53733988979606,
+    "maximum_residual_kwh": {
+      "ac_balance": 4.440892098500626e-16,
+      "dc_balance": 0.0,
+      "origin_losses": 4.440892098500626e-15,
+      "origin_storage": 3.552713678800501e-15,
+      "demand_sources": 4.440892098500626e-16
+    },
+    "outage_control": "agent"
+  },
+  {
+    "scenario": "outage_high_soc_test",
+    "seed": 17,
+    "hours": 2377,
+    "outage_hours": 396,
+    "outage_served_kwh": 149.6484463942933,
+    "outage_unmet_kwh": 116.38055360570668,
+    "outage_battery_discharge_kwh": 65.65194639429336,
+    "maximum_residual_kwh": {
+      "ac_balance": 8.881784197001252e-16,
+      "dc_balance": 0.0,
+      "origin_losses": 3.802513859341161e-15,
+      "origin_storage": 1.7763568394002505e-15,
+      "demand_sources": 4.440892098500626e-16
+    },
+    "outage_control": "agent"
+  },
+  {
+    "scenario": "flat_tariff_test",
+    "seed": 17,
+    "hours": 2377,
+    "outage_hours": 0,
+    "outage_served_kwh": 0.0,
+    "outage_unmet_kwh": 0.0,
+    "outage_battery_discharge_kwh": 0.0,
+    "maximum_residual_kwh": {
+      "ac_balance": 8.881784197001252e-16,
+      "dc_balance": 0.0,
+      "origin_losses": 3.8979236505198855e-15,
+      "origin_storage": 3.552713678800501e-15,
+      "demand_sources": 4.440892098500626e-16
+    },
+    "outage_control": "agent"
+  },
+  {
+    "scenario": "spot_export_test",
+    "seed": 17,
+    "hours": 2377,
+    "outage_hours": 0,
+    "outage_served_kwh": 0.0,
+    "outage_unmet_kwh": 0.0,
+    "outage_battery_discharge_kwh": 0.0,
+    "maximum_residual_kwh": {
+      "ac_balance": 8.881784197001252e-16,
+      "dc_balance": 0.0,
+      "origin_losses": 3.8979236505198855e-15,
+      "origin_storage": 3.552713678800501e-15,
+      "demand_sources": 4.440892098500626e-16
+    },
+    "outage_control": "agent"
+  },
+  {
+    "scenario": "pv_high_test",
+    "seed": 17,
+    "hours": 2377,
+    "outage_hours": 0,
+    "outage_served_kwh": 0.0,
+    "outage_unmet_kwh": 0.0,
+    "outage_battery_discharge_kwh": 0.0,
+    "maximum_residual_kwh": {
+      "ac_balance": 1.7763568394002505e-15,
+      "dc_balance": 0.0,
+      "origin_losses": 3.6613507364835485e-15,
+      "origin_storage": 1.7763568394002505e-15,
+      "demand_sources": 4.440892098500626e-16
+    },
+    "outage_control": "agent"
+  },
+  {
+    "scenario": "battery_reserve_test",
+    "seed": 17,
+    "hours": 2377,
+    "outage_hours": 0,
+    "outage_served_kwh": 0.0,
+    "outage_unmet_kwh": 0.0,
+    "outage_battery_discharge_kwh": 0.0,
+    "maximum_residual_kwh": {
+      "ac_balance": 8.881784197001252e-16,
+      "dc_balance": 0.0,
+      "origin_losses": 3.83026943495679e-15,
+      "origin_storage": 3.552713678800501e-15,
+      "demand_sources": 4.440892098500626e-16
+    },
+    "outage_control": "agent"
+  },
+  {
+    "scenario": "price_volatility_test",
+    "seed": 17,
+    "hours": 2377,
+    "outage_hours": 0,
+    "outage_served_kwh": 0.0,
+    "outage_unmet_kwh": 0.0,
+    "outage_battery_discharge_kwh": 0.0,
+    "maximum_residual_kwh": {
+      "ac_balance": 8.881784197001252e-16,
+      "dc_balance": 0.0,
+      "origin_losses": 3.8979236505198855e-15,
+      "origin_storage": 3.552713678800501e-15,
+      "demand_sources": 4.440892098500626e-16
+    },
+    "outage_control": "agent"
+  }
+]

@@ -1,0 +1,34 @@
+original_mappo [17, 29, 43]
+original_double_dqn [17, 29, 43]
+final_mappo [17, 29, 43, 59, 71]
+final_double_dqn [17, 29, 43, 59, 71]
+evaluated base_test
+evaluated outage_stress_test
+evaluated outage_start00_4h_test
+evaluated outage_start06_4h_test
+evaluated outage_start12_4h_test
+evaluated outage_start20_4h_test
+evaluated outage_17h_1h_test
+evaluated outage_17h_2h_test
+evaluated outage_17h_8h_test
+evaluated outage_random_start_4h_test
+evaluated outage_random_start_duration_test
+evaluated outage_low_soc_test
+evaluated outage_high_soc_test
+evaluated battery_aged_test
+evaluated battery_reserve_test
+evaluated pv_low_test
+evaluated pv_high_test
+evaluated load_high_test
+evaluated flat_tariff_test
+evaluated spot_export_test
+evaluated price_volatility_test
+evaluated load_low_test
+evaluated battery_small_test
+evaluated battery_large_test
+evaluated outage_battery_aged_low_pv_high_load_test
+evaluated DE_KN_residential3_base_test
+evaluated DE_KN_residential3_outage_test
+evaluated DE_KN_residential6_base_test
+evaluated DE_KN_residential6_outage_test
+done

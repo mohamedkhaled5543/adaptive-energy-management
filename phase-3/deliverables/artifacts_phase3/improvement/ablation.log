@@ -1,0 +1,87 @@
+ablation: 14 runs, 2 parallel
+double_dqn seed=17 step=16384/65536 validation=-0.47225
+double_dqn seed=29 step=16384/65536 validation=-0.72595
+double_dqn seed=17 step=32768/65536 validation=-0.44527
+double_dqn seed=29 step=32768/65536 validation=-0.47818
+double_dqn seed=17 step=49152/65536 validation=-0.41891
+double_dqn seed=29 step=49152/65536 validation=-0.39582
+double_dqn seed=29 step=65536/65536 validation=-0.28017
+double_dqn seed=17 step=65536/65536 validation=-0.41584
+double_dqn seed=29 runtime=137.0s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/ablation/control/seed29/checkpoints/double_dqn_seed29.pt
+double_dqn seed=17 runtime=137.1s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/ablation/control/seed17/checkpoints/double_dqn_seed17.pt
+double_dqn seed=29 step=16384/65536 validation=-0.53791
+double_dqn seed=17 step=16384/65536 validation=-0.38492
+double_dqn seed=29 step=32768/65536 validation=-0.32588
+double_dqn seed=17 step=32768/65536 validation=-0.41189
+double_dqn seed=29 step=49152/65536 validation=-0.29786
+double_dqn seed=17 step=49152/65536 validation=-0.46221
+double_dqn seed=29 step=65536/65536 validation=-0.18917
+double_dqn seed=29 runtime=134.1s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/ablation/no_degradation/seed29/checkpoints/double_dqn_seed29.pt
+double_dqn seed=17 step=65536/65536 validation=-0.38212
+double_dqn seed=17 runtime=135.4s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/ablation/no_degradation/seed17/checkpoints/double_dqn_seed17.pt
+double_dqn seed=17 step=16384/65536 validation=-0.49325
+double_dqn seed=29 step=16384/65536 validation=-0.66774
+double_dqn seed=17 step=32768/65536 validation=-0.46526
+double_dqn seed=29 step=32768/65536 validation=-0.46182
+double_dqn seed=17 step=49152/65536 validation=-0.51320
+double_dqn seed=29 step=49152/65536 validation=-0.36025
+double_dqn seed=17 step=65536/65536 validation=-0.42450
+double_dqn seed=17 runtime=132.5s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/ablation/no_terminal/seed17/checkpoints/double_dqn_seed17.pt
+double_dqn seed=29 step=65536/65536 validation=-0.33584
+double_dqn seed=29 runtime=134.2s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/ablation/no_terminal/seed29/checkpoints/double_dqn_seed29.pt
+double_dqn seed=17 step=16384/65536 validation=-0.43637
+double_dqn seed=29 step=16384/65536 validation=-0.73008
+double_dqn seed=17 step=32768/65536 validation=-0.47723
+double_dqn seed=29 step=32768/65536 validation=-0.52107
+double_dqn seed=17 step=49152/65536 validation=-0.44088
+double_dqn seed=29 step=49152/65536 validation=-0.29871
+double_dqn seed=17 step=65536/65536 validation=-0.42774
+double_dqn seed=17 runtime=134.3s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/ablation/double_terminal/seed17/checkpoints/double_dqn_seed17.pt
+double_dqn seed=29 step=65536/65536 validation=-0.14939
+double_dqn seed=29 runtime=134.6s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/ablation/double_terminal/seed29/checkpoints/double_dqn_seed29.pt
+double_dqn seed=17 step=16384/65536 validation=-0.55041
+double_dqn seed=29 step=16384/65536 validation=-0.70166
+double_dqn seed=17 step=32768/65536 validation=-0.53823
+double_dqn seed=29 step=32768/65536 validation=-0.30903
+double_dqn seed=17 step=49152/65536 validation=-0.42166
+double_dqn seed=29 step=49152/65536 validation=-0.12486
+double_dqn seed=17 step=65536/65536 validation=-0.38447
+double_dqn seed=17 runtime=131.3s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/ablation/no_emissions/seed17/checkpoints/double_dqn_seed17.pt
+double_dqn seed=29 step=65536/65536 validation=-0.27891
+double_dqn seed=29 runtime=130.2s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/ablation/no_emissions/seed29/checkpoints/double_dqn_seed29.pt
+double_dqn seed=17 step=16384/65536 validation=-0.25214
+double_dqn seed=29 step=16384/65536 validation=-0.38841
+double_dqn seed=17 step=32768/65536 validation=-0.22891
+double_dqn seed=29 step=32768/65536 validation=-0.21525
+double_dqn seed=17 step=49152/65536 validation=-0.23634
+double_dqn seed=29 step=49152/65536 validation=-0.18474
+double_dqn seed=17 step=65536/65536 validation=-0.17044
+double_dqn seed=17 runtime=132.5s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/ablation/unmet10/seed17/checkpoints/double_dqn_seed17.pt
+double_dqn seed=29 step=65536/65536 validation=-0.10475
+double_dqn seed=29 runtime=133.2s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/ablation/unmet10/seed29/checkpoints/double_dqn_seed29.pt
+double_dqn seed=17 step=16384/65536 validation=-1.01450
+double_dqn seed=29 step=16384/65536 validation=-1.42238
+double_dqn seed=17 step=32768/65536 validation=-1.07848
+double_dqn seed=29 step=32768/65536 validation=-1.02825
+double_dqn seed=17 step=49152/65536 validation=-0.94146
+double_dqn seed=29 step=49152/65536 validation=-0.64317
+double_dqn seed=17 step=65536/65536 validation=-0.71833
+double_dqn seed=17 runtime=135.9s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/ablation/unmet40/seed17/checkpoints/double_dqn_seed17.pt
+double_dqn seed=29 step=65536/65536 validation=-0.63234
+double_dqn seed=29 runtime=135.8s checkpoint=/home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/ablation/unmet40/seed29/checkpoints/double_dqn_seed29.pt
+ algorithm           label  seed  timesteps  reward_variant  runtime_seconds  selected_step  validation_best  validation_first  validation_final  best_base_validation_reward_per_hour  best_outage_validation_reward_per_hour  best_outage_validation_served_energy_fraction  best_outage_validation_unmet_kwh                                                                                    checkpoint
+double_dqn         control    17      65536         control       137.122987          65536        -0.415835         -0.472251         -0.415835                             -0.037616                               -0.794054                                       0.946496                         91.011991         artifacts/phase3/improvement/ablation/control/seed17/checkpoints/double_dqn_seed17.pt
+double_dqn         control    29      65536         control       137.032757          65536        -0.280171         -0.725951         -0.280171                             -0.043131                               -0.517211                                       0.966856                         56.378526         artifacts/phase3/improvement/ablation/control/seed29/checkpoints/double_dqn_seed29.pt
+double_dqn double_terminal    17      65536 double_terminal       134.321416          65536        -0.427742         -0.436371         -0.427742                             -0.043864                               -0.811620                                       0.945699                         92.367832 artifacts/phase3/improvement/ablation/double_terminal/seed17/checkpoints/double_dqn_seed17.pt
+double_dqn double_terminal    29      65536 double_terminal       134.629529          65536        -0.149391         -0.730085         -0.149391                             -0.047087                               -0.251695                                       0.986431                         23.080426 artifacts/phase3/improvement/ablation/double_terminal/seed29/checkpoints/double_dqn_seed29.pt
+double_dqn  no_degradation    17      65536  no_degradation       135.408414          65536        -0.382116         -0.384918         -0.382116                             -0.026032                               -0.738199                                       0.949616                         85.704563  artifacts/phase3/improvement/ablation/no_degradation/seed17/checkpoints/double_dqn_seed17.pt
+double_dqn  no_degradation    29      65536  no_degradation       134.117674          65536        -0.189171         -0.537911         -0.189171                             -0.023765                               -0.354577                                       0.977127                         38.908261  artifacts/phase3/improvement/ablation/no_degradation/seed29/checkpoints/double_dqn_seed29.pt
+double_dqn    no_emissions    17      65536    no_emissions       131.301796          65536        -0.384468         -0.550412         -0.384468                             -0.018380                               -0.750555                                       0.948607                         87.421057    artifacts/phase3/improvement/ablation/no_emissions/seed17/checkpoints/double_dqn_seed17.pt
+double_dqn    no_emissions    29      65536    no_emissions       130.176767          49152        -0.124861         -0.701658         -0.278909                             -0.022068                               -0.227653                                       0.986640                         22.725797    artifacts/phase3/improvement/ablation/no_emissions/seed29/checkpoints/double_dqn_seed29.pt
+double_dqn     no_terminal    17      65536     no_terminal       132.539448          65536        -0.424498         -0.493246         -0.424498                             -0.038389                               -0.810607                                       0.945472                         92.753464     artifacts/phase3/improvement/ablation/no_terminal/seed17/checkpoints/double_dqn_seed17.pt
+double_dqn     no_terminal    29      65536     no_terminal       134.159107          65536        -0.335841         -0.667735         -0.335841                             -0.052432                               -0.619250                                       0.959898                         68.214747     artifacts/phase3/improvement/ablation/no_terminal/seed29/checkpoints/double_dqn_seed29.pt
+double_dqn         unmet10    17      65536         unmet10       132.454235          65536        -0.170442         -0.252144         -0.170442                             -0.040801                               -0.300083                                       0.963926                         61.363295         artifacts/phase3/improvement/ablation/unmet10/seed17/checkpoints/double_dqn_seed17.pt
+double_dqn         unmet10    29      65536         unmet10       133.201221          65536        -0.104750         -0.388405         -0.104750                             -0.042024                               -0.167477                                       0.983498                         28.070043         artifacts/phase3/improvement/ablation/unmet10/seed29/checkpoints/double_dqn_seed29.pt
+double_dqn         unmet40    17      65536         unmet40       135.896484          65536        -0.718329         -1.014505         -0.718329                             -0.047674                               -1.388984                                       0.952717                         80.430150         artifacts/phase3/improvement/ablation/unmet40/seed17/checkpoints/double_dqn_seed17.pt
+double_dqn         unmet40    29      65536         unmet40       135.826584          65536        -0.632337         -1.422376         -0.632337                             -0.035328                               -1.229347                                       0.958000                         71.442395         artifacts/phase3/improvement/ablation/unmet40/seed29/checkpoints/double_dqn_seed29.pt
+wrote /home/hatch/workspace/projects/adaptive-energy-management/artifacts/phase3/improvement/ablation_summary.csv

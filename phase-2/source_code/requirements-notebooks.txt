@@ -1,0 +1,5 @@
+# Presentation notebooks (01-06 in notebooks/): run on top of requirements-rl.txt
+-r requirements-rl.txt
+ipykernel>=6.0
+jupyter>=1.0
+nbconvert>=7.0

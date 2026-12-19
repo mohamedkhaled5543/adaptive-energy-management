@@ -1,0 +1,8 @@
+pilot_config: configs/person2/model_excellence/stage_b_pilot.yaml
+validation_split: base_validation
+conditions: [connected, evening, development]
+retained_seeds: [17, 29, 43]
+mpc_diagnostic_wear_multipliers: [2.0, 5.0]
+max_controller_hours: 100758
+bootstrap_replicates: 10000
+bootstrap_seed: 2026121502

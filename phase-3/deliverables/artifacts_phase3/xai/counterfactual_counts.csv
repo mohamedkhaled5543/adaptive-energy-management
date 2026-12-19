@@ -1,0 +1,5 @@
+algorithm,agent,counterfactual_examples
+double_dqn,battery,72
+double_dqn,grid,24
+mappo,battery,29
+mappo,grid,8

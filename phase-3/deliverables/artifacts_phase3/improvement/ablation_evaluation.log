@@ -1,0 +1,44 @@
+control 17
+control 29
+no_degradation 17
+no_degradation 29
+no_terminal 17
+no_terminal 29
+double_terminal 17
+double_terminal 29
+no_emissions 17
+no_emissions 29
+unmet10 17
+unmet10 29
+unmet40 17
+unmet40 29
+                                    reward_per_hour  net_energy_cost_eur  import_emissions_kg  unmet_load_kwh  battery_discharge_kwh
+variant         scenario                                                                                                            
+control         base_test                    0.0064             -84.2170             317.8433          0.0000               265.4733
+                base_validation             -0.0404              16.6341             393.3878          0.0000               299.3797
+                outage_stress_test          -0.4199             -76.8603             270.3816         49.9971               316.8461
+                outage_validation           -0.6556              13.0169             337.3339         73.6953               358.9599
+double_terminal base_test                    0.0052             -89.1659             326.5637          0.0000               256.6916
+                base_validation             -0.0463              17.0939             412.8104          0.0000               336.3620
+                outage_stress_test          -0.4182             -79.6353             283.4585         49.5584               302.8874
+                outage_validation           -0.5312              18.4427             362.2121         57.7241               394.6761
+no_degradation  base_test                    0.0075             -99.5943             298.6001          0.0000               308.4029
+                base_validation             -0.0387              -2.9487             372.6256          0.0000               355.8147
+                outage_stress_test          -0.4252             -88.4437             259.7081         50.7924               339.1189
+                outage_validation           -0.5618               3.4017             332.2399         62.3064               397.0908
+no_emissions    base_test                    0.0046             -73.8018             362.2122          0.0000               168.6274
+                base_validation             -0.0423              29.5550             441.6944          0.0000               186.5430
+                outage_stress_test          -0.4073             -68.6018             306.6977         48.2063               263.5818
+                outage_validation           -0.5085              29.0348             387.6528         55.0734               315.1195
+no_terminal     base_test                    0.0019             -85.1617             324.9307          0.0000               270.4813
+                base_validation             -0.0457              10.5280             394.2524          0.0000               343.7864
+                outage_stress_test          -0.5004             -78.8114             278.8534         59.2475               301.7936
+                outage_validation           -0.7162               8.4147             341.2404         80.4841               372.1319
+unmet10         base_test                    0.0044             -86.8343             328.5866          0.0000               245.0168
+                base_validation             -0.0414              10.2392             397.3928          0.0000               289.9142
+                outage_stress_test          -0.3871             -78.1204             285.6239         45.8523               290.4864
+                outage_validation           -0.4202              18.4646             359.3042         44.7167               351.2797
+unmet40         base_test                    0.0044             -96.5494             306.1455          0.0000               306.7413
+                base_validation             -0.0415               1.9982             382.3374          0.0000               338.4640
+                outage_stress_test          -0.4663             -87.2996             264.3634         55.3843               336.4949
+                outage_validation           -0.6761               3.3296             333.3234         75.9363               380.3923

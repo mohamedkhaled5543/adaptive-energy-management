@@ -5,6 +5,11 @@ Two cooperative reinforcement-learning agents — a **Battery Agent** and a
 balancing electricity bills, import emissions, battery wear and reliable
 supply, using only information available before each hourly decision.
 
+## Demo
+
+Watch the project demonstration video:
+[Adaptive Energy Management — Demo Video](https://drive.google.com/file/d/1im2KTFcfjiJCoA-HnhxYEbf8UxwCVzDC/view?usp=drivesdk)
+
 ## Final results
 
 | Model | Synthetic evening-outage demand served (held-out, 5-seed mean) |
